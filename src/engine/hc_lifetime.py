@@ -133,8 +133,9 @@ def simulate(seed, count, mode, link_mode, battery_mode, capacity, pr, coords, l
             delivery_series.extend([0.0] * (pr['max_rounds'] - rd))
             energy_series.extend([consumed] * (pr['max_rounds'] - rd))
             alive_series.extend([0] * (pr['max_rounds'] - rd))
-            if rd_first_joint_failure is None:
-                rd_first_joint_failure = rd + 1
+            remaining = pr['max_rounds'] - rd
+            if rd_first_joint_failure is None and bad_streak + remaining >= pr['consecutive_failure_rounds']:
+                rd_first_joint_failure = rd - bad_streak + 1
             break
     total_energy = energy_series[-1]
     rmax = pr['max_rounds']
