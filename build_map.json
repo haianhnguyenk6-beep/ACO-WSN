@@ -1062,7 +1062,8 @@
     "Bai_Lam/Reproduction/replay_summary.json": "research/reproduction/replay_summary.json",
     "Bai_Lam/Reproduction/rows.jsonl": "research/reproduction/rows.jsonl",
     "Bai_Lam/SETUP_EMBEDDED_ONCE.bat": "resources/launch/SETUP_EMBEDDED_ONCE.bat",
-    "START_FOR_ALL.bat": "locales/VI/resources/launch/START_FOR_ALL.bat"
+    "START_FOR_ALL.bat": "locales/VI/resources/launch/START_FOR_ALL.bat",
+    "Bai_Lam/Office_Addin/REMOVE_LOCAL_CERT.bat": "src/office/REMOVE_LOCAL_CERT.bat"
   },
   "EN": {
     "Project/CHECK_FINAL.json": "locales/EN/resources/launch/CHECK_FINAL.json",
@@ -2129,6 +2130,7 @@
     "Project/Reproduction/replay_summary.json": "research/reproduction/replay_summary.json",
     "Project/Reproduction/rows.jsonl": "research/reproduction/rows.jsonl",
     "Project/SETUP_EMBEDDED_ONCE.bat": "resources/launch/SETUP_EMBEDDED_ONCE.bat",
-    "START_FOR_ALL.bat": "locales/EN/resources/launch/START_FOR_ALL.bat"
+    "START_FOR_ALL.bat": "locales/EN/resources/launch/START_FOR_ALL.bat",
+    "Project/Office_Addin/REMOVE_LOCAL_CERT.bat": "src/office/REMOVE_LOCAL_CERT.bat"
   }
 }
