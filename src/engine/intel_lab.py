@@ -378,7 +378,10 @@ def expectation_of_path(node, parents, links, limit=64):
     while node and node in parents and (node not in visited) and (len(path) < limit):
         visited.add(node)
         dst = parents[node]
-        path.append((node, dst, links[node, dst]))
+        pdr = links.get((node, dst))
+        if pdr is None or not math.isfinite(pdr) or not 0 < pdr <= 1:
+            return []
+        path.append((node, dst, pdr))
         node = dst
     return path if node == 0 else []
 
