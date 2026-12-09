@@ -48,8 +48,10 @@
         /Chrome\//.test(ua) ? 'Chromium-based' : 'Unknown browser engine';
     put('runtime', engine + ' | ES5 / XHR');
     $('runtime').title = ua;
-    if (document.documentMode || !document.createElement('details').hasOwnProperty('open') && !('open' in document.createElement('details'))) {
+    if (document.documentMode || !('open' in document.createElement('details'))) {
         document.body.className += ' legacy-layout';
+        $('advanced').setAttribute('open', 'open');
+        $('traceDetails').setAttribute('open', 'open');
     }
     function api(path, timeout, done) {
         var xhr, completed = false;
@@ -119,7 +121,8 @@
         return node;
     }
     function drawTrace(run, intel) {
-        var container = $('trace'), table = document.createElement('table'), head = table.createTHead().insertRow(-1), body = table.createTBody();
+        var container = $('trace'), table = document.createElement('table'), thead = document.createElement('thead'), body = document.createElement('tbody'), head = document.createElement('tr');
+        thead.appendChild(head); table.appendChild(thead); table.appendChild(body);
         clear(container);
         [t('Vòng','Round'), t('Phủ kết nối %','Connected coverage %'), t('Gói nhận','Delivered'), t('Năng lượng mJ','Energy mJ')].forEach(function (name) {
             var th = document.createElement('th'); th.textContent = name; head.appendChild(th);
@@ -264,6 +267,7 @@
     $('algo').onchange=safeDraw; $('routeRound').oninput=safeDraw; $('routeRound').onchange=safeDraw;
     $('run').onclick=run; $('export').onclick=exportCsv; $('retryHealth').onclick=health;
     config();
+    $('run').disabled = false;
     window.acoUiStarted = true;
     health();
 }());
