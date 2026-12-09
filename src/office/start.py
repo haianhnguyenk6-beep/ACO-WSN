@@ -23,7 +23,7 @@ def probe(lang, port, tls=False):
         return False
 
 def deps(exe, embedded=False):
-    code = 'import numpy; assert (1,26)<=tuple(map(int,numpy.__version__.split(".")[:2]))<(3,0)' + ('; import cryptography' if embedded else '')
+    code = 'import numpy; assert (1,26)<=tuple(map(int,numpy.__version__.split(".")[:2]))<(3,0)' + ('; import cryptography; assert 49 <= int(cryptography.__version__.split(".")[0]) < 52' if embedded else '')
     return subprocess.run([exe, '-c', code], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
 
 def prepare(embedded):
@@ -38,11 +38,14 @@ def prepare(embedded):
         return exe
     if not v.is_file():
         subprocess.run([exe, '-m', 'venv', '--system-site-packages', str(venv)], check=True)
-    packages = ['numpy>=1.26,<3'] + (['cryptography>=42,<50'] if embedded else [])
+    packages = ['numpy>=1.26,<3'] + (['cryptography>=49,<52'] if embedded else [])
     subprocess.run([str(v), '-m', 'pip', 'install', '--disable-pip-version-check', '--only-binary=:all:', '--retries', '1', '--timeout', '15', *packages], check=True, timeout=180)
     return str(v)
 
 def trust_local(exe):
+    if not deps(exe, True):
+        print('Embedded requires compatible NumPy and cryptography >=49,<52. Use browser mode or install updated packages.')
+        return False
     subprocess.run([exe, str(HERE / 'server.py'), '--cert'], check=True)
     cert = HERE / 'Local_TLS' / 'localhost.cer'
     digest = hashlib.sha256(cert.read_bytes()).hexdigest()
