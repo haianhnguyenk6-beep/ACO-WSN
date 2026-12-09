@@ -68,7 +68,12 @@ def _zip_to_gzip(zipped: Path, dst: Path):
         if entry.file_size > MAX_RAW:
             raise ValueError('ZIP vượt dung lượng giải nén cho phép')
         with archive.open(entry) as src, gzip.open(dst, 'wb', compresslevel=6) as out:
-            shutil.copyfileobj(src, out, 262144)
+            total = 0
+            while chunk := src.read(262144):
+                total += len(chunk)
+                if total > MAX_RAW:
+                    raise ValueError('ZIP exceeds decompressed size limit')
+                out.write(chunk)
 
 def _validate(gz: Path):
     if gz.stat().st_size > MAX_COMPRESSED:
@@ -76,22 +81,22 @@ def _validate(gz: Path):
     raw_bytes = 0
     valid = 0
     dates = set()
-    with gzip.open(gz, 'rt', encoding='utf-8', errors='replace') as file:
-        for line in file:
-            raw_bytes += len(line.encode('utf-8', 'replace'))
-            if raw_bytes > MAX_RAW:
-                raise ValueError('Log giải nén vượt giới hạn')
-            parts = line.split()
-            if len(parts) != 8 or len(parts[0]) != 10 or parts[0][4] != '-':
-                continue
-            try:
-                mote = int(parts[3])
-                voltage = float(parts[7])
-                if 1 <= mote <= 54 and 1.5 <= voltage <= 3.5:
-                    valid += 1
-                    dates.add(parts[0])
-            except (ValueError, OverflowError):
-                continue
+    from intel_lab import voltage_lines
+    for line in voltage_lines(gz, MAX_RAW):
+        raw_bytes += len(line.encode('utf-8', 'replace'))
+        if raw_bytes > MAX_RAW:
+            raise ValueError('Log giải nén vượt giới hạn')
+        parts = line.split()
+        if len(parts) != 8 or len(parts[0]) != 10 or parts[0][4] != '-':
+            continue
+        try:
+            mote = int(parts[3])
+            voltage = float(parts[7])
+            if 1 <= mote <= 54 and 1.5 <= voltage <= 3.5:
+                valid += 1
+                dates.add(parts[0])
+        except (ValueError, OverflowError):
+            continue
     if valid < 20 or len(dates) < 1:
         raise ValueError('Log không có đủ số đo điện áp Intel Lab')
     return {'valid_voltage_records': valid, 'dates': len(dates), 'raw_bytes': raw_bytes}
