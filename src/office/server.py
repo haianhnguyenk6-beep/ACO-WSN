@@ -80,8 +80,8 @@ def replay(app, query):
     import csv
     import math
     import intel_lab
-    q = app.validated_query(query, {'dataset', 'greedy', 'hc'})
-    if set(q) != {'dataset', 'greedy', 'hc'}:
+    q = app.validated_query(query, {'dataset', 'greedy', 'hc', 'routing_trace'})
+    if not {'dataset', 'greedy', 'hc'} <= set(q):
         raise ValueError('Replay requires dataset, greedy and hc')
     dataset, greedy, hc = (q[key][0] for key in ('dataset', 'greedy', 'hc'))
     if dataset not in REPLAY_REFERENCES or greedy not in ('0', '1') or hc not in ('0', '1'):
@@ -89,6 +89,9 @@ def replay(app, query):
     reference = ROOT / 'Demo' / f'{dataset}_saved.csv'
     reference_sha = checked_hash(reference, REPLAY_REFERENCES[dataset])
     intel = dataset.startswith('intel')
+    trace_flag = q.get('routing_trace', ['0'])[0]
+    if trace_flag not in ('0', '1') or (intel and trace_flag == '1'):
+        raise ValueError('Routing snapshots are available for Synthetic only')
     seed = 61000 if dataset == 'syn7' else 44053
     input_hashes = {}
     if intel:
@@ -103,7 +106,7 @@ def replay(app, query):
             summaries = [row['algorithms'][key]['summary'] for row in result['trials']]
             metrics[intel_lab.NAMES[key]] = {label: scale * sum(row[field] for row in summaries) / 4 for label, field, scale in [('Energy_mJ', 'total_energy_mj_model', 1), ('Coverage_pct', 'mean_connected_coverage', 100), ('Demand_delivery_pct', 'mean_delivery_over_potential', 100)]}
     else:
-        result = app.simulate_once({'seed': [str(seed)], 'side': [dataset[-1]], 'regime': ['aggregate_matched'], 'traffic': ['surge'], 'fault': ['single_relay'], 'greedy': [greedy], 'hc': [hc]})
+        result = app.simulate_once({'seed': [str(seed)], 'side': [dataset[-1]], 'regime': ['aggregate_matched'], 'traffic': ['surge'], 'fault': ['single_relay'], 'greedy': [greedy], 'hc': [hc], **({'routing_trace': ['1']} if trace_flag == '1' else {})})
         metrics = {intel_lab.NAMES[name]: {'Energy_mJ': result['runs'][key]['energy_mj'], 'Packets_received': result['runs'][key]['delivered'], 'Post_event_coverage_pct': 100 * result['runs'][key]['mean_post_connected_coverage']} for name, key in zip(intel_lab.ALGORITHMS, ('v69', 'v105', 'v113'))}
     checked_hash(reference, reference_sha)
     with reference.open(encoding='utf-8-sig', newline='') as stream:
