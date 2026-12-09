@@ -70,6 +70,27 @@ def materialize(mapping, destination):
     return engine.relative_to(destination)
 
 
+def preserve_embedded_copy(lang, destination, stage):
+    prefix = 'Bai_Lam' if lang == 'VI' else 'Project'
+    original = Path(prefix) / f'Presentation_{lang}.pptx'
+    saved = Path(prefix) / f'Presentation_{lang}_Embedded.pptx'
+    catalog = Path(prefix) / 'Office_Addin' / 'Catalog' / f'ACO_WSN_{lang}.xml'
+    previous = destination / saved
+    if not previous.is_file() or previous.is_symlink():
+        return
+    # Only carry over a locally inserted deck when its source and Add-in
+    # manifest have not changed. Otherwise retain it in the private backup.
+    for relative in (original, catalog):
+        old, new = destination / relative, stage / relative
+        if not old.is_file() or not new.is_file() or digest(old) != digest(new):
+            print('Presentation or Add-in catalog changed; previous Embedded copy stays in backup.')
+            return
+    if (stage / saved).exists():
+        raise RuntimeError('Local Embedded copy must not be a mapped release file')
+    shutil.copyfile(previous, stage / saved)
+    print('Local Embedded copy retained; the launcher will verify its Add-in before opening.')
+
+
 def build(lang, ensure=False):
     mapping = mapping_for(lang)
     check_locked()
@@ -87,6 +108,7 @@ def build(lang, ensure=False):
         if fingerprint(lang, mapping) != signature:
             raise RuntimeError('Source changed during build; retry.')
         if destination.exists():
+            preserve_embedded_copy(lang, destination, stage)
             for relative in ('Bai_Lam/Office_Addin/Local_TLS', 'Project/Office_Addin/Local_TLS', 'Bai_Lam/.venv_addin', 'Project/.venv_addin'):
                 old = destination / relative
                 if old.is_dir():
