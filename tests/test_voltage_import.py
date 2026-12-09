@@ -62,5 +62,23 @@ class VoltageImportTests(unittest.TestCase):
         with self.assertRaises(HTTPError) as e:
             urlopen(req, timeout=15)
         self.assertEqual(e.exception.code, 413)
+    def test_bounded_reader_rejects_long_line_and_total_limit(self):
+        path = Path(self.temp.name) / 'bounded.gz'
+        path.write_bytes(gzip.compress(b'x' * 65537))
+        with self.assertRaisesRegex(ValueError, 'line limit'):
+            list(intel_lab.voltage_lines(path))
+        path.write_bytes(gzip.compress(b'abc\n' * 5))
+        with self.assertRaisesRegex(ValueError, 'line limit'):
+            list(intel_lab.voltage_lines(path, max_raw=12))
+
+    def test_long_line_upload_preserves_previous_file(self):
+        prior = Path(self.temp.name) / 'data.txt.gz'
+        prior.write_bytes(b'unchanged')
+        payload = gzip.compress(b'x' * 100000)
+        with self.assertRaises(HTTPError) as error:
+            self._upload(payload)
+        self.assertEqual(error.exception.code, 400)
+        self.assertEqual(prior.read_bytes(), b'unchanged')
+
 if __name__ == '__main__':
     unittest.main()
