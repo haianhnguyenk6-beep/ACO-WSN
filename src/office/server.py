@@ -168,7 +168,6 @@ def serve(lang, use_http=False):
     boot.verify_fast()
     import app
     port = (5453 if lang == 'VI' else 5454) if use_http else 5443 if lang == 'VI' else 5444
-    allowed = {'/api/health', '/api/intel/experiment', '/api/v113/simulate'}
 
     simulation_slot = BoundedSemaphore(1)
 
@@ -212,16 +211,16 @@ def serve(lang, use_http=False):
                         except Exception as exc:
                             print('Replay failed:', repr(exc), file=sys.stderr)
                             return self.send_json({'error': 'Replay failed; see local console'}, 500)
-                    if use_http or path in allowed:
-                        return super().do_GET()
-                    return self.send_json({'error': 'Not available in add-in'}, 404)
+                    return super().do_GET()
                 finally:
                     simulation_slot.release()
-            if path in ('/addin/', '/addin/index.html') or (path == '/' and (not use_http)):
+            if path in ('/addin/', '/addin/index.html'):
                 page = (HERE / 'index.html').read_text(encoding='utf-8').replace('__LANG__', lang)
-                if use_http:
-                    label = 'Dashboard / Kiểm chứng / Báo cáo' if lang == 'VI' else 'Dashboard / Validation / Reports'
-                    page = page.replace('</header>', f'<a style="color:white;padding:4px" href="/">{label}</a></header>')
+                label = 'Dashboard gốc / Kiểm chứng / Báo cáo' if lang == 'VI' else 'Original dashboard / Validation / Reports'
+                page = page.replace('</header>', f'<a style="color:white;padding:4px" href="/">{label}</a></header>')
+                if not use_http:
+                    notice = 'HTTPS chỉ đọc: tải hoặc nhập dữ liệu bằng Live Demo HTTP.' if lang == 'VI' else 'HTTPS read-only: use the HTTP Live Demo to import or download data.'
+                    page = page.replace('</header>', '</header><p role="note">' + notice + '</p>')
                 return self.send_data(page.encode('utf-8'), 'text/html; charset=utf-8')
             if path == '/addin/identity.json':
                 return self.send_json({'application': 'ACO-WSN-content', 'language': lang, 'package': hashlib.sha256(str(ROOT).encode()).hexdigest(), 'ready': True})
@@ -237,9 +236,7 @@ def serve(lang, use_http=False):
                 target = ROOT / 'Demo' / name
                 mime = 'text/html; charset=utf-8' if name.endswith('.html') else 'text/csv; charset=utf-8'
                 return self.send_data(target.read_bytes(), mime)
-            if use_http:
-                return super().do_GET()
-            return self.send_json({'error': 'Not available in add-in'}, 404)
+            return super().do_GET()
     ctx = None
     if not use_http:
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
