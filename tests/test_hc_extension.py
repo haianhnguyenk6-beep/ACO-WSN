@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from v92_density import fixed_area_network
 from v68_core import shortest_tree
 from v73_faults import check_rooted_repair
@@ -35,3 +36,21 @@ class HCExtensionTests(unittest.TestCase):
         self.assertGreaterEqual(r['average_connected_coverage'], 0)
         self.assertLessEqual(r['average_connected_coverage'], 1)
         self.assertLessEqual(r['total_sensor_energy_mj_model'], 576)
+
+    def test_full_exhaustion_service_end_respects_confirmation_window(self):
+        pr = dict(hc_lifetime.protocol(), max_rounds=4, reopt_every_rounds=4)
+        coords, links = {1: (1.0, 1.0)}, {(1, 0): 1.0}
+        args = (91000, 1, 'reactive_aco', 'original_pdr', 'uniform_battery', 0.01)
+        with patch.object(hc_lifetime, 'choose_arm', return_value=({1: 0}, {1}, {1})):
+            result = hc_lifetime.simulate(*args, pr, coords, links)
+            self.assertEqual(result['first_node_dead_round'], 1)
+            self.assertEqual(result['joint_service_end_round'], 1)
+            self.assertEqual(result['joint_censored'], 0)
+            self.assertEqual(result['joint_service_rounds'], 0)
+            self.assertAlmostEqual(result['total_sensor_energy_mj_model'], 0.01)
+            short = hc_lifetime.simulate(*args, dict(pr, max_rounds=2), coords, links)
+            self.assertEqual(short['joint_service_end_round'], 3)
+            self.assertEqual(short['joint_censored'], 1)
+            exact = hc_lifetime.simulate(*args, dict(pr, max_rounds=3), coords, links)
+            self.assertEqual(exact['joint_service_end_round'], 1)
+            self.assertEqual(exact['joint_censored'], 0)
