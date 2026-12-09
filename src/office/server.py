@@ -55,7 +55,7 @@ def replay(app, query):
     input_hashes = {}
     if intel:
         input_hashes = {name: checked_hash(intel_lab.DATA / name, expected) for name, expected in REPLAY_INPUTS.items()}
-        result = intel_lab.trials(start=seed, seeds=4, count=int(dataset[5:]), min_pdr=0.12, radius=4, rounds=24, greedy=greedy == '1', hill_climbing=hc == '1')
+        result = intel_lab.trials(start=seed, seeds=4, count=int(dataset[5:]), min_pdr=0.12, radius=4, rounds=24, greedy=greedy == '1', hill_climbing=hc == '1', voltage_mode='measured')
         for name, expected in input_hashes.items():
             checked_hash(intel_lab.DATA / name, expected)
         if len(result['trials']) != 4 or any(not row['dataset']['voltage_loaded'] for row in result['trials']):
