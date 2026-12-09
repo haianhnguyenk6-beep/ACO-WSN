@@ -1,3 +1,6 @@
+HISTORICAL INTEGRATION SNAPSHOT — NOT CURRENT CI RESULTS
+For current checks use the release artifact RELEASE_CHECK JSON and GitHub Actions logs.
+
 Ran 100 tests in 25.809s
 
 OK
