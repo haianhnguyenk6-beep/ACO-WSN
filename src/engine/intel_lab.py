@@ -87,8 +87,9 @@ def read_status():
             status['connectivity_error'] = str(e)
     if log.is_file():
         try:
-            with gzip.open(log, 'rt', encoding='utf8', errors='replace') as f:
-                valid = bool(f.readline().split())
+            with gzip.open(log, 'rb') as f:
+                first = f.readline(65537)
+                valid = len(first) <= 65536 and bool(first.split())
             status['readings_ready'] = valid
             status['readings_bytes'] = log.stat().st_size
         except (OSError, ValueError) as e:
@@ -99,6 +100,36 @@ def read_status():
     except ImportError:
         pass
     return status
+
+def voltage_lines(path, max_raw=235000000, max_line=65536):
+    total = 0
+    with gzip.open(path, 'rb') as stream:
+        while True:
+            raw = stream.readline(max_line + 1)
+            if not raw:
+                return
+            total += len(raw)
+            if len(raw) > max_line or total > max_raw:
+                raise ValueError('Voltage log exceeds decompressed size or line limit')
+            yield raw.decode('utf-8', errors='replace')
+
+
+def validate_voltage_log(path, max_raw=235000000, minimum=1):
+    valid = 0
+    for line in voltage_lines(path, max_raw):
+        cols = line.split()
+        if len(cols) != 8 or len(cols[0]) != 10 or cols[0][4] != '-' or cols[0][7] != '-':
+            continue
+        try:
+            mote, voltage = int(cols[3]), float(cols[7])
+        except ValueError:
+            continue
+        if 1 <= mote <= 54 and math.isfinite(voltage) and 1.5 <= voltage <= 3.5:
+            valid += 1
+    if valid < minimum:
+        raise ValueError('No sufficient valid Intel Lab voltage records')
+    return valid
+
 
 def download(kind):
     if kind not in URLS:
@@ -124,10 +155,10 @@ def download(kind):
         if kind == 'connectivity':
             parse_connectivity(tmp)
         else:
-            with gzip.open(tmp, 'rt', encoding='utf8', errors='replace') as f:
-                if len(f.readline().split()) < 7:
-                    raise ValueError('Unexpected measurements header')
+            validate_voltage_log(tmp)
         os.replace(tmp, DATA / name)
+        if kind == 'readings':
+            day_voltage.cache_clear()
         return {'ok': True, 'name': name, 'size_bytes': size, 'source': url, 'sha256': hashlib.sha256((DATA / name).read_bytes()).hexdigest()}
     finally:
         if os.path.exists(tmp):
@@ -149,26 +180,10 @@ def import_readings_gzip(payload):
     try:
         with os.fdopen(fd, 'wb') as out:
             out.write(payload)
-        raw_size, valid = (0, 0)
         try:
-            with gzip.open(tmp, 'rt', encoding='utf8', errors='replace') as f:
-                for line in f:
-                    raw_size += len(line.encode('utf8', 'replace'))
-                    if raw_size > 230000000:
-                        raise ValueError('Dữ liệu giải nén vượt giới hạn 230 MB')
-                    if valid < 3:
-                        cols = line.split()
-                        if len(cols) == 8 and len(cols[0]) == 10 and (cols[0][4] == '-'):
-                            try:
-                                mote, voltage = (int(cols[3]), float(cols[7]))
-                                if 1 <= mote <= 54 and math.isfinite(voltage) and (1.5 <= voltage <= 3.5):
-                                    valid += 1
-                            except (ValueError, OverflowError):
-                                pass
+            validate_voltage_log(tmp, max_raw=230000000)
         except (OSError, EOFError) as e:
             raise ValueError('File gzip bị hỏng hoặc chưa tải xong') from e
-        if valid == 0:
-            raise ValueError('Không tìm thấy bản ghi điện áp Intel Lab hợp lệ trong file')
         final = DATA / 'data.txt.gz'
         os.replace(tmp, final)
         day_voltage.cache_clear()
@@ -182,25 +197,24 @@ def day_voltage(path, mtime_ns):
     """Read ORIGINAL voltage observations; day means are not battery-capacity estimates."""
     accum = defaultdict(lambda: [0.0, 0])
     dates = set()
-    with gzip.open(path, 'rt', encoding='utf8', errors='replace') as stream:
-        for raw in stream:
-            chunks = raw.split()
-            if len(chunks) != 8:
-                continue
-            day = chunks[0]
-            if len(day) != 10 or day[4] != '-' or day[7] != '-':
-                continue
-            try:
-                mote = int(chunks[3])
-                volt = float(chunks[7])
-            except ValueError:
-                continue
-            if not 1 <= mote <= 54 or not math.isfinite(volt) or (not 1.5 <= volt <= 3.5):
-                continue
-            key = (day, mote)
-            accum[key][0] += volt
-            accum[key][1] += 1
-            dates.add(day)
+    for raw in voltage_lines(path):
+        chunks = raw.split()
+        if len(chunks) != 8:
+            continue
+        day = chunks[0]
+        if len(day) != 10 or day[4] != '-' or day[7] != '-':
+            continue
+        try:
+            mote = int(chunks[3])
+            volt = float(chunks[7])
+        except ValueError:
+            continue
+        if not 1 <= mote <= 54 or not math.isfinite(volt) or (not 1.5 <= volt <= 3.5):
+            continue
+        key = (day, mote)
+        accum[key][0] += volt
+        accum[key][1] += 1
+        dates.add(day)
     ordered = sorted(dates)
     by_day = {date: {mote: round(accum[date, mote][0] / accum[date, mote][1], 4) for mote in range(1, 55) if accum[date, mote][1]} for date in ordered}
     return by_day
@@ -455,7 +469,9 @@ def hill_climb_sources(sources, parents, masks, links, goal, max_steps=20, count
         moves.append({'remove': remove, 'add': add, 'expected_energy_mj_per_round': before['expected_energy_mj_per_round']})
     return (current, {'enabled': True, 'applied': True, 'before': base, 'after': before, 'moves': moves, 'candidates_evaluated': evaluated, 'coverage_floor_points': floor, 'delivery_floor_expected': delivery_floor, 'max_steps': max_steps})
 
-def trial(seed=44053, count=48, min_pdr=0.12, radius=4.0, rounds=24, hill_climbing=False, greedy=None):
+def trial(seed=44053, count=48, min_pdr=0.12, radius=4.0, rounds=24, hill_climbing=False, greedy=None, voltage_mode="auto"):
+    if voltage_mode not in ('auto', 'historical', 'measured'):
+        raise ValueError('Invalid voltage mode')
     if not 0 <= int(seed) <= 999999:
         raise ValueError('Seed out of range')
     if count not in (48, 54):
@@ -474,9 +490,11 @@ def trial(seed=44053, count=48, min_pdr=0.12, radius=4.0, rounds=24, hill_climbi
     dates = []
     voltage_by_day = {}
     log = DATA / 'data.txt.gz'
-    if log.is_file():
+    if voltage_mode != 'historical' and log.is_file():
         voltage_by_day = day_voltage(str(log), log.stat().st_mtime_ns)
         dates = sorted(voltage_by_day)
+    if voltage_mode == 'measured' and not dates:
+        raise ValueError('Measured voltage unavailable')
     voltage = voltage_by_day[dates[0]] if dates else {}
     result = {}
     routed = {}
@@ -524,12 +542,12 @@ def trial(seed=44053, count=48, min_pdr=0.12, radius=4.0, rounds=24, hill_climbi
     sink_x = sum((x for x, y in loc.values())) / len(loc)
     sink_y = sum((y for x, y in loc.values())) / len(loc)
     provenance = read_status()
-    return {'seed': seed, 'nodes': [{'id': i, 'x': coords[i][0], 'y': coords[i][1]} for i in ids], 'sink_display': {'id': 0, 'x': round(sink_x, 4), 'y': round(sink_y, 4), 'note': 'schematic_only'}, 'source': 'Intel Lab observed positions and directed, time-averaged PDR (2004)', 'dataset': {'mote_count': count, 'mode': '48 motes + schematic sink (logical 7×7)' if count == 48 else '54 actual motes + schematic sink', 'connectivity_sha256': hashlib.sha256((DATA / 'connectivity.txt').read_bytes()).hexdigest(), 'connectivity_mode': provenance.get('connectivity_mode', 'external_or_downloaded_pdr'), 'pdr_precision_note': provenance.get('pdr_precision_note', ''), 'voltage_loaded': bool(dates), 'measured_voltage_dates': len(dates), 'selected_ids': '1..' + str(count), 'pdr_threshold': min_pdr, 'sensing_radius_m': radius, 'sensing_area': '41m × 32m bounding rectangle; unobstructed disks, not measured'}, 'rounds': rounds, 'paired_random_draws': True, 'greedy': greedy, 'experiment_mode': mode_label(greedy, hill_climbing), 'hill_climbing': bool(hill_climbing), 'algorithms': result, 'warnings': ['Packet delivery is Monte-Carlo sampled from measured long-term PDR, not packet logs.', 'mJ and sensing/connected coverage are modeled, NOT measured Intel Lab outcomes.', 'Algorithm variants are NEW simplified ACO adaptations, not sealed synthetic-study V113 policies.', 'Sink display position is schematic; connectivity to receiver 0 is measured PDR.', 'Bundled offline PDR is 16-bit quantized measured data; max absolute precision loss < 0.00000763.', 'Original voltage readings are bundled offline; the plotted daily voltage is measured, while coverage, packet delivery and energy (mJ) are modeled.', 'No dataset is added to or used to refit the original sealed validation/holdout.']}
+    return {'seed': seed, 'nodes': [{'id': i, 'x': coords[i][0], 'y': coords[i][1]} for i in ids], 'sink_display': {'id': 0, 'x': round(sink_x, 4), 'y': round(sink_y, 4), 'note': 'schematic_only'}, 'source': 'Intel Lab observed positions and directed, time-averaged PDR (2004)', 'dataset': {'mote_count': count, 'mode': '48 motes + schematic sink (logical 7×7)' if count == 48 else '54 actual motes + schematic sink', 'connectivity_sha256': hashlib.sha256((DATA / 'connectivity.txt').read_bytes()).hexdigest(), 'connectivity_mode': provenance.get('connectivity_mode', 'external_or_downloaded_pdr'), 'pdr_precision_note': provenance.get('pdr_precision_note', ''), 'voltage_loaded': bool(dates), 'voltage_mode': 'measured' if dates else 'historical', 'requested_voltage_mode': voltage_mode, 'measured_voltage_dates': len(dates), 'selected_ids': '1..' + str(count), 'pdr_threshold': min_pdr, 'sensing_radius_m': radius, 'sensing_area': '41m × 32m bounding rectangle; unobstructed disks, not measured'}, 'rounds': rounds, 'paired_random_draws': True, 'greedy': greedy, 'experiment_mode': mode_label(greedy, hill_climbing), 'hill_climbing': bool(hill_climbing), 'algorithms': result, 'warnings': ['Packet delivery is Monte-Carlo sampled from measured long-term PDR, not packet logs.', 'mJ and sensing/connected coverage are modeled, NOT measured Intel Lab outcomes.', 'Algorithm variants are NEW simplified ACO adaptations, not sealed synthetic-study V113 policies.', 'Sink display position is schematic; connectivity to receiver 0 is measured PDR.', 'Bundled offline PDR is 16-bit quantized measured data; max absolute precision loss < 0.00000763.', 'Original voltage readings are bundled offline; the plotted daily voltage is measured, while coverage, packet delivery and energy (mJ) are modeled.', 'No dataset is added to or used to refit the original sealed validation/holdout.']}
 
-def trials(start=44053, seeds=3, count=48, min_pdr=0.12, radius=4.0, rounds=24, hill_climbing=False, greedy=None):
+def trials(start=44053, seeds=3, count=48, min_pdr=0.12, radius=4.0, rounds=24, hill_climbing=False, greedy=None, voltage_mode="auto"):
     if not 1 <= seeds <= 8 or not 0 <= start <= 999999 - seeds + 1:
         raise ValueError('Use 1–8 seeds in range')
-    experiments = [trial(start + i, count, min_pdr, radius, rounds, hill_climbing, greedy) for i in range(seeds)]
+    experiments = [trial(start + i, count, min_pdr, radius, rounds, hill_climbing, greedy, voltage_mode) for i in range(seeds)]
     byseed = [{'seed': x['seed'], **{name: dict(x['algorithms'][name]['summary']) for name in ALGORITHMS}} for x in experiments]
     return {'trials': experiments, 'by_seed': byseed, 'algorithm_names': NAMES, 'greedy': greedy, 'experiment_mode': mode_label(greedy, hill_climbing), 'hill_climbing': bool(hill_climbing), 'warning': 'Observed Intel positions + aggregate directed PDR; all outcomes are new modeled experiments.'}
 
