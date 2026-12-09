@@ -60,9 +60,11 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install -r requirements-embedded.txt
+      - run: node --check src/office/ui.js
       - run: python tools/verify_release.py --lang ${{ matrix.language }}
       - run: python tools/build.py --lang ${{ matrix.language }} --zip
       - run: python tools/verify_release.py --lang ${{ matrix.language }} --replay --archive
+      - run: python tools/check_embedded.py --lang ${{ matrix.language }}
       - uses: actions/upload-artifact@v4
         with:
           name: ACO-WSN-final-${{ matrix.language }}
