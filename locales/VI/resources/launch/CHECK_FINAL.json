@@ -5,8 +5,8 @@
   "delivery_manifest": "1001 files verified",
   "locked_validation": "Efficiency original policy: 15/15; not recomputed",
   "live_backend_smoke": {
-    "5453": "PASS: identity, HTML, JS, health",
     "5443": "PASS: identity, HTML, JS, health",
+    "5453": "PASS: identity, HTML, JS, health",
     "intel": "PASS: 3 ACO, G=ON HC=ON",
     "synthetic": "PASS: 3 ACO, G=ON HC=ON"
   },
@@ -16,5 +16,7 @@
   "embedded_object_preinserted": false,
   "windows_bat_and_office_slideshow": "NOT TESTED",
   "full_validation_holdout_recompute": "NOT RUN",
-  "note": "Original scientific policy files and validation seals not changed."
+  "note": "Original scientific policy files and validation seals not changed.",
+  "report_status": "Historical integration snapshot, not the latest CI result",
+  "current_verification": "Use the RELEASE_CHECK file in GitHub Actions artifacts and the current workflow logs."
 }
