@@ -67,6 +67,15 @@ def check_snapshots(payload):
     require(True, 'All 132 end-of-round snapshots agree with engine and topology')
 
 
+def svg_attributes(page, selector, attribute):
+    # Read through Playwright's locator protocol instead of serializing arrays
+    # in a page whose modern built-ins are intentionally disabled.
+    nodes = page.locator(selector)
+    values = [nodes.nth(i).get_attribute(attribute) for i in range(nodes.count())]
+    require(all(value is not None for value in values), f'SVG attributes present: {attribute}')
+    return values
+
+
 def browser_check(secure, plain, context, legacy=False):
     from playwright.sync_api import sync_playwright
     import csv
@@ -134,10 +143,10 @@ def browser_check(secure, plain, context, legacy=False):
                     for round_no in (1, 22, 44):
                         page.locator('#routeRound').evaluate('(el, value) => {el.value = String(value);el.dispatchEvent(new Event("input",{bubbles:true}));}', round_no)
                         snapshot = payload['routing_trace'][arm][round_no - 1]
-                        actual = set(page.locator('#map [data-parent]').evaluate_all('(els) => els.map(e => e.dataset.parent)'))
+                        actual = set(svg_attributes(page, '#map [data-parent]', 'data-parent'))
                         expected = {f'{n}:{p}' for n, p in snapshot['parents'].items()}
                         require(actual == expected, f'{dataset} {arm} round {round_no}: SVG edges equal API')
-                        sources = set(page.locator('#map [data-role="source"]').evaluate_all('(els) => els.map(e => Number(e.dataset.node))'))
+                        sources = {int(value) for value in svg_attributes(page, '#map [data-role="source"]', 'data-node')}
                         require(sources == set(snapshot['awake']), f'{dataset} {arm} round {round_no}: SVG source roles equal API')
                 if legacy:
                     page.click('#export')
