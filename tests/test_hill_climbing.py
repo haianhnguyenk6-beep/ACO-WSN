@@ -24,3 +24,16 @@ class HillClimbingTests(unittest.TestCase):
         s, h = hill_climb_sources(set(), {}, {}, {}, 0.96)
         self.assertEqual(s, set())
         self.assertEqual(h['moves'], [])
+
+    def test_energy_expectation_and_sink_accounting(self):
+        parent = {1: 2, 2: 0}
+        links = {(1, 2): 0.8, (2, 0): 0.9}
+        masks = {1: {0, 1}, 2: {1}}
+        _, with_sink = hill_climb_sources({1}, parent, masks, links, 0.95, max_steps=0)
+        _, without_sink = hill_climb_sources({1}, parent, masks, links, 0.95, max_steps=0, count_sink_rx=False)
+        self.assertAlmostEqual(with_sink['before']['expected_delivered_per_round'], 0.72)
+        self.assertAlmostEqual(with_sink['before']['expected_energy_mj_per_round'], 0.2964)
+        self.assertAlmostEqual(without_sink['before']['expected_energy_mj_per_round'], 0.264)
+        self.assertEqual(with_sink['before']['awake_nodes'], 2)
+        self.assertEqual(with_sink['before']['covered_points'], 2)
+        self.assertAlmostEqual(with_sink['delivery_floor_expected'], 0.684)
