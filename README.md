@@ -4,7 +4,7 @@ Wireless sensor network deployment with coverage, connectivity and energy object
 
 ## Run / Chạy chương trình
 
-Requirements: Python 3.11–3.14, NumPy `>=1.26,<3` for Synthetic. On Windows, run `START_FOR_ALL.bat` for Vietnamese or `START_FOR_ALL.bat EN` for English. The launcher builds the selected edition in `.build/` on first use and starts its original one-click presentation. After editing source, explicitly rebuild before launching. HTTP browser demo is the default; optional Office Content Add-in still requires one-time setup and actual insertion on Windows. No private certificate is bundled.
+Requirements: Python 3.11–3.14, NumPy `>=1.26,<3` for Synthetic. On Windows, run `START_FOR_ALL.bat` for Vietnamese or `START_FOR_ALL.bat EN` for English. The launcher checks the selected edition's source fingerprint and rebuilds `.build/` automatically when inputs change. If Python or the build is unavailable, it opens the source presentation (PDF fallback). HTTP browser demo is the default; optional Office Content Add-in still requires one-time setup and actual insertion on Windows. No private certificate is bundled.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -12,7 +12,7 @@ python tools/build.py --lang both --check
 python tools/build.py --lang both --zip
 ```
 
-The last command produces two independent teaching packages in `dist/`. Unzip a package and run its own `START_FOR_ALL.bat`. `python tools/build.py --lang VI` only materializes files. Close running demos before rebuilding the same edition; `.build` is disposable.
+The last command verifies each edition before publishing its teaching ZIP in `dist/`. Only declared package files are archived; local certificates, virtual environments and build backups are excluded. Unzip a package and run its own `START_FOR_ALL.bat`. `python tools/build.py --lang VI` only materializes files. Close running demos before rebuilding the same edition. Previous builds are retained in `.build/<language>/.previous-*` for recovery; local TLS and the virtual environment are copied to the new build at the same path. A locally edited slide with an inserted Add-in is backed up, not silently carried over; recover it or reinsert the Add-in in the new slide if needed. Keep these backups private and remove them manually when no longer needed.
 
 ## Source layout / Cấu trúc mã nguồn
 
@@ -42,4 +42,4 @@ The readable source names are mapped back to the existing runtime module names o
 3. Review differences in source, tests and evidence separately. New research results should be stored separately from locked datasets; never use delivery manifest updates to claim new scientific validation.
 4. Run a real demo with `START_FOR_ALL.bat`, and verify the optional Embedded view on Windows PowerPoint if needed.
 
-GitHub Actions checks both languages on Ubuntu. `.build/`, `dist/`, virtual environments and local TLS keys are excluded from Git. The GitHub-ready archive has not been pushed. Before making a public repository, review data redistribution rights, paper references, student names in presentations/reports and ownership/licensing of the code. Historical reports are preserved for provenance; the current 57-slide CORRECTED presentation is authoritative for the corrected Lifetime metrics.
+GitHub Actions checks both languages on Ubuntu and Windows, including build-lifecycle regression tests. Windows CI does not exercise Microsoft PowerPoint Slide Show. `.build/`, `dist/`, virtual environments and local TLS keys are excluded from Git. This repository is published on GitHub. Review data redistribution rights, paper references, student names in presentations/reports and ownership/licensing of the code. Historical reports are preserved for provenance; the current 57-slide CORRECTED presentation is authoritative for the corrected Lifetime metrics.
