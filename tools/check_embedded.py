@@ -67,7 +67,7 @@ def check_snapshots(payload):
     require(True, 'All 132 end-of-round snapshots agree with engine and topology')
 
 
-def browser_check(secure, plain, context):
+def browser_check(secure, plain, context, legacy=False):
     from playwright.sync_api import sync_playwright
     import csv
     with sync_playwright() as playwright:
@@ -78,8 +78,28 @@ def browser_check(secure, plain, context):
             page = browser.new_page(ignore_https_errors=True, accept_downloads=True, viewport={'width': 1000, 'height': 440})
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
+            if legacy:
+                page.add_init_script("""Object.defineProperty(document, 'documentMode', {value:11});
+                    window.fetch = undefined;
+                    Object.entries = undefined;
+                    Number.isFinite = undefined;
+                    Number.isInteger = undefined;
+                    Element.prototype.replaceChildren = undefined;
+                    Element.prototype.append = undefined;
+                    navigator.msSaveOrOpenBlob = function (blob, filename) { window.acoSavedCsv = filename; return true; };
+                """)
+            health_path = '**/api/health'
+            page.route(health_path, lambda route: route.fulfill(status=503, content_type='application/json', body='{"error":"TEST backend unavailable"}'))
             page.goto(secure + '/addin/')
-            page.wait_for_function("!document.getElementById('health').textContent.includes('Connecting')")
+            page.wait_for_function("document.getElementById('health').textContent.indexOf('HTTP 503') !== -1")
+            require(page.locator('#retryHealth').is_enabled(), 'Health error exposed and retry enabled')
+            page.unroute(health_path)
+            page.click('#retryHealth')
+            page.wait_for_function("() => /Backend ready|Backend sẵn sàng/.test(document.getElementById('health').textContent)")
+            require(page.locator('#runtime').inner_text().endswith('ES5 / XHR'), 'Runtime diagnostics')
+            if legacy:
+                require('Trident / IE mode 11' in page.locator('#runtime').inner_text(), 'Simulated legacy layout selected (Chromium, not IE11)')
+                require(page.locator('body').evaluate("(el) => el.classList.contains('legacy-layout')"), 'Legacy layout active')
             page.select_option('#dataset', 'intel48')
             page.select_option('#voltage', 'historical')
             if not page.locator('#advanced').evaluate('(el) => el.open'):
@@ -119,12 +139,18 @@ def browser_check(secure, plain, context):
                         require(actual == expected, f'{dataset} {arm} round {round_no}: SVG edges equal API')
                         sources = set(page.locator('#map [data-role="source"]').evaluate_all('(els) => els.map(e => Number(e.dataset.node))'))
                         require(sources == set(snapshot['awake']), f'{dataset} {arm} round {round_no}: SVG source roles equal API')
-                with page.expect_download() as download:
+                if legacy:
                     page.click('#export')
-                with open(download.value.path(), encoding='utf-8', newline='') as stream:
-                    exported = list(csv.DictReader(stream))
+                    require(page.evaluate("window.acoSavedCsv") == 'ACO_live_results.csv', 'Legacy CSV save API called')
+                    require(page.locator('#csvText').is_visible(), 'Legacy CSV copy fallback available')
+                    exported = list(csv.DictReader(page.locator('#csvText').input_value().splitlines()))
+                else:
+                    with page.expect_download() as download:
+                        page.click('#export')
+                    with open(download.value.path(), encoding='utf-8', newline='') as stream:
+                        exported = list(csv.DictReader(stream))
                 require(len(exported) == 3 and all(r['mean_connected_coverage_pct'] == '' and r['post_event_connected_coverage_pct'] != '' for r in exported), 'Browser CSV distinguishes Synthetic post-event coverage')
-            require(not errors, f'Browser JavaScript errors: {errors}')
+            require(not errors, f'Browser JavaScript errors ({"legacy simulation" if legacy else "normal"}): {errors}')
         finally:
             browser.close()
 
@@ -186,6 +212,7 @@ def main():
         require(proof['verified'] and proof['matched_metrics'] == 9, 'Synthetic 7x7 HTTPS Replay')
         if args.browser:
             browser_check(secure, plain, context)
+            browser_check(secure, plain, context, legacy=True)
     finally:
         if proc is not None:
             proc.terminate()
