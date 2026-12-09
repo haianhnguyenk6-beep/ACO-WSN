@@ -97,6 +97,42 @@ def numpy_ready():
     except (ImportError, OSError, ValueError):
         return False
 
+def simulate_with_routes(simulator, *args, **kwargs):
+    """Observe end-of-round state without changing sealed code or shared globals."""
+    from types import FunctionType
+    scope = dict(simulator.__globals__)
+    rooted = scope['rooted_alive_nodes']
+    footprint = scope['activation_footprint']
+    snapshots = []
+
+    def observe_rooted(net, tree, battery):
+        result = rooted(net, tree, battery)
+        snapshots.append({
+            'round': len(snapshots) + 1,
+            'parents': {str(n): int(p) for n, p in sorted(tree.items())},
+            'alive': [n for n in range(1, len(battery)) if battery[n] > 1e-12],
+            'connected': sorted(result),
+        })
+        return result
+
+    def observe_footprint(masks, denom, awake, connected):
+        result = footprint(masks, denom, awake, connected)
+        snapshots[-1]['awake'] = sorted(awake)
+        return result
+
+    scope.update(rooted_alive_nodes=observe_rooted, activation_footprint=observe_footprint)
+    observed = FunctionType(simulator.__code__, scope, simulator.__name__,
+                            simulator.__defaults__, simulator.__closure__)
+    observed.__kwdefaults__ = simulator.__kwdefaults__
+    result = observed(*args, **kwargs)
+    if len(snapshots) != len(result['trace']) or any('awake' not in row for row in snapshots):
+        raise RuntimeError('Routing observer did not capture exactly one snapshot per round')
+    for snapshot, row in zip(snapshots, result['trace']):
+        if snapshot['round'] != row['round'] or len(snapshot['alive']) != row['alive'] or len(snapshot['awake']) != row['awake_sensors']:
+            raise RuntimeError('Routing observer does not match simulator trace')
+    return result, snapshots
+
+
 def simulate_once(query):
     try:
         from v93_benchmark import SIZES, LOAD_REGIMES, read as sci_read
@@ -136,7 +172,17 @@ def simulate_once(query):
     if hc or greedy:
         from synthetic_hc_simulator import simulate
         common.update(greedy=greedy, hill_climbing=hc, all_arms_hc=factorial_mode)
-    outs = {k: simulate(seed, traffic, fault, arm, m, c, p['rounds'], configs[k], **common) for k, arm in arms.items()}
+    route_flag = param('routing_trace', '0')
+    if route_flag not in ('0', '1'):
+        raise ValueError('routing_trace must be 0 or 1')
+    snapshots = {}
+    outs = {}
+    for k, arm in arms.items():
+        args = (seed, traffic, fault, arm, m, c, p['rounds'], configs[k])
+        if route_flag == '1':
+            outs[k], snapshots[k] = simulate_with_routes(simulate, *args, **common)
+        else:
+            outs[k] = simulate(*args, **common)
     if len({tuple((x['attempted'] for x in z['trace'])) for z in outs.values()}) != 1:
         raise AssertionError('Unpaired offered traffic')
     if len({tuple(((x['round'], tuple(x['failed_nodes'])) for x in z['fault_events'])) for z in outs.values()}) != 1:
@@ -144,7 +190,7 @@ def simulate_once(query):
     sel = sci_read(OUT / 'selection.json')
     net = fixed_area_network(seed, side)
     geometry = {'nodes': [{'id': i, 'x': round(x, 7), 'y': round(y, 7)} for i, (x, y) in enumerate(net.coords)], 'edges': [[i, j] for i, adj in net.edges.items() for j in adj if j > i], 'area_side': 4.0, 'radio_radius': 1.54}
-    return {'hill_climbing': hc, 'greedy': greedy, 'factorial_mode': factorial_mode, 'geometry': geometry, 'runs': alias(outs), 'paired': True, 'deployed_policy': sel['selected_policy'], 'deployed': alias(outs['v113' if sel['approved'] else 'v69']), 'notice': 'Exploratory trial only, sealed validation and holdout unchanged.'}
+    return {**({'routing_trace': snapshots} if snapshots else {}), 'hill_climbing': hc, 'greedy': greedy, 'factorial_mode': factorial_mode, 'geometry': geometry, 'runs': alias(outs), 'paired': True, 'deployed_policy': sel['selected_policy'], 'deployed': alias(outs['v113' if sel['approved'] else 'v69']), 'notice': 'Exploratory trial only, sealed validation and holdout unchanged.'}
 
 class Handler(BaseHTTPRequestHandler):
     server_version = 'ACO-WSN-Research-Demo/2.0'
@@ -326,7 +372,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == '/api/v113/simulate':
                 if not numpy_ready():
                     return self.send_json({'error': 'Thiếu NumPy tương thích. Đóng demo, chạy START_FOR_ALL.bat và chọn Y để cài. Intel Lab và dữ liệu đã khóa vẫn dùng được.'}, 503)
-                return self.send_json(simulate_once(validated_query(url.query, {'seed', 'side', 'regime', 'traffic', 'fault', 'hc', 'greedy'})))
+                return self.send_json(simulate_once(validated_query(url.query, {'seed', 'side', 'regime', 'traffic', 'fault', 'hc', 'greedy', 'routing_trace'})))
             if path.startswith('/api/v113/download/'):
                 name = path[len('/api/v113/download/'):]
                 if '/' in name or '%2f' in name.lower():
