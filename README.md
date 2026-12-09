@@ -20,6 +20,14 @@ On slide 41, select Benchmark replay in the live panel. The server fixes Intel t
 
 The local Office/browser API rejects cross-origin requests and admits one non-health API operation at a time per server process. This is a local demo guard, not full authentication or a production security guarantee.
 
+## PowerPoint Embedded acceptance (Windows)
+
+The distributed 57-slide PPTX is the original presentation with the video and browser link, NOT an already-inserted Office Content Add-in. In the extracted VI/EN package, use the language's `SETUP_EMBEDDED_ONCE.bat` and follow the local certificate and Trusted Catalog prompts. Share only the `Office_Addin/Catalog` folder with your own account; never share `Local_TLS`. Restart PowerPoint after catalog registration. On slide 41 choose Home > Add-ins > Advanced > Shared Folder and select ACO WSN Live VI or EN. Save As `Presentation_VI_Embedded.pptx` (in Bai_Lam) or `Presentation_EN_Embedded.pptx` (in Project), preserving the original slide deck.
+
+The launcher will open this separate copy only when its slide 41 references the matching Add-in ID and the local trusted HTTPS endpoint is ready. The verifier does not certify Office runtime behavior. Test the saved copy in PowerPoint Slide Show, switch ACO and routing rounds, run Synthetic 7×7 Replay, and compare the nine metrics. If the catalog is blocked by institutional policy or the WebView fails, use the original browser demo. Do not disable Office security controls. Microsoft setup reference: https://learn.microsoft.com/en-us/office/dev/add-ins/testing/create-a-network-shared-folder-catalog-for-task-pane-and-content-add-ins
+
+Synthetic routing snapshots are optional observations of the original simulator at the end of each round. The original policies and locked source remain unchanged. The browser release test compares SVG edges and node roles to API snapshots. HTTPS read-only dashboard access includes research views; imports and downloads that modify local datasets still require the HTTP mode.
+
 ## Source layout / Cấu trúc mã nguồn
 
 | Path | Purpose |
