@@ -1,11 +1,93 @@
 """Local HTTPS content add-in. Delegates to the original read-only simulation API."""
 import argparse, datetime, importlib.util, os, ssl, sys, hashlib
 from pathlib import Path
+from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 from http.server import ThreadingHTTPServer
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CERT = HERE / 'Local_TLS'
+
+REPLAY_INPUTS = {
+    'connectivity.txt': '25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e',
+    'mote_locs.txt': '3865c0263110c24c40e3377690cecaa552e0575cf56cdb9f5f8bd17130b6bf04',
+    'data.txt.gz': 'd99288c8f406ca6604d359ceaa0d8adfffa79e7095061a1e27dc4399f48c7225',
+}
+REPLAY_REFERENCES = {
+    'intel48': '6ed18294b48212f796edd5fe078b3d013f0fc6915b9e24a1b4589e1b0f5ad8a0',
+    'intel54': '0e8e9cd5aaac7397cb726f066548dcfb9ef77b24167afef184cb6c4c4294800f',
+    'syn5': 'afc5b315f01ab019b297d5c5ad1925237fff6c9a5f9bd91b5bd9c39f247c25a8',
+    'syn7': 'd6f57976b10ac35c5142e77028519d50e5e7e79d2e4dd5850f7d74385a6663df',
+}
+
+
+class ReplayMismatch(ValueError):
+    pass
+
+
+def checked_hash(path, expected):
+    digest = hashlib.sha256()
+    try:
+        with path.open('rb') as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                digest.update(block)
+    except OSError as exc:
+        raise ReplayMismatch(f'Replay input unavailable: {path.name}') from exc
+    if digest.hexdigest() != expected:
+        raise ReplayMismatch(f'Replay checksum mismatch: {path.name}. Restore the bundled file or use Single run.')
+    return expected
+
+
+def replay(app, query):
+    import csv
+    import math
+    import intel_lab
+    q = app.validated_query(query, {'dataset', 'greedy', 'hc'})
+    if set(q) != {'dataset', 'greedy', 'hc'}:
+        raise ValueError('Replay requires dataset, greedy and hc')
+    dataset, greedy, hc = (q[key][0] for key in ('dataset', 'greedy', 'hc'))
+    if dataset not in REPLAY_REFERENCES or greedy not in ('0', '1') or hc not in ('0', '1'):
+        raise ValueError('Invalid replay configuration')
+    reference = ROOT / 'Demo' / f'{dataset}_saved.csv'
+    reference_sha = checked_hash(reference, REPLAY_REFERENCES[dataset])
+    intel = dataset.startswith('intel')
+    seed = 61000 if dataset == 'syn7' else 44053
+    input_hashes = {}
+    if intel:
+        input_hashes = {name: checked_hash(intel_lab.DATA / name, expected) for name, expected in REPLAY_INPUTS.items()}
+        result = intel_lab.trials(start=seed, seeds=4, count=int(dataset[5:]), min_pdr=0.12, radius=4, rounds=24, greedy=greedy == '1', hill_climbing=hc == '1')
+        for name, expected in input_hashes.items():
+            checked_hash(intel_lab.DATA / name, expected)
+        if len(result['trials']) != 4 or any(not row['dataset']['voltage_loaded'] for row in result['trials']):
+            raise ReplayMismatch('Measured-voltage replay did not load all four trials')
+        metrics = {}
+        for key in intel_lab.ALGORITHMS:
+            summaries = [row['algorithms'][key]['summary'] for row in result['trials']]
+            metrics[intel_lab.NAMES[key]] = {label: scale * sum(row[field] for row in summaries) / 4 for label, field, scale in [('Energy_mJ', 'total_energy_mj_model', 1), ('Coverage_pct', 'mean_connected_coverage', 100), ('Demand_delivery_pct', 'mean_delivery_over_potential', 100)]}
+    else:
+        result = app.simulate_once({'seed': [str(seed)], 'side': [dataset[-1]], 'regime': ['aggregate_matched'], 'traffic': ['surge'], 'fault': ['single_relay'], 'greedy': [greedy], 'hc': [hc]})
+        metrics = {intel_lab.NAMES[name]: {'Energy_mJ': result['runs'][key]['energy_mj'], 'Packets_received': result['runs'][key]['delivered'], 'Post_event_coverage_pct': 100 * result['runs'][key]['mean_post_connected_coverage']} for name, key in zip(intel_lab.ALGORITHMS, ('v69', 'v105', 'v113'))}
+    checked_hash(reference, reference_sha)
+    with reference.open(encoding='utf-8-sig', newline='') as stream:
+        rows = [row for row in csv.DictReader(stream) if row['Greedy'] == ('ON' if greedy == '1' else 'OFF') and row['Hill Climbing'] == ('ON' if hc == '1' else 'OFF')]
+    if len(rows) != 3 or {row['ACO'] for row in rows} != set(metrics):
+        raise ReplayMismatch('Invalid reference rows')
+    for row in rows:
+        for field, actual in metrics[row['ACO']].items():
+            expected = float(row[field])
+            if not math.isfinite(actual) or abs(actual - expected) > 0.005001:
+                raise ReplayMismatch(f'Replay differs from slide: {row["ACO"]} / {field}')
+    result['replay'] = {'verified': True, 'dataset': dataset, 'seed_start': seed, 'seed_count': 4 if intel else 1, 'voltage_mode': 'measured' if intel else 'not_applicable', 'reference_sha256': reference_sha, 'input_sha256': input_hashes, 'matched_metrics': 9}
+    return result
+
+
+def allowed_api_request(headers, port, use_http):
+    scheme = 'http' if use_http else 'https'
+    origin = headers.get('Origin')
+    if origin is not None and origin not in (f'{scheme}://localhost:{port}', f'{scheme}://127.0.0.1:{port}'):
+        return False
+    return headers.get('Sec-Fetch-Site', '').lower() not in ('cross-site', 'same-site')
+
 
 def create_cert():
     from cryptography import x509
@@ -47,17 +129,53 @@ def serve(lang, use_http=False):
     port = (5453 if lang == 'VI' else 5454) if use_http else 5443 if lang == 'VI' else 5444
     allowed = {'/api/health', '/api/intel/experiment', '/api/v113/simulate'}
 
+    simulation_slot = BoundedSemaphore(1)
+
     class ContentHandler(app.Handler):
 
+        def setup(self):
+            self.request.settimeout(20)
+            super().setup()
+
         def do_POST(self):
-            if use_http:
+            if not self._allowed_local_host() or not allowed_api_request(self.headers, port, use_http):
+                return self.send_json({'error': 'Local same-origin requests only'}, 403)
+            if not use_http:
+                return self.send_json({'error': 'Read-only add-in'}, 405)
+            if not simulation_slot.acquire(blocking=False):
+                return self.send_json({'error': 'Another simulation is running'}, 429)
+            try:
                 return super().do_POST()
-            return self.send_json({'error': 'Read-only add-in'}, 405)
+            finally:
+                simulation_slot.release()
 
         def do_GET(self):
             if not self._allowed_local_host():
                 return self.send_json({'error': 'Local only'}, 403)
             path = urlsplit(self.path).path
+            if path.startswith('/api/') or path == '/addin/replay':
+                if not allowed_api_request(self.headers, port, use_http):
+                    return self.send_json({'error': 'Local same-origin requests only'}, 403)
+                if path == '/api/health':
+                    return super().do_GET()
+                if not simulation_slot.acquire(blocking=False):
+                    return self.send_json({'error': 'Another simulation is running'}, 429)
+                try:
+                    if path == '/addin/replay':
+                        try:
+                            return self.send_json(replay(app, urlsplit(self.path).query))
+                        except ReplayMismatch as exc:
+                            return self.send_json({'error': str(exc)}, 409)
+                        except (ValueError, TypeError) as exc:
+                            return self.send_json({'error': str(exc)}, 400)
+                        except Exception as exc:
+                            print('Replay failed:', repr(exc), file=sys.stderr)
+                            return self.send_json({'error': 'Replay failed; see local console'}, 500)
+                    if use_http or path in allowed:
+                        return super().do_GET()
+                    return self.send_json({'error': 'Not available in add-in'}, 404)
+                finally:
+                    simulation_slot.release()
             if path in ('/addin/', '/addin/index.html') or (path == '/' and (not use_http)):
                 page = (HERE / 'index.html').read_text(encoding='utf-8').replace('__LANG__', lang)
                 if use_http:
@@ -78,13 +196,7 @@ def serve(lang, use_http=False):
                 target = ROOT / 'Demo' / name
                 mime = 'text/html; charset=utf-8' if name.endswith('.html') else 'text/csv; charset=utf-8'
                 return self.send_data(target.read_bytes(), mime)
-            if path in allowed:
-                if self.headers.get('Sec-Fetch-Site', '').lower() == 'cross-site':
-                    return self.send_json({'error': 'Cross-site API requests are not allowed'}, 403)
-                return super().do_GET()
             if use_http:
-                if path.startswith('/api/') and self.headers.get('Sec-Fetch-Site', '').lower() == 'cross-site':
-                    return self.send_json({'error': 'Cross-site API requests are not allowed'}, 403)
                 return super().do_GET()
             return self.send_json({'error': 'Not available in add-in'}, 404)
     http = ThreadingHTTPServer(('127.0.0.1', port), ContentHandler)
