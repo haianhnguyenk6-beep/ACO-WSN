@@ -24,6 +24,20 @@ class HCExtensionTests(unittest.TestCase):
         rates = observed_rates(hist, len(b))
         self.assertLessEqual(sum(energy_from_rates(net, a, rates)), sum(energy_from_rates(net, tree, rates)) + 1e-09)
         self.assertTrue(all((x['predicted_energy_after'] < x['predicted_energy_before'] for x in m)))
+        initial_cost = energy_from_rates(net, tree, rates)
+        final_cost = energy_from_rates(net, a, rates)
+        pressure = lambda cost: max((cost[i] / b[i] for i in tree if b[i] > 0), default=0.0)
+        self.assertLessEqual(pressure(final_cost), pressure(initial_cost) + 1e-10)
+        self.assertFalse(any(final_cost[i] > b[i] + 1e-10 and initial_cost[i] <= b[i] + 1e-10 for i in tree))
+
+    def test_synthetic_no_forecast_load_has_no_energy_improving_move(self):
+        net = fixed_area_network(61000, 5)
+        battery = net.batteries.copy()
+        tree = shortest_tree(net, battery, {i: 0.0 for i in range(1, len(battery))})
+        refined, moves = refine_tree(net, battery, tree, set(), [[0] * len(battery)] * 8)
+        self.assertEqual(refined, tree)
+        self.assertEqual(moves, [])
+
 
     def test_lifetime_reactive_unchanged(self):
         p = dict(hc_lifetime.protocol(), max_rounds=8, reopt_every_rounds=4)
