@@ -103,5 +103,35 @@ class IntelLabTests(unittest.TestCase):
                         self.assertIn((int(node), parent), intel_lab.parse_connectivity())
                 self.assertFalse(a['dataset']['voltage_loaded'])
                 self.assertNotEqual(a['sink_display']['note'], 'measured')
+
+    def test_sink_path_rejects_cycles_missing_edges_and_invalid_pdr(self):
+        parent = {1: 2, 2: 0}
+        good = {(1, 2): 0.8, (2, 0): 0.9}
+        self.assertEqual(intel_lab.expectation_of_path(1, parent, good), [(1, 2, 0.8), (2, 0, 0.9)])
+        self.assertEqual(intel_lab.expectation_of_path(1, {1: 2, 2: 1}, {(1, 2): 0.8, (2, 1): 0.9}), [])
+        self.assertEqual(intel_lab.expectation_of_path(1, {1: 2}, good), [])
+        for invalid in (None, 0.0, -0.1, 1.1, float('nan'), float('inf')):
+            with self.subTest(pdr=invalid):
+                bad = {(1, 2): 0.8}
+                if invalid is not None:
+                    bad[2, 0] = invalid
+                self.assertEqual(intel_lab.expectation_of_path(1, parent, bad), [])
+
+    def test_all_three_aco_trees_use_directed_thresholded_paths(self):
+        ids = (1, 2, 3, 4)
+        links = {(1, 2): 0.8, (2, 0): 0.9, (1, 0): 0.05, (3, 4): 0.9, (4, 3): 0.9}
+        for mode in intel_lab.ALGORITHMS:
+            with self.subTest(mode=mode):
+                result = intel_lab.optimize_routing(links, ids, 0.12, mode, 44053, {})
+                self.assertEqual(result, intel_lab.optimize_routing(links, ids, 0.12, mode, 44053, {}))
+                tree, evaluations = result
+                self.assertEqual(tree, {1: 2, 2: 0})
+                self.assertEqual(evaluations, 54)
+                for node in tree:
+                    path = intel_lab.expectation_of_path(node, tree, links)
+                    self.assertTrue(path)
+                    self.assertEqual(path[-1][1], 0)
+                    self.assertTrue(all(p >= 0.12 for _, _, p in path))
+
 if __name__ == '__main__':
     unittest.main()
