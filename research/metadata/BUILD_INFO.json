@@ -1,0 +1,16 @@
+{
+  "name": "ACO-WSN Unified V1-V113",
+  "based_on": "V113 source ZIP",
+  "consolidated_date": "2026-11-11",
+  "final_validation_gates_passed": 15,
+  "final_validation_gates_total": 15,
+  "calibration_topologies": 18,
+  "validation_topologies": 24,
+  "holdout_topologies": 36,
+  "interface": "Python standard library localhost HTTP",
+  "runtime_dependencies_for_viewing": [],
+  "runtime_dependencies_for_new_simulations": [
+    "numpy>=1.26,<3"
+  ],
+  "limitation": "V1-V67 historical sources not fully available in V113; this package represents the final integrated code, not archived individual releases."
+}

@@ -1,0 +1,16 @@
+﻿gate_id,criterion,meaning,reactive_aco,reserve_joint_aco,efficiency_aco,scope
+real_joint_route_updates,Thay đổi tuyến thực,"Ít nhất 3 lần đổi parent-route được chấp nhận, không tính ứng viên bị loại.",Baseline - not scored,FAIL,PASS,Original synthetic; independent validation seeds; HC OFF
+observed_feedback_wakes,Đánh thức theo phản hồi,Đủ số lần đánh thức quan sát được.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+early_reactivation,Khôi phục sớm,Đánh thức kịp thời khi chất lượng dịch vụ suy giảm.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+nontrivial_activation,Tắt/mở có ý nghĩa,Có hoạt động nghỉ sensor trên đủ số mạng.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+paired_delivery,Gói nhận ghép cặp,Không suy giảm quá ngưỡng trên các mạng có lỗi.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+paired_joint_service,Dịch vụ + phủ ghép cặp,Duy trì đồng thời QoS và coverage trên các mạng có lỗi.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+paired_connected_coverage,Coverage ghép cặp,Không suy giảm coverage quá ngưỡng ở các cặp mạng.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+coverage_each_cell,Coverage mỗi nhóm,Bảo toàn coverage theo từng tổ hợp kịch bản.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+mean_connected_coverage,Coverage trung bình,Không giảm quá giới hạn coverage cho phép.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+mean_delivered,Gói nhận trung bình,Số gói nhận trung bình sau lỗi không thấp hơn đối chứng.,Baseline - not scored,FAIL,PASS,Original synthetic; independent validation seeds; HC OFF
+joint_service,Vòng joint service,Số vòng đồng thời đạt QoS và coverage không giảm.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+mean_service75,Vòng dịch vụ ≥75%,Số vòng đạt ngưỡng dịch vụ 75% không giảm.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+energy_per_packet,Năng lượng trên mỗi gói,Chi phí mJ/gói không vượt đối chứng.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+total_energy,Tổng năng lượng,Tổng năng lượng sau lỗi không vượt đối chứng.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF
+offered_suppression,Gói nguồn bị giữ lại,Tỷ lệ gói bị giữ lại không vượt ngưỡng công bố.,Baseline - not scored,PASS,PASS,Original synthetic; independent validation seeds; HC OFF

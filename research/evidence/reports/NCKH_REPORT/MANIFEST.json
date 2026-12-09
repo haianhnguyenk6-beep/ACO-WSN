@@ -1,0 +1,28 @@
+{
+  "checksums_sha256": {
+    "BAO_CAO_NCKH_ACO_WSN_INTEL_LAB.pdf": "f25c4802fa7bd16f58478c60a3782b2bb5bf0858379097a9d34b01425c245d09",
+    "SLIDE_BAO_CAO_NCKH_ACO_WSN.pptx": "d7621f728ceec5ca2869b329e3cdff611815cac995548713f811f9caa48c8f9e",
+    "SUMMARY.json": "54fbd0c4b1ff7309c631d4a562dbb96420cf5f328668fa10d22202a88bde7399",
+    "BAO_CAO_NCKH_ACO_WSN_INTEL_LAB.docx": "84c590a244f6d65bfbcedec45a07d7f21ac4d46c76356f137abd454d24f7c4be",
+    "KICH_BAN_BAO_CAO_5_PHUT.md": "e285e1201ee7e5f274ae650c46a3d97583a3aa9b9ce324e554def5dd91243926",
+    "INDEX.html": "90e38d30a31b52356a8f8882b0813831221076fecd102f22977fa88e0b74c156",
+    "RAW_RESULTS.csv": "9a118c2be26b6078d9b22fda61e671eddd899149ee853e71cf77fc3200a23554",
+    "FIGURES/seed_coverage_48_holdout.png": "d29f5112d20e34f71d166ef56a32edb779a1fcdf17c1b14261ea9e33099454e4",
+    "FIGURES/connected_coverage_48_holdout.svg": "8de2e760335713aedd476ee6e3b7e6c559f35b34144cbdbc224c09e5ee9165b9",
+    "FIGURES/energy_54_holdout.png": "6c51c14463ab1423a14182a4b3e568b8c3c5f83d60b3d04bf36f05384b93b14d",
+    "FIGURES/delivery_per_potential_48_holdout.svg": "2931e03dc001311ee05a5b8cc6fa439c2aad2956d288f0f49a1b1d142161707a",
+    "FIGURES/delivery_54_holdout.png": "e2cb69fbc58077bfcd8a96656c11d85684c7f272d695f9aab5e305ee06406a2f",
+    "FIGURES/seed_energy_48_holdout.png": "80554d8865fe973256608e73443463a956f5e55a6a57740bae8b77cfb9c88d07",
+    "FIGURES/energy_mj_48_holdout.svg": "bd4235d9d06b8cd83f6956830f8f10f31c3d4a9222e54252d23fbc63b37d25e8",
+    "FIGURES/energy_coverage_frontier.png": "7c50fd1d32bcecc336f736d2ccbfacd582b873f445fd6af32a1fe3172f69027b",
+    "FIGURES/coverage_54_holdout.png": "cba60fdbe52d9c046b6cb9d4c61715cf100b89f14d5cdb07aa28dd9c3aa1d08c",
+    "FIGURES/delivery_48_holdout.png": "5c270fbe36b418affca6029820c8813103953991b4bd1347cf47dd3521c125fb",
+    "FIGURES/coverage_48_holdout.png": "b81b661aa7178fbdfb03ebfbe30196addaa61723154973de1a490b5bd2d03502",
+    "FIGURES/sensing_coverage_48_holdout.svg": "2e85c9449ccae61c85fec1810e6b3c3c09ba901cf48202d2721a7ec0b04fea3a",
+    "FIGURES/topology_54_measured.png": "c4af9423a0bb7a7928a84c5a9bfc827fc25aeed8cbf7ff75ae65cefb5f9ca09d",
+    "FIGURES/energy_48_holdout.png": "c1f52e7de626c1d75e790062d63cf735c2dd0a887504ab052e042b45398d2438"
+  },
+  "protocol_sha256": "978b31a64adcdf0b7d16a7e5a87a8190c225d6d58cf1c3887cc9323e1d4dd14d",
+  "source_pdr_sha256": "25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e",
+  "mode": "full"
+}

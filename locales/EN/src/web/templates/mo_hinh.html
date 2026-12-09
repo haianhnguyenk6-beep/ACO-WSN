@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACO–WSN | Mathematical Model</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--surface:#162136;--line:#304057;--muted:#a5b6cd;--txt:#f4f8ff;--blue:#4a9eff;--cyan:#58d8ce;--amber:#f8ba66}
+*{box-sizing:border-box}body{background:radial-gradient(circle at 80% 0%,#182f56,transparent 40%),var(--bg);color:var(--txt);font:15px/1.55 system-ui,'Segoe UI',sans-serif;margin:0}
+main{max-width:1180px;margin:auto;padding:28px 22px 60px}.eyebrow{color:var(--cyan);letter-spacing:.13em;font-weight:700;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,43px);line-height:1.2;margin:6px 0}.muted{color:var(--muted)}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+a{color:#89c3ff}a.link{background:#1b2c46;color:#ddecff;padding:9px 14px;border:1px solid var(--line);border-radius:9px;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0.1fr));gap:12px;margin:24px 0}.card{background:var(--surface);padding:19px;border:1px solid var(--line);border-radius:13px}.card small{display:block;color:var(--muted);margin-bottom:9px}.card strong{font-size:25px;line-height:1.1}.card strong.warn{color:var(--amber)}section{margin-top:25px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:21px;margin-top:15px}
+h2{font-size:19px;margin:0 0 13px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted)}.scroll{overflow:auto}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0.1fr));gap:12px}label{font-size:12px;color:var(--muted)}input,select{display:block;background:#0c1727;color:var(--txt);border:1px solid var(--line);padding:11px;width:100%;border-radius:8px;margin-top:5px;font:inherit}button{border:0;background:var(--blue);color:#061628;font-weight:750;padding:11px 20px;border-radius:9px;cursor:pointer;margin-top:15px}button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--amber);padding-left:12px;margin-top:17px}.grid-chart{display:grid;grid-template-columns:repeat(2.1fr);gap:14px}.grid-chart img{display:block;width:100%;border-radius:8px;background:#fff}.pass{color:var(--cyan)}.fail{color:var(--amber)}.mini{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2.1fr)}.cols,.grid-chart{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}}@media(max-width:480px){.cards,.form{grid-template-columns:1fr}}
+
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0.1fr));gap:14px;margin:12px 0}.chart-frame{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#0e1b2e;padding:12px;margin-top:14px;min-height:185px}.chart-frame svg{display:block;width:100%;min-width:550px;height:auto}.chart-frame .axis{fill:#b4c4db;font-size:12px}.chart-frame .grid{stroke:#3b4960;stroke-dasharray:3 5;stroke-width:.8}.chart-frame .legend{font-size:14px;fill:#edf5ff}.chart-frame .marker{stroke:#f8ba66;stroke-dasharray:5 4;stroke-width:1.5}.chart-frame .barlabel{font-size:12px;fill:#f4f8ff}.subtle-btn{border:1px solid #4c6380;background:#233c5e;color:#e7f2ff}.archive{margin-top:18px}.archive summary{cursor:pointer;color:#89c3ff}.archive figure{margin:12px 0}.archive figcaption{font-size:12px;color:var(--muted)}.archive img{max-width:100%}[hidden]{display:none!important}input[type=range]{padding:0;accent-color:var(--cyan);cursor:pointer;margin-top:10px}
+@media(max-width:650px){.controls{grid-template-columns:1fr}}
+
+/* Dynamic topology visualizations are calculated solely from the actual trial. */
+.algorithm-intro{display:grid;grid-template-columns:repeat(3.1fr);gap:12px;margin-top:15px}
+.algorithm-intro>div{background:#0e1b2e;border:1px solid var(--line);border-radius:9px;padding:12px}
+.algorithm-intro strong{display:block;color:var(--cyan);font-size:13px}
+.algorithm-intro span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.algo-grid{display:grid;grid-template-columns:repeat(3,minmax(0.1fr));gap:13px;margin-top:13px}
+.algo-card{background:#0b182a;border:1px solid #3c5269;border-radius:12px;padding:13px;min-width:0}
+.algo-card h3{font-size:15px;line-height:1.3;margin:0;min-height:40px}
+.algo-card .algo-subtitle{font-size:11px;color:var(--muted);min-height:34px;margin-top:5px}
+.algo-card svg.topology{display:block;width:100%;height:auto;max-height:295px;margin:10px auto 7px;border-radius:8px;background:#0d2037}
+.algo-card .telemetry{display:grid;grid-template-columns:repeat(2.1fr);gap:7px;margin:10px 0}
+.algo-card .telemetry div{background:#13283e;border-radius:7px;padding:8px;min-width:0}
+.algo-card .telemetry small{display:block;font-size:10px;color:#b2c6df}
+.algo-card .telemetry strong{font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
+.algo-card svg.spark{display:block;width:100%;height:auto;margin:5px 0 0}
+.algo-card .algo-caption{font-size:11px;color:#b5cae2;margin-top:4px}
+.algo-card .capacity{height:7px;background:#30445e;border-radius:6px;overflow:hidden;margin:6px 0}
+.algo-card .capacity>i{display:block;height:100%;transition:width .18s linear}
+.sink-pulse{animation:sink-heartbeat 2s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes sink-heartbeat{0%{opacity:.1;transform:scale(.85)}55%{opacity:.35;transform:scale(1.5)}100%{opacity:.05;transform:scale(1.75)}}
+@media(prefers-reduced-motion:reduce){.sink-pulse{animation:none}}
+@media(max-width:950px){.algo-grid,.algorithm-intro{grid-template-columns:1fr}}
+.seed-chart{overflow-x:auto}.seed-chart svg{display:block;height:auto;max-width:none}.seed-chart .seed-dot{stroke:#0e2239;stroke-width:1.5}.seed-chart .seed-values{font-variant-numeric:tabular-nums}
+
+/* Intel Lab externally observed topology / separate experimental module. */
+.intel-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.intel-badge{display:inline-block;border:1px solid #378781;border-radius:100px;padding:2px 10px;color:#72e2d4;font-size:12px;font-weight:700}.intel-stats{display:grid;grid-template-columns:repeat(4.1fr);gap:12px;margin:13px 0}.intel-stats div{background:#11263c;border:1px solid #344961;border-radius:10px;padding:12px}.intel-stats strong{display:block;font-size:23px;color:#a8ecfc}.intel-stats small{font-size:11px;color:var(--muted)}.intel-topos{display:grid;grid-template-columns:repeat(3,minmax(0.1fr));gap:12px}.intel-topos article{background:#091b30;border:1px solid #324961;border-radius:12px;padding:13px}.intel-topos article h3{font-size:14px;margin:0 0 7px}.intel-topos svg{width:100%;height:auto;border-radius:8px;background:#0b1a2c}.intel-controls{display:grid;grid-template-columns:repeat(5,minmax(0.1fr));gap:10px}.intel-details{display:grid;grid-template-columns:1fr 1fr;gap:16px}.intel-status{color:#a5e7de;white-space:pre-line}.intel-chart{overflow:auto;border:1px solid #2d4863;background:#0d1e34;border-radius:10px;padding:10px;min-height:150px}.intel-chart svg{display:block;min-width:600px;width:100%;max-height:340px}.intel-topos .tlegend{font-size:11px;color:#a8bed6}.intel-buttons{display:flex;gap:9px;flex-wrap:wrap}.intel-buttons button{font-size:13px}.intel-limits{background:#101e32;border-left:3px solid #f3ba69;padding:12px;font-size:12px;color:#cbd5e4}.intel-controls label{min-width:0}.intel-controls input,.intel-controls select{width:100%}@media(max-width:950px){.intel-controls{grid-template-columns:repeat(3.1fr)}.intel-topos{grid-template-columns:1fr}.intel-details{grid-template-columns:1fr}}@media(max-width:600px){.intel-controls,.intel-stats{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="stylesheet" href="/assets/ux.css">
+<link rel="stylesheet" href="/assets/modern_dashboard.css">
+<link rel="stylesheet" href="/assets/research_ui.css">
+</head>
+<body><a href="#main-content" class="skip-link">Skip navigation to main content</a>
+<aside class="ux-sidebar" id="ux-sidebar" aria-label="Demo navigation">
+  <a class="ux-brand" href="/" aria-label="ACO WSN - Home"><span class="brand-symbol" aria-hidden="true">◈</span><span><strong>ACO / WSN</strong><small>COURSE PROJECT</small></span></a>
+  <div class="ux-sidebar-label">WORKSPACE</div>
+  <nav class="ux-navigation" aria-label="Research sections">
+    <a href="/" class="ux-nav-link"><span aria-hidden="true">⌂</span> Overview</a>
+    <a href="/#validation-section" class="ux-nav-link"><span aria-hidden="true">✓</span> Validation</a>
+    <a href="/#benchmark-section" class="ux-nav-link"><span aria-hidden="true">▥</span> Benchmark</a>
+    <a href="/#seed-coverage-section" class="ux-nav-link"><span aria-hidden="true">⌁</span> Coverage by Seed</a>
+    <a href="/#simulator-section" class="ux-nav-link"><span aria-hidden="true">◈</span> ACO Simulation</a>
+    <a href="/intel-lab" class="ux-nav-link"><span aria-hidden="true">⊙</span> Intel Lab Experiments</a>
+    <a href="/mo-hinh" class="ux-nav-link active" aria-current="page"><span aria-hidden="true">∑</span> Mathematical Model</a>
+    <a href="/aco-tung-buoc" class="ux-nav-link"><span aria-hidden="true">◎</span> ACO Step-by-Step</a>
+    <a href="/phan-tich" class="ux-nav-link"><span aria-hidden="true">▤</span> Three-ACO Analysis</a>
+    <a href="/kiem-chung-thuat-toan" class="ux-nav-link"><span aria-hidden="true">◫</span> Validation Analysis</a>
+    <a href="/bao-cao" class="ux-nav-link"><span aria-hidden="true">▤</span> Reports</a>
+  </nav>
+  <div class="ux-side-bottom"><span class="ux-status" id="ux-status"><span class="status-dot"></span> Checking data</span>
+  <p>Validation criteria are unchanged. Measured inputs and modeled outputs are clearly distinguished.</p>
+  <button class="ux-present-button" type="button" id="ux-present" aria-pressed="false">⛶ Presentation Mode</button></div>
+</aside>
+<div class="ux-mobile-top"><a href="/" class="ux-brand"><span class="brand-symbol">◈</span><span><strong>ACO / WSN</strong><small>COURSE PROJECT</small></span></a><button id="ux-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ux-sidebar">☰</button></div>
+<div class="ux-overlay" id="ux-overlay" hidden></div>
+<main id="main-content" class="ux-subpage research-page">
+<div class="ux-workbar"><div class="ux-crumbs"><span>PROJECT WORKSPACE</span><span class="ux-crumb-divider">/</span><span class="ux-crumb-title">Mathematical Model</span></div><div class="ux-work-actions"><span class="ux-data-pill">Measured inputs and modeled outputs separated</span></div></div>
+<header class="research-hero"><div class="eyebrow">ACO · WSN · COURSE PROJECT</div><h1>Mathematical Model</h1><p>Equations, variable definitions and references to the actual source-code functions. Assumptions are distinguished from measurements.</p></header>
+
+<section class="research-kpis" aria-label="Problem scope">
+ <div><small>54 locations</small><strong>Measured</strong><span>No coordinate optimization</span></div>
+ <div><small>Directed PDR</small><strong>Measured</strong><span>Long-term average</span></div>
+ <div><small>Sensing radius</small><strong>Assumption</strong><span>Circular sensing region, 2–9 m</span></div>
+ <div><small>Energy in mJ</small><strong>Modeled</strong><span>No physical battery calibration</span></div>
+</section>
+<section class="research-panel">
+<h2>1. Optimization problem implemented by the demo</h2>
+<p>The Intel Berkeley Lab dataset has fixed sensor locations. The demo selects <b>sensing nodes</b> and <b>a directed routing tree toward the sink</b>, rather than optimizing new deployment coordinates. Service metrics are evaluated over Monte Carlo seeds using the same PDR matrix.</p>
+<div class="formula-box"><strong>Variables and structure</strong><div>G=(V,E), Sink=0, PDR<sub>ij</sub> ∈ [0.1]</div><div>x<sub>i</sub> ∈ {0.1}: sensor i is sensing; p(i): parent node toward the sink</div><div>r &gt; 0: user-selected sensing radius</div><p>Along route i → p(i) → … → 0, every edge must have PDR<sub>ij</sub> ≥ the threshold, and the tree must be acyclic.</p></div>
+</section>
+<section class="research-panel">
+<h2>General proposed mathematical model</h2>
+<div class="formula-box"><div><strong>min J = λ₁·N<sub>active</sub> + λ₂·E<sub>model</sub> + λ₃·(1−C<sub>connected</sub>) + λ₄·(1−D<sub>potential</sub>)</strong></div>
+<p>Illustrative constraints: C<sub>connected</sub> ≥ C<sub>min</sub>, an acyclic parent tree, all sensing sources connected to the sink, and PDR on each edge ≥ p<sub>min</sub>. The weights λ represent objective priorities and have not been estimated experimentally.</p></div>
+<p class="research-warning"><b>Important:</b> this general model explains the multi-objective research direction, <b>not the fitness function directly optimized by the current code</b>. The implemented objective in <code>route_metric()</code> is described below. Do not use these two functions interchangeably in the defense.</p>
+</section>
+<section class="research-panel">
+<h2>2. Equations and Python implementation</h2>
+<div class="research-formulas">
+<article><h3>Coverage (geometric model)</h3><div class="formula">C = | ∪<sub>i: xᵢ=1</sub> D<sub>i</sub>(r) ∩ G<sub>grid</sub> | / |G<sub>grid</sub>|</div><p>Count the grid cells covered by active sensors. <code>grid_coverage()</code>, <code>union_covered()</code> trong <code>intel_lab.py</code>. Connected coverage counts only sources with a route to the sink.</p></article>
+<article><h3>Link and path probabilities</h3><div class="formula">R(path) ≈ ∏<sub>(i,j)∈path</sub> PDR<sub>ij</sub></div><p>This is a modeled probability assuming independent hops, <b>not a measured multi-hop probability</b>. <code>expectation_of_path()</code> and <code>route_metric()</code>.</p></article>
+<article><h3>Implemented ACO edge cost</h3><div class="formula">b<sub>ij</sub> = 0.1 − ln(max(0.0001, PDR<sub>ij</sub>))</div><div class="formula">w<sub>ij</sub> = b<sub>ij</sub> × v<sub>ij</sub> × j<sub>ij</sub> / τ<sub>ij</sub><sup>0.36</sup></div><p><code>route_tree()</code> uses this cost in reverse shortest-path tree construction from the sink; v is the voltage adjustment and j is random jitter. This is <b>not</b> the classical ACO edge-selection probability.</p></article>
+<article><h3>Pheromone</h3><div class="formula">τ ← max(0.15; 0.83 × τ)</div><div class="formula">τ<sub>ij</sub> ← τ<sub>ij</sub> + 1.3 (on the edges of the best candidate in the iteration)</div><p>As implemented in <code>optimize_routing()</code>: 9 candidates per iteration × 6 iterations = 54 candidate trees. See <a href="/aco-tung-buoc">ACO Step-by-Step</a>.</p></article>
+<article><h3>Implemented routing objective</h3><div class="formula">F = Σ<sub>route/hop</sub> 0.11/PDR × voltage adjustment + Σ<sub>source</sub> [disconnection penalty or (1−R)× coefficient]</div><p>The risk coefficient is 0.6 in Reactive ACO and 1.4 in the other two strategies. This is an explanatory form of <code>route_metric()</code>, not a replacement for the original code.</p></article>
+<article><h3>Modeled energy</h3><div class="formula">E = 0.018 × N<sub>source</sub> + 0.006 × N<sub>awake</sub> + 0.11 × N<sub>Tx</sub> + 0.045 × N<sub>Rx</sub> (mJ/round)</div><p>From <code>trial()</code>. The coefficients are assumptions, <b>not derived from the 2.7 V measurement</b>. Physical battery-saving claims would require current measurements over time.</p></article>
+</div>
+</section>
+<section class="research-panel">
+<h2>3. Processing workflow</h2>
+<div class="process-steps"><span>Read measured locations &amp; PDR</span><span>Build graph using PDR threshold</span><span>ACO constructs routing tree</span><span>Select active sensors</span><span>Simulate packets and energy</span><span>Compare multiple seeds</span></div>
+<p class="research-warning">ACO in the Intel Lab experiment runs <b>before the simulation rounds</b>, not once per round. Adaptive ACO and connectivity repair remain proposed future research directions for this branch.</p>
+</section>
+<section class="research-panel"><h2>4. Objectives and research questions</h2><div class="research-formulas"><article><b>RQ1 · Coverage</b><p>Which strategies maintain high connected coverage while reducing active sensors?</p></article><article><b>RQ2 · Energy efficiency</b><p>How much energy is saved and how much delivered potential demand is traded off?</p></article><article><b>RQ3 · Generalizability</b><p>Are results stable across seeds, sensing radii and link thresholds?</p></article><article><b>Limitations to disclose</b><p>One deployment and one average PDR matrix; no measured hardware energy or time-varying PDR.</p></article></div></section>
+
+<footer class="ux-footer"><strong>ACO / WSN</strong><span>Measured inputs: 54 mote coordinates and PDR; coverage and energy are simulated.</span><a href="/bao-cao">Reports ↗</a></footer>
+</main>
+<script src="/assets/algorithm_display.js" defer></script><script src="/assets/ux.js" defer></script>
+
+</body></html>

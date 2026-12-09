@@ -1,0 +1,19 @@
+{
+  "updated_manifest_entries": [
+    "app.py",
+    "NCKH_REPORT/BAO_CAO_3_ACO.html"
+  ],
+  "removed_duplicate_historical_root_documents": [
+    "RA_SOAT_SAN_SANG_BAO_VE.txt",
+    "BAO_CAO_KIEM_TRA_SAU_SUA_20261130.txt",
+    "BAO_CAO_RA_SOAT_CUOI_ACO_WSN.txt",
+    "BAO_CAO_KIEM_TRA_TOAN_BO.md",
+    "RA_SOAT_VA_SUA_LOI_CUOI.txt",
+    "RA_SOAT_UI_20261130.txt",
+    "RA_SOAT_ANIMATION_63_SLIDE.txt",
+    "RA_SOAT_DONG_BO_HOAN_CHINH.txt",
+    "RA_SOAT_DONG_BO_UI_HC.txt"
+  ],
+  "validation_seals_changed": false,
+  "embedded_preinserted": false
+}

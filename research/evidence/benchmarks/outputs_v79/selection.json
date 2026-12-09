@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "selected_policy": "v69_reactive_fallback",
+  "checks": {
+    "nontrivial_policy": true,
+    "paired_service": false,
+    "paired_delivery": false,
+    "measured_service_gain": true,
+    "mean_delivered_ratio": false,
+    "mean_energy_vs_v69": true,
+    "mean_energy_vs_v78": true,
+    "connectivity": false,
+    "sink_relay_survival": true,
+    "longest_service_streak": true,
+    "service_collapse_onset": true
+  },
+  "stage": "Frozen validation decision; never changed after holdout",
+  "warning": "Synthetic simulation screening is not a physical WSN reliability certification"
+}

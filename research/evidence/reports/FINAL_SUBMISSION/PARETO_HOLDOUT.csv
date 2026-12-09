@@ -1,0 +1,31 @@
+﻿motes,scenario,algorithm,pareto_nondominated_means,dominated_by
+48,base,Reactive ACO,0,Dijkstra All-On
+48,base,Causal Reserve Joint ACO,1,
+48,base,Causal Efficiency ACO,1,
+48,base,Dijkstra All-On,1,
+48,base,Greedy Coverage + Dijkstra,1,
+48,link_stress,Reactive ACO,1,
+48,link_stress,Causal Reserve Joint ACO,1,
+48,link_stress,Causal Efficiency ACO,1,
+48,link_stress,Dijkstra All-On,1,
+48,link_stress,Greedy Coverage + Dijkstra,1,
+48,small_radius,Reactive ACO,0,Dijkstra All-On
+48,small_radius,Causal Reserve Joint ACO,1,
+48,small_radius,Causal Efficiency ACO,1,
+48,small_radius,Dijkstra All-On,1,
+48,small_radius,Greedy Coverage + Dijkstra,1,
+54,base,Reactive ACO,0,Dijkstra All-On
+54,base,Causal Reserve Joint ACO,1,
+54,base,Causal Efficiency ACO,1,
+54,base,Dijkstra All-On,1,
+54,base,Greedy Coverage + Dijkstra,1,
+54,link_stress,Reactive ACO,0,Dijkstra All-On
+54,link_stress,Causal Reserve Joint ACO,1,
+54,link_stress,Causal Efficiency ACO,1,
+54,link_stress,Dijkstra All-On,1,
+54,link_stress,Greedy Coverage + Dijkstra,1,
+54,small_radius,Reactive ACO,0,Dijkstra All-On
+54,small_radius,Causal Reserve Joint ACO,0,Greedy Coverage + Dijkstra
+54,small_radius,Causal Efficiency ACO,1,
+54,small_radius,Dijkstra All-On,1,
+54,small_radius,Greedy Coverage + Dijkstra,1,

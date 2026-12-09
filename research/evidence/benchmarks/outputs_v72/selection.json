@@ -1,0 +1,15 @@
+{
+  "approved": false,
+  "selected_policy": "v69_fixed_fallback",
+  "validation_checks": {
+    "drift_detection": true,
+    "stationary_alerts": true,
+    "real_policy_route_changes": true,
+    "paired_delivery_guard": true,
+    "mean_post_delivery_guard": true,
+    "mean_post_energy_gain": false,
+    "mean_alive_guard": true
+  },
+  "source": "Only V72 validation, determined and sealed before V72 holdout",
+  "caveat": "Scientific confidence is limited by synthetic modeling; these rules are not a safety certificate."
+}

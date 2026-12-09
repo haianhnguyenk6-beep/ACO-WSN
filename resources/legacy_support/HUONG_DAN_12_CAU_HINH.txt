@@ -1,0 +1,9 @@
+THỰC NGHIỆM INTEL LAB – 3 ACO × 4 CHẾ ĐỘ
+1. Chạy START_FOR_ALL.bat, mở Thực nghiệm Intel Lab.
+2. Tắt cả Greedy/Hill Climbing: ACO thuần, tất cả nguồn có tuyến về Sink.
+3. Bật riêng Greedy; bật riêng Hill Climbing; bật cả hai. Các tùy chọn áp dụng cho cả 3 họ ACO.
+4. Chọn “So sánh cả 12 cấu hình” để chạy ghép cặp và xuất CSV.
+5. Chọn “Chính sách gốc” nếu cần tái lập chính sách trước mở rộng (Reserve/Efficiency có Greedy nội tại). Hai công tắc mới tạm khóa ở chế độ này.
+6. Mặc định 48 mote, seed 44053, 4 seed, PDR 0,12, bán kính 4 m; 24 vòng.
+7. Báo cáo: phụ lục 2×2, CSV 96 bản ghi, slide 63 trang, script Anh/Việt mới.
+Phạm vi: Intel Lab, trang Phân tích chạy trực tiếp và synthetic 4×4–7×7. Tại “Chạy thử một topology mới”, tắt cả hai để giữ chính sách gốc, hoặc chọn Greedy/HC độc lập và So sánh cả 12 cấu hình. Greedy synthetic giữ tập phủ và ≥95% nhu cầu dự kiến; HC đổi parent. Tuổi thọ và kiểm chứng gốc giữ nguyên giao thức; không gán 15/15 cho thử nghiệm mới. Chưa kiểm tra Windows trực tiếp.

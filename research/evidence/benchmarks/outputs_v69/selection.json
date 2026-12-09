@@ -1,0 +1,15 @@
+{
+  "selected_policy": "v69_aco_ridge",
+  "approved": true,
+  "validation_gates": {
+    "delivered_pair_gate": true,
+    "mean_packets_gate": true,
+    "mean_energy_gate": true,
+    "alive_gate": true,
+    "nontrivial_route_gate": true
+  },
+  "nondegrading_delivered_topologies": 12,
+  "topologies_with_route_changes": 11,
+  "selection_source": "validation ONLY; selected before holdout",
+  "warning": "A passed empirical gate is not a probabilistic safety certificate for lifetime or hardware."
+}

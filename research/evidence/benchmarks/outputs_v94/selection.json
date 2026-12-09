@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "checks": {
+    "nontrivial_activation": true,
+    "paired_delivery": false,
+    "paired_joint_service": false,
+    "paired_connected_coverage": true,
+    "coverage_each_cell": true,
+    "mean_connected_coverage": true,
+    "mean_delivered": true,
+    "joint_service": false,
+    "energy_per_packet": true,
+    "total_energy": true,
+    "offered_suppression": true
+  },
+  "selected_policy": "v69_all_awake_reference_cross_density",
+  "stage": "Locked before holdout",
+  "explanation": "V94 is not hardware-certified; prior V90 approval was only original 5x5 setting."
+}

@@ -1,0 +1,9 @@
+{
+  "sha256": {
+    "protocol.json": "6916c6e9b4f4eb35abed3362703b30e44be8a49c4144bc92cde3c4acfbb74357",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "calibration_risk.json": "37e1b1a88a8dcd028e03457b68edd0869316bc2ad3b5eb67306fd69316f1a0e7",
+    "calibration_pairs.csv": "518f6cd62deeb16017188710fa70b05a1dfdc1b59ea64d58e63a08be59369b34"
+  }
+}

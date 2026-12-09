@@ -1,0 +1,10 @@
+{
+  "version": "V92",
+  "calibration_topologies": 18,
+  "fault_topologies": 12,
+  "harm_topologies": 0,
+  "observed_harm_rate": 0.0,
+  "wilson_upper": 0.1203877,
+  "risk_scale": 0.9699031,
+  "method": "Wilson upper observed paired harm; heuristic scaling; no guaranteed hardware risk bound"
+}

@@ -1,0 +1,11 @@
+{
+  "version": "V69",
+  "files": {
+    "protocol.json": "e010f7928727f7a67ff3574a0d6d5486b9e7e3a8ae92b197b746f65669084d66",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "validation.json": "066d655267179c09860a07f0d3f54783e7ad250bfc65bdffbb60a3bf7d0229ab",
+    "selection.json": "8094af74cfc9772cbe26eea44460ec3bc4566d8c3cfee782613ed1d3555e07e0"
+  },
+  "note": "Audit-only SHA256 manifest, generated from validation artifacts BEFORE first holdout run. Not a digital signature."
+}

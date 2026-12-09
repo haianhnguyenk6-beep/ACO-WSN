@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACO–WSN | Báo cáo</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--surface:#162136;--line:#304057;--muted:#a5b6cd;--txt:#f4f8ff;--blue:#4a9eff;--cyan:#58d8ce;--amber:#f8ba66}
+*{box-sizing:border-box}body{background:radial-gradient(circle at 80% 0%,#182f56,transparent 40%),var(--bg);color:var(--txt);font:15px/1.55 system-ui,'Segoe UI',sans-serif;margin:0}
+main{max-width:1180px;margin:auto;padding:28px 22px 60px}.eyebrow{color:var(--cyan);letter-spacing:.13em;font-weight:700;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,43px);line-height:1.2;margin:6px 0}.muted{color:var(--muted)}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+a{color:#89c3ff}a.link{background:#1b2c46;color:#ddecff;padding:9px 14px;border:1px solid var(--line);border-radius:9px;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.card{background:var(--surface);padding:19px;border:1px solid var(--line);border-radius:13px}.card small{display:block;color:var(--muted);margin-bottom:9px}.card strong{font-size:25px;line-height:1.1}.card strong.warn{color:var(--amber)}section{margin-top:25px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:21px;margin-top:15px}
+h2{font-size:19px;margin:0 0 13px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted)}.scroll{overflow:auto}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label{font-size:12px;color:var(--muted)}input,select{display:block;background:#0c1727;color:var(--txt);border:1px solid var(--line);padding:11px;width:100%;border-radius:8px;margin-top:5px;font:inherit}button{border:0;background:var(--blue);color:#061628;font-weight:750;padding:11px 20px;border-radius:9px;cursor:pointer;margin-top:15px}button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--amber);padding-left:12px;margin-top:17px}.grid-chart{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid-chart img{display:block;width:100%;border-radius:8px;background:#fff}.pass{color:var(--cyan)}.fail{color:var(--amber)}.mini{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.cols,.grid-chart{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}}@media(max-width:480px){.cards,.form{grid-template-columns:1fr}}
+
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.chart-frame{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#0e1b2e;padding:12px;margin-top:14px;min-height:185px}.chart-frame svg{display:block;width:100%;min-width:550px;height:auto}.chart-frame .axis{fill:#b4c4db;font-size:12px}.chart-frame .grid{stroke:#3b4960;stroke-dasharray:3 5;stroke-width:.8}.chart-frame .legend{font-size:14px;fill:#edf5ff}.chart-frame .marker{stroke:#f8ba66;stroke-dasharray:5 4;stroke-width:1.5}.chart-frame .barlabel{font-size:12px;fill:#f4f8ff}.subtle-btn{border:1px solid #4c6380;background:#233c5e;color:#e7f2ff}.archive{margin-top:18px}.archive summary{cursor:pointer;color:#89c3ff}.archive figure{margin:12px 0}.archive figcaption{font-size:12px;color:var(--muted)}.archive img{max-width:100%}[hidden]{display:none!important}input[type=range]{padding:0;accent-color:var(--cyan);cursor:pointer;margin-top:10px}
+@media(max-width:650px){.controls{grid-template-columns:1fr}}
+
+/* Dynamic topology visualizations are calculated solely from the actual trial. */
+.algorithm-intro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.algorithm-intro>div{background:#0e1b2e;border:1px solid var(--line);border-radius:9px;padding:12px}
+.algorithm-intro strong{display:block;color:var(--cyan);font-size:13px}
+.algorithm-intro span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.algo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:13px}
+.algo-card{background:#0b182a;border:1px solid #3c5269;border-radius:12px;padding:13px;min-width:0}
+.algo-card h3{font-size:15px;line-height:1.3;margin:0;min-height:40px}
+.algo-card .algo-subtitle{font-size:11px;color:var(--muted);min-height:34px;margin-top:5px}
+.algo-card svg.topology{display:block;width:100%;height:auto;max-height:295px;margin:10px auto 7px;border-radius:8px;background:#0d2037}
+.algo-card .telemetry{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
+.algo-card .telemetry div{background:#13283e;border-radius:7px;padding:8px;min-width:0}
+.algo-card .telemetry small{display:block;font-size:10px;color:#b2c6df}
+.algo-card .telemetry strong{font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
+.algo-card svg.spark{display:block;width:100%;height:auto;margin:5px 0 0}
+.algo-card .algo-caption{font-size:11px;color:#b5cae2;margin-top:4px}
+.algo-card .capacity{height:7px;background:#30445e;border-radius:6px;overflow:hidden;margin:6px 0}
+.algo-card .capacity>i{display:block;height:100%;transition:width .18s linear}
+.sink-pulse{animation:sink-heartbeat 2s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes sink-heartbeat{0%{opacity:.1;transform:scale(.85)}55%{opacity:.35;transform:scale(1.5)}100%{opacity:.05;transform:scale(1.75)}}
+@media(prefers-reduced-motion:reduce){.sink-pulse{animation:none}}
+@media(max-width:950px){.algo-grid,.algorithm-intro{grid-template-columns:1fr}}
+.seed-chart{overflow-x:auto}.seed-chart svg{display:block;height:auto;max-width:none}.seed-chart .seed-dot{stroke:#0e2239;stroke-width:1.5}.seed-chart .seed-values{font-variant-numeric:tabular-nums}
+
+/* Intel Lab externally observed topology / separate experimental module. */
+.intel-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.intel-badge{display:inline-block;border:1px solid #378781;border-radius:100px;padding:2px 10px;color:#72e2d4;font-size:12px;font-weight:700}.intel-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:13px 0}.intel-stats div{background:#11263c;border:1px solid #344961;border-radius:10px;padding:12px}.intel-stats strong{display:block;font-size:23px;color:#a8ecfc}.intel-stats small{font-size:11px;color:var(--muted)}.intel-topos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.intel-topos article{background:#091b30;border:1px solid #324961;border-radius:12px;padding:13px}.intel-topos article h3{font-size:14px;margin:0 0 7px}.intel-topos svg{width:100%;height:auto;border-radius:8px;background:#0b1a2c}.intel-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.intel-details{display:grid;grid-template-columns:1fr 1fr;gap:16px}.intel-status{color:#a5e7de;white-space:pre-line}.intel-chart{overflow:auto;border:1px solid #2d4863;background:#0d1e34;border-radius:10px;padding:10px;min-height:150px}.intel-chart svg{display:block;min-width:600px;width:100%;max-height:340px}.intel-topos .tlegend{font-size:11px;color:#a8bed6}.intel-buttons{display:flex;gap:9px;flex-wrap:wrap}.intel-buttons button{font-size:13px}.intel-limits{background:#101e32;border-left:3px solid #f3ba69;padding:12px;font-size:12px;color:#cbd5e4}.intel-controls label{min-width:0}.intel-controls input,.intel-controls select{width:100%}@media(max-width:950px){.intel-controls{grid-template-columns:repeat(3,1fr)}.intel-topos{grid-template-columns:1fr}.intel-details{grid-template-columns:1fr}}@media(max-width:600px){.intel-controls,.intel-stats{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="stylesheet" href="/assets/ux.css">
+<link rel="stylesheet" href="/assets/modern_dashboard.css">
+</head>
+<body><a href="#main-content" class="skip-link">Bỏ qua menu, tới nội dung chính</a>
+<aside class="ux-sidebar" id="ux-sidebar" aria-label="Điều hướng demo">
+  <a class="ux-brand" href="/" aria-label="ACO WSN - Trang chủ"><span class="brand-symbol" aria-hidden="true">◈</span><span><strong>ACO / WSN</strong><small>BÀI TẬP LỚN</small></span></a>
+  <div class="ux-sidebar-label">KHÔNG GIAN LÀM VIỆC</div>
+  <nav class="ux-navigation" aria-label="Các khu vực nghiên cứu">
+    <a href="/" class="ux-nav-link"><span aria-hidden="true">⌂</span> Tổng quan</a>
+    <a href="/#validation-section" class="ux-nav-link"><span aria-hidden="true">✓</span> Kiểm chứng</a>
+    <a href="/#benchmark-section" class="ux-nav-link"><span aria-hidden="true">▥</span> Benchmark</a>
+    <a href="/#seed-coverage-section" class="ux-nav-link"><span aria-hidden="true">⌁</span> Coverage theo seed</a>
+    <a href="/#simulator-section" class="ux-nav-link"><span aria-hidden="true">◈</span> Mô phỏng ACO</a>
+    <a href="/intel-lab" class="ux-nav-link"><span aria-hidden="true">⊙</span> Thực nghiệm Intel Lab</a>
+    <a href="/mo-hinh" class="ux-nav-link"><span aria-hidden="true">∑</span> Mô hình toán</a>
+    <a href="/aco-tung-buoc" class="ux-nav-link"><span aria-hidden="true">◎</span> ACO từng bước</a>
+    <a href="/phan-tich" class="ux-nav-link"><span aria-hidden="true">▤</span> Phân tích 3 thuật toán ACO</a>
+    <a href="/kiem-chung-thuat-toan" class="ux-nav-link"><span aria-hidden="true">◫</span> Phân tích kiểm chứng</a>
+    <a href="/bao-cao" class="ux-nav-link active" aria-current="page"><span aria-hidden="true">▤</span> Báo cáo</a>
+  </nav>
+  <div class="ux-side-bottom"><span class="ux-status" id="ux-status"><span class="status-dot"></span> Đang kiểm tra dữ liệu</span>
+  <p>Điều kiện kiểm chứng được giữ nguyên. Các kết quả đo thực và mô hình được phân biệt rõ ràng.</p>
+  <button class="ux-present-button" type="button" id="ux-present" aria-pressed="false">⛶ Chế độ trình chiếu</button></div>
+</aside>
+<div class="ux-mobile-top"><a href="/" class="ux-brand"><span class="brand-symbol">◈</span><span><strong>ACO / WSN</strong><small>BÀI TẬP LỚN</small></span></a><button id="ux-menu" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="ux-sidebar">☰</button></div>
+<div class="ux-overlay" id="ux-overlay" hidden></div>
+<main id="main-content" class="ux-subpage">
+<div class="ux-workbar" aria-label="Ngữ cảnh trang"><div class="ux-crumbs"><span>KHÔNG GIAN BÀI TẬP</span><span class="ux-crumb-divider">/</span><span class="ux-crumb-title">Báo cáo</span></div><div class="ux-work-actions"><span class="ux-data-pill">Dữ liệu đã tích hợp</span><span class="ux-mode-pill">ACO · WSN</span></div></div>
+
+<div class="ux-page-heading"><div class="eyebrow">THƯ VIỆN · KẾT QUẢ THỰC NGHIỆM</div><h1>Báo cáo bài tập lớn</h1><p>Chọn một nhóm bên dưới để <strong>hiện các chức năng</strong> tương ứng. Các tài liệu, CSV và biểu đồ mở trực tiếp từ dashboard nội bộ.</p>
+<div class="ux-page-actions"><a class="ux-outline-link" href="/">← Tổng quan</a><a class="ux-outline-link" href="/intel-lab">Thực nghiệm Intel Lab ↗</a></div></div>
+<section class="box ux-research" id="research-files" aria-label="Chức năng báo cáo">
+  <div class="ux-section-title"><span class="ux-section-kicker">TRUNG TÂM BÁO CÁO</span><h2>Chọn chức năng cần xem</h2><p>Bấm vào từng thẻ để hiện các tài liệu và thao tác chi tiết; không cần mở thư mục mã nguồn.</p></div>
+  <div class="ux-report-panels">
+   <details class="ux-report-panel" id="report-final"><summary><span class="ux-report-icon">01</span><span><strong>Báo cáo bài tập lớn</strong><small>Báo cáo Word và PDF về 3 biến thể ACO</small></span><span class="ux-panel-chevron" aria-hidden="true">⌄</span></summary>
+     <div class="ux-panel-body"><p class="report-names">Trong các bảng hẹp của báo cáo, Reactive, Reserve Joint và Efficiency lần lượt là tên viết gọn của Reactive ACO, Causal Reserve Joint ACO và Causal Efficiency ACO.</p><a href="/NCKH_REPORT/BAO_CAO_3_ACO.html">Mở tổng hợp ↗</a><a href="/NCKH_REPORT/BAO_CAO_3_ACO.pdf" target="_blank" rel="noopener">Xem báo cáo PDF ↗</a><a href="/NCKH_REPORT/BAO_CAO_3_ACO.docx">Tải Word hoàn chỉnh ↗</a><a href="/NCKH_REPORT/PHU_LUC_HILL_CLIMBING.md">Phụ lục Hill Climbing mới ↗</a><a href="/NCKH_REPORT/ACO_FACTORIAL_2X2.csv">CSV 12 cấu hình Intel Greedy/HC ↗</a><a href="/NCKH_REPORT/SYNTHETIC_FACTORIAL_2X2.csv">CSV 12 cấu hình synthetic (2 ca thử) ↗</a><a href="/NCKH_REPORT/PHU_LUC_DOI_CHUNG_2X2.md">Phụ lục đối chứng 2×2 ↗</a><a href="/NCKH_REPORT/INTEL_2X2_SUMMARY.csv">Tổng hợp 12 cấu hình Intel ↗</a><a href="/NCKH_REPORT/SYNTHETIC_2X2_COMPARISON.csv">So sánh synthetic ↗</a><a href="/NCKH_REPORT/VALIDATION_15_GATES.csv">CSV 15 điều kiện ↗</a><a href="/NCKH_REPORT/HUONG_DAN_CSV.md">Hướng dẫn chọn CSV ↗</a><a href="/NCKH_REPORT/DANH_MUC_CSV.csv">Danh mục CSV ↗</a><a href="/NCKH_REPORT/LOCKED_RESERVE_VALIDATION_PAIRS.csv">Reserve Joint validation ghép cặp ↗</a><a href="/NCKH_REPORT/LOCKED_RESERVE_HOLDOUT_PAIRS.csv">Reserve Joint holdout ghép cặp ↗</a><a href="/NCKH_REPORT/LOCKED_EFFICIENCY_VALIDATION_PAIRS.csv">Efficiency validation ghép cặp ↗</a><a href="/NCKH_REPORT/LOCKED_EFFICIENCY_HOLDOUT_PAIRS.csv">Efficiency holdout ghép cặp ↗</a><a href="/NCKH_REPORT/HC_PAIRED.csv">CSV Intel 24 vòng HC OFF/ON ↗</a><a href="/NCKH_REPORT/HC_SYNTHETIC_PAIRED.csv">CSV HC synthetic 7×7 ↗</a><a href="/NCKH_REPORT/HC_LIFETIME_PAIRED.csv">CSV HC tuổi thọ Intel ↗</a><a href="/NCKH_REPORT/HC_EXTENSION_SUMMARY.json">Tổng hợp mở rộng ↗</a></div>
+   </details>
+   <details class="ux-report-panel" id="report-intel"><summary><span class="ux-report-icon">02</span><span><strong>Đối chứng Intel Lab</strong><small>3 biến thể ACO, biểu đồ coverage và năng lượng theo seed</small></span><span class="ux-panel-chevron" aria-hidden="true">⌄</span></summary>
+     <div class="ux-panel-body"><a href="/NCKH_REPORT/BAO_CAO_3_ACO.html">Mở tổng hợp 3 ACO (benchmark gốc) ↗</a><a href="/NCKH_REPORT/RAW_3_ACO.csv">Xuất CSV chỉ 3 ACO ↗</a><a href="/NCKH_REPORT/THONG_KE_HOLDOUT_3_ACO.csv">Thống kê holdout và CI ↗</a><a href="/NCKH_REPORT/CI_GHEP_CAP_3_ACO.csv">CI đối chứng ghép cặp ↗</a><a href="/NCKH_REPORT/FIGURES/ACO3_COVERAGE_THEO_SEED.png" target="_blank" rel="noopener">Biểu đồ coverage theo seed ↗</a><a href="/NCKH_REPORT/FIGURES/ACO3_ENERGY_COVERAGE.png" target="_blank" rel="noopener">Biểu đồ đánh đổi năng lượng – coverage ↗</a><a href="/intel-lab">Chạy lại trên dữ liệu Intel Lab ↗</a></div>
+   </details>
+   <details class="ux-report-panel" id="report-lifetime"><summary><span class="ux-report-icon">03</span><span><strong>Đánh giá tuổi thọ</strong><small>Dữ liệu tuổi thọ gốc (HC OFF) và thăm dò HC OFF/ON</small></span><span class="ux-panel-chevron" aria-hidden="true">⌄</span></summary>
+     <div class="ux-panel-body"><a href="/NCKH_REPORT/LIFETIME_SUMMARY_3_ACO.csv">Bảng tuổi thọ CSV ↗</a><a href="/NCKH_REPORT/LIFETIME_RAW_3_ACO.csv">Dữ liệu chi tiết CSV ↗</a><a href="/NCKH_REPORT/FIGURES/ACO3_LIFETIME.png" target="_blank" rel="noopener">Biểu đồ tuổi thọ ↗</a></div>
+   </details>
+   <details class="ux-report-panel" id="report-docs"><summary><span class="ux-report-icon">04</span><span><strong>Slide và kiểm chứng</strong><small>Slide 3 ACO và giao thức kiểm chứng synthetic đã khóa</small></span><span class="ux-panel-chevron" aria-hidden="true">⌄</span></summary>
+     <div class="ux-panel-body"><a href="/NCKH_REPORT/SLIDE_3_ACO.pptx">Tải slide 63 trang (có đối chứng 2×2) ↗</a><a href="/NCKH_REPORT/SLIDE_3_ACO.pdf" target="_blank" rel="noopener">Xem slide PDF ↗</a><a href="/NCKH_REPORT/SCRIPT_PRESENTATION.docx">Kịch bản thuyết trình và demo tiếng Việt (Word) ↗</a><a href="/NCKH_REPORT/REPRODUCTION_SUMMARY.txt">Tổng hợp tái lập ↗</a><a href="/NCKH_REPORT/XAC_MINH_Q1_Q2.csv">Nguồn xác minh Q1/Q2 (CSV) ↗</a><a href="/NCKH_REPORT/REPRODUCTION_EVIDENCE.zip">Bằng chứng tái lập (ZIP) ↗</a><a href="/api/v113/download/protocol.json">Giao thức kiểm thử đã khóa ↗</a><a href="/api/v113/download/selection.json">Quyết định thuật toán đã khóa ↗</a></div>
+   </details>
+  </div>
+  <div class="ux-report-hint">Lưu ý: liên kết PDR và tọa độ Intel Lab là dữ liệu đo thực; năng lượng, coverage và tuổi thọ là kết quả mô hình. Các kết quả validation/holdout đã khóa được giữ nguyên.</div>
+</section>
+<section class="box ux-report-preview" aria-label="Biểu đồ nghiên cứu">
+ <div class="ux-section-title"><span class="ux-section-kicker">KẾT QUẢ TRỰC QUAN</span><h2>Biểu đồ tổng hợp 3 biến thể ACO</h2><p>Đây là <strong>ảnh kết quả mô phỏng đã lưu của 3 biến thể ACO</strong>, không tự cập nhật khi bạn chạy seed mới. Nhấn vào hình để xem ảnh đầy đủ hoặc <a href="/phan-tich">mở trang Phân tích 3 thuật toán ACO</a> để xem số liệu theo bộ lọc.</p></div>
+ <div class="ux-preview-grid"><a href="/NCKH_REPORT/FIGURES/ACO3_ENERGY_DELIVERY.png" target="_blank" rel="noopener"><img loading="lazy" src="/NCKH_REPORT/FIGURES/ACO3_ENERGY_DELIVERY.png" alt="Biểu đồ đánh đổi mục tiêu đa tiêu chí"><span>Đánh đổi năng lượng – gói nhận (3 ACO)</span></a>
+ <a href="/NCKH_REPORT/FIGURES/ACO3_LIFETIME.png" target="_blank" rel="noopener"><img loading="lazy" src="/NCKH_REPORT/FIGURES/ACO3_LIFETIME.png" alt="Biểu đồ tuổi thọ dịch vụ chung"><span>Tuổi thọ dịch vụ mạng (3 ACO)</span></a></div>
+</section>
+<footer class="ux-footer"><strong>ACO / WSN</strong><span>Tất cả tài liệu báo cáo được phục vụ trên trang này; không thay đổi dữ liệu nghiên cứu</span><a href="/">Tổng quan ↗</a></footer>
+</main><script src="/assets/algorithm_display.js" defer></script><script src="/assets/ux.js" defer></script></body></html>

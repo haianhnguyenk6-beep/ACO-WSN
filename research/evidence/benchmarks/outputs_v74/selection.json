@@ -1,0 +1,16 @@
+{
+  "approved": false,
+  "selected_policy": "v69_reactive_fallback",
+  "checks": {
+    "actual_policy_changes": true,
+    "paired_packet_guard": false,
+    "paired_service_guard": false,
+    "mean_delivery_guard": true,
+    "mean_energy_gain": true,
+    "mean_sink_relay_guard": true,
+    "mean_service_guard": false,
+    "mean_reachability_guard": true
+  },
+  "phase": "Validation only; computed and sealed before holdout",
+  "warning": "Simulation gate, not field safety certification"
+}

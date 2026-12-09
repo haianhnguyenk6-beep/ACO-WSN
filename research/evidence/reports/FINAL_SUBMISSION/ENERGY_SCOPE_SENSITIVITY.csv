@@ -1,0 +1,31 @@
+﻿motes,scenario,algorithm,original_energy_mj_model_including_sink_rx,removed_sink_rx_energy_mj_model,sensor_only_energy_mj_sensitivity,sink_rx_fraction_percent,note
+48,base,Reactive ACO,204.487313,30.143437,174.343875,14.741,computed sensitivity; locked original benchmark left untouched
+48,base,Causal Reserve Joint ACO,141.075312,20.889375,120.185937,14.8073,computed sensitivity; locked original benchmark left untouched
+48,base,Causal Efficiency ACO,104.54075,16.018125,88.522625,15.3224,computed sensitivity; locked original benchmark left untouched
+48,base,Dijkstra All-On,203.400542,30.177187,173.223354,14.8363,computed sensitivity; locked original benchmark left untouched
+48,base,Greedy Coverage + Dijkstra,146.169146,21.659062,124.510083,14.8178,computed sensitivity; locked original benchmark left untouched
+48,link_stress,Reactive ACO,204.787729,30.179062,174.608667,14.7368,computed sensitivity; locked original benchmark left untouched
+48,link_stress,Causal Reserve Joint ACO,141.129167,20.881875,120.247292,14.7963,computed sensitivity; locked original benchmark left untouched
+48,link_stress,Causal Efficiency ACO,104.594375,16.033125,88.56125,15.3289,computed sensitivity; locked original benchmark left untouched
+48,link_stress,Dijkstra All-On,203.400542,30.177187,173.223354,14.8363,computed sensitivity; locked original benchmark left untouched
+48,link_stress,Greedy Coverage + Dijkstra,146.169146,21.659062,124.510083,14.8178,computed sensitivity; locked original benchmark left untouched
+48,small_radius,Reactive ACO,204.487313,30.143437,174.343875,14.741,computed sensitivity; locked original benchmark left untouched
+48,small_radius,Causal Reserve Joint ACO,186.224708,26.685937,159.538771,14.33,computed sensitivity; locked original benchmark left untouched
+48,small_radius,Causal Efficiency ACO,152.716979,21.643125,131.073854,14.172,computed sensitivity; locked original benchmark left untouched
+48,small_radius,Dijkstra All-On,203.400542,30.177187,173.223354,14.8363,computed sensitivity; locked original benchmark left untouched
+48,small_radius,Greedy Coverage + Dijkstra,184.007042,26.719687,157.287354,14.521,computed sensitivity; locked original benchmark left untouched
+54,base,Reactive ACO,229.983313,32.9625,197.020813,14.3326,computed sensitivity; locked original benchmark left untouched
+54,base,Causal Reserve Joint ACO,159.58675,22.907812,136.678937,14.3545,computed sensitivity; locked original benchmark left untouched
+54,base,Causal Efficiency ACO,116.839333,17.597812,99.241521,15.0615,computed sensitivity; locked original benchmark left untouched
+54,base,Dijkstra All-On,228.561021,32.986875,195.574146,14.4324,computed sensitivity; locked original benchmark left untouched
+54,base,Greedy Coverage + Dijkstra,164.271938,23.699063,140.572875,14.4267,computed sensitivity; locked original benchmark left untouched
+54,link_stress,Reactive ACO,229.984458,32.9475,197.036958,14.326,computed sensitivity; locked original benchmark left untouched
+54,link_stress,Causal Reserve Joint ACO,159.236187,22.888125,136.348062,14.3737,computed sensitivity; locked original benchmark left untouched
+54,link_stress,Causal Efficiency ACO,116.832292,17.626875,99.205417,15.0873,computed sensitivity; locked original benchmark left untouched
+54,link_stress,Dijkstra All-On,228.561021,32.986875,195.574146,14.4324,computed sensitivity; locked original benchmark left untouched
+54,link_stress,Greedy Coverage + Dijkstra,164.271938,23.699063,140.572875,14.4267,computed sensitivity; locked original benchmark left untouched
+54,small_radius,Reactive ACO,229.983313,32.9625,197.020813,14.3326,computed sensitivity; locked original benchmark left untouched
+54,small_radius,Causal Reserve Joint ACO,208.856229,28.95,179.906229,13.8612,computed sensitivity; locked original benchmark left untouched
+54,small_radius,Causal Efficiency ACO,170.979271,23.772187,147.207083,13.9035,computed sensitivity; locked original benchmark left untouched
+54,small_radius,Dijkstra All-On,228.561021,32.986875,195.574146,14.4324,computed sensitivity; locked original benchmark left untouched
+54,small_radius,Greedy Coverage + Dijkstra,205.442458,29.020312,176.422146,14.1258,computed sensitivity; locked original benchmark left untouched

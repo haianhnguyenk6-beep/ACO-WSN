@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "selected_policy": "v90_previous_validated",
+  "checks": {
+    "nontrivial": true,
+    "paired_service": true,
+    "paired_delivery": true,
+    "all_strata_service": true,
+    "all_strata_delivery": true,
+    "mean_service_gain": false,
+    "mean_delivered": true,
+    "mean_energy": true,
+    "all_strata_energy": true,
+    "multi_service": false,
+    "connectivity": false
+  },
+  "stage": "Frozen before independent holdout",
+  "explanation": "On rejection, retain prior V90 validation-selected policy; no certification for other densities."
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACO–WSN | Mô phỏng và đối chứng thuật toán</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--surface:#162136;--line:#304057;--muted:#a5b6cd;--txt:#f4f8ff;--blue:#4a9eff;--cyan:#58d8ce;--amber:#f8ba66}
+*{box-sizing:border-box}body{background:radial-gradient(circle at 80% 0%,#182f56,transparent 40%),var(--bg);color:var(--txt);font:15px/1.55 system-ui,'Segoe UI',sans-serif;margin:0}
+main{max-width:1180px;margin:auto;padding:28px 22px 60px}.eyebrow{color:var(--cyan);letter-spacing:.13em;font-weight:700;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,43px);line-height:1.2;margin:6px 0}.muted{color:var(--muted)}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+a{color:#89c3ff}a.link{background:#1b2c46;color:#ddecff;padding:9px 14px;border:1px solid var(--line);border-radius:9px;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.card{background:var(--surface);padding:19px;border:1px solid var(--line);border-radius:13px}.card small{display:block;color:var(--muted);margin-bottom:9px}.card strong{font-size:25px;line-height:1.1}.card strong.warn{color:var(--amber)}section{margin-top:25px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:21px;margin-top:15px}
+h2{font-size:19px;margin:0 0 13px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted)}.scroll{overflow:auto}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label{font-size:12px;color:var(--muted)}input,select{display:block;background:#0c1727;color:var(--txt);border:1px solid var(--line);padding:11px;width:100%;border-radius:8px;margin-top:5px;font:inherit}button{border:0;background:var(--blue);color:#061628;font-weight:750;padding:11px 20px;border-radius:9px;cursor:pointer;margin-top:15px}button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--amber);padding-left:12px;margin-top:17px}.grid-chart{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid-chart img{display:block;width:100%;border-radius:8px;background:#fff}.pass{color:var(--cyan)}.fail{color:var(--amber)}.mini{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.cols,.grid-chart{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}}@media(max-width:480px){.cards,.form{grid-template-columns:1fr}}
+
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.chart-frame{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#0e1b2e;padding:12px;margin-top:14px;min-height:185px}.chart-frame svg{display:block;width:100%;min-width:550px;height:auto}.chart-frame .axis{fill:#b4c4db;font-size:12px}.chart-frame .grid{stroke:#3b4960;stroke-dasharray:3 5;stroke-width:.8}.chart-frame .legend{font-size:14px;fill:#edf5ff}.chart-frame .marker{stroke:#f8ba66;stroke-dasharray:5 4;stroke-width:1.5}.chart-frame .barlabel{font-size:12px;fill:#f4f8ff}.subtle-btn{border:1px solid #4c6380;background:#233c5e;color:#e7f2ff}.archive{margin-top:18px}.archive summary{cursor:pointer;color:#89c3ff}.archive figure{margin:12px 0}.archive figcaption{font-size:12px;color:var(--muted)}.archive img{max-width:100%}[hidden]{display:none!important}input[type=range]{padding:0;accent-color:var(--cyan);cursor:pointer;margin-top:10px}
+@media(max-width:650px){.controls{grid-template-columns:1fr}}
+
+/* Dynamic topology visualizations are calculated solely from the actual trial. */
+.algorithm-intro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.algorithm-intro>div{background:#0e1b2e;border:1px solid var(--line);border-radius:9px;padding:12px}
+.algorithm-intro strong{display:block;color:var(--cyan);font-size:13px}
+.algorithm-intro span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.algo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:13px}
+.algo-card{background:#0b182a;border:1px solid #3c5269;border-radius:12px;padding:13px;min-width:0}
+.algo-card h3{font-size:15px;line-height:1.3;margin:0;min-height:40px}
+.algo-card .algo-subtitle{font-size:11px;color:var(--muted);min-height:34px;margin-top:5px}
+.algo-card svg.topology{display:block;width:100%;height:auto;max-height:295px;margin:10px auto 7px;border-radius:8px;background:#0d2037}
+.algo-card .telemetry{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
+.algo-card .telemetry div{background:#13283e;border-radius:7px;padding:8px;min-width:0}
+.algo-card .telemetry small{display:block;font-size:10px;color:#b2c6df}
+.algo-card .telemetry strong{font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
+.algo-card svg.spark{display:block;width:100%;height:auto;margin:5px 0 0}
+.algo-card .algo-caption{font-size:11px;color:#b5cae2;margin-top:4px}
+.algo-card .capacity{height:7px;background:#30445e;border-radius:6px;overflow:hidden;margin:6px 0}
+.algo-card .capacity>i{display:block;height:100%;transition:width .18s linear}
+.sink-pulse{animation:sink-heartbeat 2s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes sink-heartbeat{0%{opacity:.1;transform:scale(.85)}55%{opacity:.35;transform:scale(1.5)}100%{opacity:.05;transform:scale(1.75)}}
+@media(prefers-reduced-motion:reduce){.sink-pulse{animation:none}}
+@media(max-width:950px){.algo-grid,.algorithm-intro{grid-template-columns:1fr}}
+.seed-chart{overflow-x:auto}.seed-chart svg{display:block;height:auto;max-width:none}.seed-chart .seed-dot{stroke:#0e2239;stroke-width:1.5}.seed-chart .seed-values{font-variant-numeric:tabular-nums}
+
+/* Intel Lab externally observed topology / separate experimental module. */
+.intel-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.intel-badge{display:inline-block;border:1px solid #378781;border-radius:100px;padding:2px 10px;color:#72e2d4;font-size:12px;font-weight:700}.intel-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:13px 0}.intel-stats div{background:#11263c;border:1px solid #344961;border-radius:10px;padding:12px}.intel-stats strong{display:block;font-size:23px;color:#a8ecfc}.intel-stats small{font-size:11px;color:var(--muted)}.intel-topos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.intel-topos article{background:#091b30;border:1px solid #324961;border-radius:12px;padding:13px}.intel-topos article h3{font-size:14px;margin:0 0 7px}.intel-topos svg{width:100%;height:auto;border-radius:8px;background:#0b1a2c}.intel-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.intel-details{display:grid;grid-template-columns:1fr 1fr;gap:16px}.intel-status{color:#a5e7de;white-space:pre-line}.intel-chart{overflow:auto;border:1px solid #2d4863;background:#0d1e34;border-radius:10px;padding:10px;min-height:150px}.intel-chart svg{display:block;min-width:600px;width:100%;max-height:340px}.intel-topos .tlegend{font-size:11px;color:#a8bed6}.intel-buttons{display:flex;gap:9px;flex-wrap:wrap}.intel-buttons button{font-size:13px}.intel-limits{background:#101e32;border-left:3px solid #f3ba69;padding:12px;font-size:12px;color:#cbd5e4}.intel-controls label{min-width:0}.intel-controls input,.intel-controls select{width:100%}@media(max-width:950px){.intel-controls{grid-template-columns:repeat(3,1fr)}.intel-topos{grid-template-columns:1fr}.intel-details{grid-template-columns:1fr}}@media(max-width:600px){.intel-controls,.intel-stats{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="stylesheet" href="/assets/ux.css">
+<link rel="stylesheet" href="/assets/modern_dashboard.css">
+</head>
+<body><a href="#main-content" class="skip-link">Bỏ qua menu, tới nội dung chính</a>
+<aside class="ux-sidebar" id="ux-sidebar" aria-label="Điều hướng demo">
+  <a class="ux-brand" href="/" aria-label="ACO WSN - Trang chủ"><span class="brand-symbol" aria-hidden="true">◈</span><span><strong>ACO / WSN</strong><small>BÀI TẬP LỚN</small></span></a>
+  <div class="ux-sidebar-label">KHÔNG GIAN LÀM VIỆC</div>
+  <nav class="ux-navigation" aria-label="Các khu vực nghiên cứu">
+    <a href="/" class="ux-nav-link active"><span aria-hidden="true">⌂</span> Tổng quan</a>
+    <a href="/#validation-section" class="ux-nav-link"><span aria-hidden="true">✓</span> Kiểm chứng</a>
+    <a href="/#benchmark-section" class="ux-nav-link"><span aria-hidden="true">▥</span> Benchmark</a>
+    <a href="/#seed-coverage-section" class="ux-nav-link"><span aria-hidden="true">⌁</span> Coverage theo seed</a>
+    <a href="/#simulator-section" class="ux-nav-link"><span aria-hidden="true">◈</span> Mô phỏng ACO</a>
+    <a href="/intel-lab" class="ux-nav-link"><span aria-hidden="true">⊙</span> Thực nghiệm Intel Lab</a>
+    <a href="/mo-hinh" class="ux-nav-link"><span aria-hidden="true">∑</span> Mô hình toán</a>
+    <a href="/aco-tung-buoc" class="ux-nav-link"><span aria-hidden="true">◎</span> ACO từng bước</a>
+    <a href="/phan-tich" class="ux-nav-link"><span aria-hidden="true">▤</span> Phân tích 3 thuật toán ACO</a>
+    <a href="/kiem-chung-thuat-toan" class="ux-nav-link"><span aria-hidden="true">◫</span> Phân tích kiểm chứng</a>
+    <a href="/bao-cao" class="ux-nav-link"><span aria-hidden="true">▤</span> Báo cáo</a>
+  </nav>
+  <div class="ux-side-bottom"><span class="ux-status" id="ux-status"><span class="status-dot"></span> Đang kiểm tra dữ liệu</span>
+  <p>Điều kiện kiểm chứng được giữ nguyên. Các kết quả đo thực và mô hình được phân biệt rõ ràng.</p>
+  <button class="ux-present-button" type="button" id="ux-present" aria-pressed="false">⛶ Chế độ trình chiếu</button></div>
+</aside>
+<div class="ux-mobile-top"><a href="/" class="ux-brand"><span class="brand-symbol">◈</span><span><strong>ACO / WSN</strong><small>BÀI TẬP LỚN</small></span></a><button id="ux-menu" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="ux-sidebar">☰</button></div>
+<div class="ux-overlay" id="ux-overlay" hidden></div>
+<main id="main-content">
+<div class="ux-workbar" aria-label="Ngữ cảnh trang"><div class="ux-crumbs"><span>KHÔNG GIAN BÀI TẬP</span><span class="ux-crumb-divider">/</span><span class="ux-crumb-title">Tổng quan</span></div><div class="ux-work-actions"><span class="ux-data-pill">Dữ liệu đã tích hợp</span><span class="ux-mode-pill">ACO · WSN</span></div></div>
+
+
+<header class="ux-hero" id="overview">
+ <div class="ux-hero-copy"><div class="eyebrow"><span class="ux-eyebrow-dot"></span> WIRELESS SENSOR NETWORKS / RESEARCH DASHBOARD</div>
+ <h1>Tối ưu mạng cảm biến<br><span>với thuật toán ACO</span></h1>
+ <p>Quan sát topology · đối chứng 3 biến thể ACO trong báo cáo bài tập lớn · phân tích coverage, connectivity, năng lượng và tuổi thọ mô hình.</p>
+ <div class="ux-hero-actions"><a class="ux-primary-link" href="/intel-lab">Khám phá dữ liệu Intel Lab <span aria-hidden="true">↗</span></a><a class="ux-outline-link" href="/#simulator-section">Chạy mô phỏng <span aria-hidden="true">↗</span></a></div>
+ <div class="ux-hero-footer"><span><i></i> Intel Lab · 54 mote</span><span><i></i> Dữ liệu offline</span><span><i></i> Kết quả tái lập</span></div></div>
+ <div class="ux-hero-art" aria-hidden="true"><svg viewBox="0 0 370 300" fill="none" role="img"><g stroke="#245d77" stroke-width="1.2" opacity=".65"><path d="M40 95L100 45 163 104 236 55 309 122 343 210 251 263 155 236 61 231Z"/><path d="M40 95L155 236 236 55 251 263 100 45 309 122 61 231 163 104 343 210"/><path d="M100 45L343 210 61 231 236 55 40 95 251 263"/></g><g fill="#38d9ca" stroke="#b9fff4" stroke-width="2"><circle cx="40" cy="95" r="6"/><circle cx="100" cy="45" r="7"/><circle cx="163" cy="104" r="5"/><circle cx="236" cy="55" r="8"/><circle cx="309" cy="122" r="6"/><circle cx="343" cy="210" r="6"/><circle cx="251" cy="263" r="7"/><circle cx="155" cy="236" r="8"/><circle cx="61" cy="231" r="6"/></g><circle cx="182" cy="158" r="33" stroke="#5ecae1" stroke-opacity=".24"/><circle cx="182" cy="158" r="54" stroke="#5ecae1" stroke-opacity=".2"/><circle cx="182" cy="158" r="8" fill="#ffc67a"/><text x="182" y="198" text-anchor="middle" fill="#b4dcf2" font-size="11">NETWORK SINK</text><path d="M182 158L163 104M182 158L155 236M182 158L236 55M182 158L251 263" stroke="#70f0df" stroke-width="2" stroke-dasharray="4 5"/></svg><span class="ux-hero-art-label">TOPOLOGY / LIVE EXPLORATION</span></div>
+</header>
+<div class="ux-context-strip"><strong>CHỌN QUY TRÌNH</strong><button type="button" data-go="intel">01 · Dữ liệu thực</button><button type="button" data-go="benchmark">02 · Đối chứng</button><button type="button" data-go="grid7">03 · Mạng 7×7</button><a href="/bao-cao">04 · Báo cáo ↗</a></div>
+<div class="cards ux-kpis"><div class="card"><small>Tiêu chí validation</small><strong id="gates">—</strong><div class="mini">15 điều kiện đã khóa</div></div><div class="card"><small>Thuật toán đã chọn</small><strong id="selected" class="warn" style="font-size:19px">—</strong><div class="mini">Lựa chọn trước holdout</div></div><div class="card"><small>Lần đổi tuyến ACO</small><strong id="routes">—</strong><div class="mini">Validation · accepted thật</div></div><div class="card"><small>Holdout độc lập</small><strong id="count">—</strong><div class="mini">Topology chưa dùng để chọn policy</div></div></div>
+<details class="ux-disclosure"><summary>Giới hạn khoa học & cách diễn giải kết quả <span>Đọc trước khi báo cáo</span></summary><div class="note">Chỉ là kiểm nghiệm mô phỏng. Khi sensor ngủ, nó ngừng đo và phát gói nguồn nhưng vẫn có thể chuyển tiếp gói; nhu cầu gói tiềm ẩn luôn được giữ trong mẫu số. Causal Efficiency ACO giới hạn một lần đổi tuyến gần đồng mức năng lượng trên mạng 4×4; sensor mất kết nối Sink có thể chuyển sang sensing-off. Không sử dụng holdout để chọn lại chính sách.</div></details>
+<section class="box ux-methods"><h2>Ba thuật toán ACO trên cùng điều kiện thử nghiệm</h2><p class="muted">Ứng dụng giữ mô phỏng mạng sensor, ACO có ràng buộc năng lượng/coverage/connectivity, phản ứng khi lỗi relay, đối chứng giữa ba thuật toán trên cùng seed và lịch lỗi, dữ liệu validation/holdout đã khóa và chế độ chạy thử tương tác.</p><div class="algorithm-intro">
+<div><strong>Reactive ACO</strong><span>Định tuyến phản ứng và sàng lọc rủi ro pin.</span></div>
+<div><strong>Causal Reserve Joint ACO</strong><span>Kết hợp ACO với bộ lọc QoS, năng lượng và coverage.</span></div>
+<div><strong>Causal Efficiency ACO</strong><span>ACO cân bằng dự trữ relay, bảo vệ dịch vụ và standby khi mất kết nối.</span></div>
+</div></section>
+<section class="cols ux-validation" id="validation-section"><div class="box"><h2>Đối chứng validation</h2><div id="validation" class="scroll">Đang tải dữ liệu…</div></div><div class="box"><h2>Đối chứng holdout</h2><div id="holdout" class="scroll">Đang tải dữ liệu…</div></div></section>
+<section class="box ux-checks"><h2>Điều kiện kiểm chứng</h2><div id="checks" class="scroll">Đang tải dữ liệu…</div></section>
+<section id="benchmark-section" class="box">
+<h2>Biểu đồ benchmark – dữ liệu đã khóa</h2>
+<p class="muted mini">Biểu đồ tương tác lấy trực tiếp từ <code>validation.json</code> / <code>holdout.json</code>, không sử dụng ảnh để thay thế số liệu. Chọn tập benchmark và chỉ số để cập nhật biểu đồ.</p>
+<div class="controls">
+<label>Tập benchmark<select id="benchmark-source" aria-label="Chọn tập benchmark"><option value="validation">Validation – 24 topology</option><option value="holdout">Holdout – 36 topology</option></select></label>
+<label>Chỉ số benchmark<select id="benchmark-metric" aria-label="Chọn chỉ số benchmark"></select></label>
+</div>
+<div id="benchmark-meta" class="mini" aria-live="polite">Đang tải kết quả…</div>
+<div id="benchmark-chart" class="chart-frame" aria-live="polite">Đang dựng biểu đồ…</div>
+
+</section>
+<section class="box" id="seed-coverage-section">
+<h2>Độ bao phủ theo từng seed · benchmark đã khóa</h2>
+<p class="muted mini">Mỗi điểm là độ bao phủ trung bình <strong>sau khi có lỗi</strong> của một seed trong tập validation hoặc holdout độc lập. Có cả sensing coverage và sink-connected coverage. Dữ liệu lấy từ kết quả niêm phong; không có 7×7 trong các tập đã khóa.</p>
+<div class="controls">
+<label>Tập dữ liệu<select id="seed-coverage-source"><option value="validation">Validation · 24 seed</option><option value="holdout">Holdout · 36 seed</option></select></label>
+<label>Kiểu độ bao phủ<select id="seed-coverage-kind"><option value="connected">Sink-connected coverage</option><option value="sensing">Sensing coverage</option></select></label>
+<label>Lọc mật độ lưới<select id="seed-coverage-side"><option value="all">Tất cả 4×4, 5×5, 6×6</option><option value="4">4×4</option><option value="5">5×5</option><option value="6">6×6</option></select></label>
+<label>Cách hiển thị<select id="seed-coverage-mode" aria-label="Hiển thị độ bao phủ theo seed"><option value="split" selected>Tách 3 thuật toán (mặc định)</option><option value="overlay">Chồng 3 đường để so sánh</option></select></label>
+</div>
+<div id="seed-coverage-info" class="mini" aria-live="polite"></div>
+<p class="mini seed-chart-note">Ba biểu đồ dùng chung thang đo 0–100%, không dịch chuyển dữ liệu khi các đường trùng nhau. Bộ validation/holdout đã khóa không bao gồm 7×7.</p>
+<div id="seed-coverage-chart" class="chart-frame seed-chart"></div>
+<div id="seed-coverage-deltas" class="seed-delta-block" aria-live="polite"></div>
+<details class="seed-original-table"><summary>Xem bảng số liệu gốc theo từng seed</summary>
+<div id="seed-coverage-table" class="scroll"></div>
+</details>
+</section>
+<section class="box" id="simulator-section"><h2>Chạy thử một topology mới</h2><div class="form">
+<label>Seed<input id="seed" type="number" min="0" max="999999" value="44053"></label>
+<label>Quy mô<select id="side"><option value="4">4×4</option><option value="5" selected>5×5</option><option value="6">6×6</option><option value="7">7×7 · 48 sensor + Sink</option></select></label>
+<label>Phân bổ tải<select id="regime"><option value="aggregate_matched">Aggregate matched</option><option value="per_sensor">Per sensor</option></select></label>
+<label>Lưu lượng<select id="traffic"><option value="surge">Tăng đột biến (Surge)</option><option value="stationary">Ổn định (Stationary)</option><option value="collapse">Sụt giảm (Collapse)</option><option value="hotspot_shift">Dịch chuyển hotspot</option></select></label>
+<label>Kịch bản lỗi relay<select id="fault"><option value="single_relay">Một relay bị lỗi</option><option value="none">Không xảy ra lỗi</option><option value="staggered_relays">Nhiều relay lỗi nối tiếp</option></select></label>
+<label>Greedy (thăm dò)<select id="synthetic-greedy"><option value="0">Tắt · chính sách gốc</option><option value="1">Bật · chọn nguồn sensing</option></select></label><label>Hill Climbing (thăm dò)<select id="synthetic-hc"><option value="0">Tắt · chính sách gốc</option><option value="1">Bật · tối ưu cây định tuyến</option></select></label></div><div class="bar" style="justify-content:flex-start;flex-wrap:wrap"><button id="run">Chạy đối chứng 3 thuật toán</button><button id="run-multi" class="subtle-btn">Chạy 3 seed liên tiếp</button><button id="run-factorial" class="subtle-btn">So sánh cả 12 cấu hình</button></div><p class="mini">Hai tùy chọn áp dụng cho cả 3 ACO, kể cả Reactive. Greedy bổ sung giữ vùng phủ kết nối ban đầu và ≥95% nhu cầu dự kiến từ nguồn có tuyến; HC tối ưu parent trên cây. Tắt cả hai để chạy chính sách gốc (có thể có cơ chế chọn nguồn nội tại). Không thay đổi validation đã khóa.</p><p id="synthetic-factorial-identity" class="run-identity" role="status" hidden></p><div id="synthetic-factorial-results" class="scroll" hidden></div><button id="synthetic-factorial-csv" class="subtle-btn" type="button" hidden disabled>Xuất CSV 12 cấu hình</button><div id="trial-status" class="mini" role="status" aria-live="polite">Chọn seed và bấm Chạy. Biểu đồ dưới đây sẽ đồng bộ với kết quả vừa chạy.</div><p id="synthetic-run-identity" class="run-identity" role="status" hidden></p><div id="trial" class="scroll" style="margin-top:15px">Có thể chọn seed mới để kiểm tra tương tác. Đây là thăm dò, không làm thay đổi kết quả đã khóa.</div>
+<div id="live-seed-block" class="box" hidden style="margin-top:16px">
+<h2>Biểu đồ coverage · lần chạy mới</h2>
+<p class="mini muted"><strong>Chạy 1 seed:</strong> xem coverage qua 44 vòng; <strong>chạy 3 seed:</strong> so sánh coverage theo seed. Các seed được chạy trong <strong>cùng một cấu hình lưới, traffic, tải và lỗi</strong>. Giá trị là trung bình sau sự kiện lỗi, lấy từ kết quả 44 vòng của từng thuật toán. Kết quả 7×7 chỉ dành cho thử nghiệm khám phá, không được gộp vào validation đã khóa.</p>
+<div class="controls"><label>Chỉ số coverage<select id="live-seed-kind"><option value="connected">Sink-connected coverage</option><option value="sensing">Sensing coverage</option></select></label><label>Cách hiển thị<select id="live-seed-mode"><option value="split" selected>Tách 3 thuật toán (mặc định)</option><option value="overlay">Chồng 3 đường để so sánh</option></select></label></div>
+<div id="live-seed-meta" class="mini"></div>
+<p class="mini seed-chart-note">Các seed chạy thử, kể cả 7×7, không được gộp vào Validation/Holdout đã khóa.</p>
+<div id="live-seed-chart" class="chart-frame seed-chart"></div>
+<div id="live-seed-deltas" class="seed-delta-block" aria-live="polite"></div>
+<details class="seed-original-table"><summary>Xem bảng số liệu seed vừa chạy</summary>
+<div id="live-seed-table" class="scroll"></div>
+</details>
+<button id="live-seed-export" class="subtle-btn">Tải CSV coverage theo seed</button>
+</div>
+<div id="live-charts" hidden>
+<h2 style="margin-top:22px">Trực quan từng thuật toán theo vòng</h2>
+<p class="mini muted">Bản đồ dùng <strong>tọa độ sensor và liên kết radio thực từ topology mô phỏng</strong>. Nút đỏ là relay đã lỗi ở vòng đang xem; đường mảnh là liên kết <em>có thể sử dụng</em>, không phải tuyến parent được lựa chọn. Các chỉ số và đồ thị ở mỗi ô lấy trực tiếp từ trace của chính thuật toán đó. Nút không có trạng thái pin riêng nên không tô màu để giả lập sensor chết hoặc đang ngủ.</p>
+<div id="algorithm-views" class="algo-grid" aria-live="polite"></div>
+<h2 style="margin-top:25px">Biểu đồ của lần benchmark vừa chạy</h2>
+<p class="mini muted">Dữ liệu thật của <strong>44 vòng mô phỏng</strong> từ Reactive ACO, Causal Reserve Joint ACO và Causal Efficiency ACO; đồ thị được dựng lại sau khi chạy xong. Nút Phát lại chỉ phát lại dữ liệu vừa tính, không chạy thuật toán lần nữa.</p>
+<div class="controls">
+<label>Chỉ số theo vòng<select id="trial-metric" aria-label="Chọn chỉ số biểu đồ theo vòng"></select></label>
+<label>Cách hiển thị<select id="trial-chart-mode" aria-label="Chọn chế độ biểu đồ 3 thuật toán"><option value="split" selected>Tách 3 thuật toán · rõ từng đường</option><option value="overlay">Chồng 3 thuật toán · đối chiếu trực tiếp</option></select></label>
+<label>Vòng xem lại <strong id="round-number">44/44</strong><input id="round-control" aria-label="Chọn vòng mô phỏng" type="range" min="1" max="44" value="44" step="1"></label>
+</div>
+<div class="bar" style="justify-content:flex-start"><button id="replay" class="subtle-btn">▶ Phát lại 44 vòng</button><button id="csv-export" class="subtle-btn">Tải CSV dữ liệu lần chạy</button></div>
+<div id="trial-meta" class="mini"></div>
+<p class="mini chart-clarification">Ba thuật toán có thể cho kết quả giống nhau ở nhiều vòng. Chế độ <strong>Tách 3 thuật toán</strong> mặc định giúp nhìn đủ ba đường với <strong>cùng thang đo Y</strong>, không dịch chuyển hoặc sửa số liệu. Đường cam dọc đánh dấu thời điểm lỗi relay chung.</p>
+<div id="trial-chart" class="chart-frame chart-detailed" aria-live="polite"></div><div id="round-table" class="scroll"></div>
+</div>
+</section>
+
+<footer class="ux-footer"><strong>ACO / WSN</strong><span>Intel Berkeley Lab · Dữ liệu đo thực cho liên kết; mô phỏng cho coverage, QoS và năng lượng</span><a href="/">Lên đầu ↑</a></footer>
+</main><script src="/assets/algorithm_display.js" defer></script><script src="/assets/ux.js" defer></script><script src="/assets/benchmark_ui.js" defer></script></body></html>

@@ -1,0 +1,10 @@
+{
+  "version": "V91",
+  "calibration_topologies": 18,
+  "fault_topologies": 12,
+  "harm_topologies": 3,
+  "observed_harm_rate": 0.25,
+  "wilson_upper": 0.433324,
+  "risk_scale": 0.891669,
+  "method": "Wilson upper for observed paired harm; heuristic risk shrinkage, not a probabilistic guarantee"
+}

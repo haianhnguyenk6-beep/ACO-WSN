@@ -1,0 +1,16 @@
+{
+  "version": "V80",
+  "n_calibration_topologies": 24,
+  "n_fault_topologies": 18,
+  "bad_pair_topologies": 8,
+  "risk_rate_observed": 0.444444,
+  "risk_rate_wilson_upper": 0.59285,
+  "service_loss_quantile_rounds": 1.0,
+  "packet_loss_quantile_fraction": 0.005208,
+  "max_virtual_loss": 0.064705,
+  "min_energy_gain": 0.002779,
+  "alpha": 0.2,
+  "confidence": 0.8,
+  "method": "Empirical one-sided topology-quantile + Wilson bound; conservative heuristic policy screening",
+  "caveat": "Not route-specific conditional risk calibration; no fault-free or real-radio guarantee"
+}

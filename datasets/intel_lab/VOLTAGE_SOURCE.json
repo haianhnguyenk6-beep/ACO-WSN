@@ -1,0 +1,13 @@
+{
+  "filename": "data.txt.gz",
+  "dataset": "Intel Berkeley Research Lab (2004)",
+  "file_provenance": "User-supplied original-format Intel Lab archive; source not independently downloaded in this build",
+  "canonical_public_url": "https://db.csail.mit.edu/labdata/data.txt.gz",
+  "sha256": "d99288c8f406ca6604d359ceaa0d8adfffa79e7095061a1e27dc4399f48c7225",
+  "size_bytes": 34422518,
+  "measured_voltage_not_energy": true,
+  "bundled_offline": true,
+  "valid_voltage_records": 2210080,
+  "dates": 36,
+  "raw_bytes": 150910946
+}

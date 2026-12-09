@@ -1,0 +1,15 @@
+{
+  "approved": false,
+  "selected_policy": "v69_reactive_fallback",
+  "checks": {
+    "nontrivial_change_vs_v69": true,
+    "paired_packet_guard": false,
+    "paired_service_guard": false,
+    "average_packet_guard": false,
+    "average_energy_gain": true,
+    "remaining_sensor_guard": true,
+    "physical_connectivity_guard": false
+  },
+  "source": "Locked V73 validation only, before holdout",
+  "warning": "A validation gate is a simulation decision rule, not a field safety certification"
+}

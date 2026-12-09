@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "selected_policy": "v69_reactive_fallback",
+  "checks": {
+    "nontrivial": true,
+    "paired_service": true,
+    "paired_delivery": true,
+    "service_gain": false,
+    "delivery_ratio": false,
+    "energy_vs_v69": true,
+    "energy_vs_v85": true,
+    "connectivity": true,
+    "near_sink": true,
+    "streak": true,
+    "collapse_onset": false
+  },
+  "stage": "Selected before holdout; no holdout feedback",
+  "warning": "Validation gate not hardware safety certification"
+}

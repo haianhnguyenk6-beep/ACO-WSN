@@ -1,0 +1,18 @@
+{
+  "approved": false,
+  "selected_policy": "v69_fixed_fallback",
+  "validation_checks": {
+    "ensemble_detects_drift": true,
+    "few_stationary_false_alarms": true,
+    "no_worse_stationary_alarms_than_v70": true,
+    "few_early_alarms": true,
+    "adaptation_actually_updated": true,
+    "nontrivial_safe_rerouting": true,
+    "delivered_packets_pair_safety": true,
+    "delivered_packets_mean_safety": true,
+    "post_energy_gain": false,
+    "sensor_survival_mean": true
+  },
+  "source": "V71 validation ONLY; before opening V71 holdout",
+  "scientific_caveat": "This is a conservative acceptance gate, not a distribution-free or hardware safety proof."
+}

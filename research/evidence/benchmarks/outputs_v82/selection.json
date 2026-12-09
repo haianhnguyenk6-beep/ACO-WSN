@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "selected_policy": "v69_reactive_fallback",
+  "checks": {
+    "nontrivial_policy": true,
+    "paired_service": false,
+    "paired_delivery": true,
+    "measured_service_gain": false,
+    "mean_delivery_ratio": true,
+    "energy_vs_v69": true,
+    "energy_vs_v81": true,
+    "connectivity": false,
+    "sink_relay_survival": true,
+    "longest_streak": false,
+    "service_collapse_onset": true
+  },
+  "stage": "Frozen validation decision; holdout cannot revise",
+  "warning": "Synthetic-only policy selection; not real-world certification"
+}

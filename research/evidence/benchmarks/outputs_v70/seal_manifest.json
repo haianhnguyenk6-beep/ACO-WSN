@@ -1,0 +1,11 @@
+{
+  "version": "V70",
+  "sha256": {
+    "protocol.json": "95a2e11792e34114b8fa0af1be2dbddf09e216d7f0804b100ef20d006fcfb4a9",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "validation.json": "cd872183959d7d27a56fe4a86f95f423ccdc29304808e978a0b689eba356d56f",
+    "selection.json": "f098b02e097b6cf6c2dfb6f55e172c4663d39f7906e4fe58569e031ce050b592"
+  },
+  "scope": "Audit-only hash of pre-holdout files; no cryptographic signature or independent audit."
+}

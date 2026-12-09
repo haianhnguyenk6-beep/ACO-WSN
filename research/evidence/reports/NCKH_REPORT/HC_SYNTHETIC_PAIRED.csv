@@ -1,0 +1,13 @@
+seed,fault,algorithm,hc_moves,off_energy_mj,on_energy_mj,off_delivered,on_delivered,off_generated,on_generated,off_mean_post_connected_coverage,on_mean_post_connected_coverage,off_post_joint_service_coverage_75,on_post_joint_service_coverage_75,off_awake_sensor_rounds,on_awake_sensor_rounds
+61000,none,reactive_aco,0,76.132695,76.132695,487,487,487,487,1.0,1.0,30,30,2112,2112
+61000,none,reserve_joint_aco,322,74.323748,74.195795,473,473,487,487,1.0,1.0,30,30,2066,2066
+61000,none,efficiency_aco,337,76.132695,76.001336,487,487,487,487,1.0,1.0,30,30,2112,2112
+61000,single_relay,reactive_aco,0,75.77828,75.77828,482,482,487,487,1.0,1.0,30,30,2082,2082
+61000,single_relay,reserve_joint_aco,399,74.291214,74.133861,472,472,487,487,1.0,1.0,30,30,2045,2045
+61000,single_relay,efficiency_aco,390,75.77828,75.579254,482,482,487,487,1.0,1.0,30,30,2082,2082
+61001,none,reactive_aco,0,72.493444,72.493444,474,474,474,474,1.0,1.0,30,30,2112,2112
+61001,none,reserve_joint_aco,367,70.673902,70.537449,463,463,474,474,1.0,1.0,30,30,2063,2063
+61001,none,efficiency_aco,369,72.493444,72.340049,474,474,474,474,1.0,1.0,30,30,2112,2112
+61001,single_relay,reactive_aco,0,72.161722,72.161722,471,471,474,474,1.0,1.0,30,30,2082,2082
+61001,single_relay,reserve_joint_aco,368,70.58519,70.424854,460,460,474,474,1.0,1.0,30,30,2041,2041
+61001,single_relay,efficiency_aco,372,72.161722,71.965889,471,471,474,474,1.0,1.0,30,30,2082,2082

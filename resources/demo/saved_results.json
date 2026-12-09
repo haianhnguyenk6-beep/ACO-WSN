@@ -1,0 +1,346 @@
+{
+  "intel48": [
+    [
+      "Reactive ACO",
+      0,
+      204.98,
+      78.05,
+      58.83
+    ],
+    [
+      "Reactive ACO",
+      1,
+      139.41,
+      75.25,
+      40.49
+    ],
+    [
+      "Reactive ACO",
+      2,
+      200.91,
+      78.05,
+      57.18
+    ],
+    [
+      "Reactive ACO",
+      3,
+      134.58,
+      75.32,
+      40.1
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      0,
+      205.36,
+      78.05,
+      58.9
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      1,
+      142.29,
+      75.34,
+      40.99
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      2,
+      201.29,
+      78.05,
+      57.25
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      3,
+      136.79,
+      75.34,
+      40.89
+    ],
+    [
+      "Causal Efficiency ACO",
+      0,
+      205.94,
+      78.05,
+      58.96
+    ],
+    [
+      "Causal Efficiency ACO",
+      1,
+      106.16,
+      68.65,
+      31.77
+    ],
+    [
+      "Causal Efficiency ACO",
+      2,
+      201.87,
+      78.05,
+      57.31
+    ],
+    [
+      "Causal Efficiency ACO",
+      3,
+      102.95,
+      68.65,
+      31.1
+    ]
+  ],
+  "intel54": [
+    [
+      "Reactive ACO",
+      0,
+      229.55,
+      85.9,
+      57.43
+    ],
+    [
+      "Reactive ACO",
+      1,
+      162.94,
+      82.77,
+      39.54
+    ],
+    [
+      "Reactive ACO",
+      2,
+      221.65,
+      85.9,
+      54.9
+    ],
+    [
+      "Reactive ACO",
+      3,
+      153.17,
+      82.85,
+      39.2
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      0,
+      233.45,
+      85.9,
+      57.73
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      1,
+      161.49,
+      82.62,
+      39.76
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      2,
+      225.55,
+      85.9,
+      55.21
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      3,
+      152.78,
+      82.68,
+      40.12
+    ],
+    [
+      "Causal Efficiency ACO",
+      0,
+      232.39,
+      85.9,
+      57.58
+    ],
+    [
+      "Causal Efficiency ACO",
+      1,
+      117.57,
+      75.32,
+      31.27
+    ],
+    [
+      "Causal Efficiency ACO",
+      2,
+      224.49,
+      85.9,
+      55.05
+    ],
+    [
+      "Causal Efficiency ACO",
+      3,
+      114.27,
+      75.34,
+      30.52
+    ]
+  ],
+  "syn5": [
+    [
+      "Reactive ACO",
+      0,
+      70.97,
+      388.0,
+      79.55
+    ],
+    [
+      "Reactive ACO",
+      1,
+      70.97,
+      388.0,
+      79.55
+    ],
+    [
+      "Reactive ACO",
+      2,
+      71.2,
+      388.0,
+      79.25
+    ],
+    [
+      "Reactive ACO",
+      3,
+      71.2,
+      388.0,
+      79.25
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      0,
+      70.8,
+      388.0,
+      79.55
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      1,
+      70.8,
+      388.0,
+      79.55
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      2,
+      71.11,
+      388.0,
+      79.31
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      3,
+      71.11,
+      388.0,
+      79.31
+    ],
+    [
+      "Causal Efficiency ACO",
+      0,
+      70.96,
+      388.0,
+      79.55
+    ],
+    [
+      "Causal Efficiency ACO",
+      1,
+      70.96,
+      388.0,
+      79.55
+    ],
+    [
+      "Causal Efficiency ACO",
+      2,
+      71.2,
+      388.0,
+      79.25
+    ],
+    [
+      "Causal Efficiency ACO",
+      3,
+      71.2,
+      388.0,
+      79.25
+    ]
+  ],
+  "syn7": [
+    [
+      "Reactive ACO",
+      0,
+      75.78,
+      482.0,
+      100.0
+    ],
+    [
+      "Reactive ACO",
+      1,
+      68.91,
+      450.0,
+      100.0
+    ],
+    [
+      "Reactive ACO",
+      2,
+      75.58,
+      482.0,
+      100.0
+    ],
+    [
+      "Reactive ACO",
+      3,
+      68.58,
+      449.0,
+      100.0
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      0,
+      74.29,
+      472.0,
+      100.0
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      1,
+      68.81,
+      449.0,
+      100.0
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      2,
+      74.13,
+      472.0,
+      100.0
+    ],
+    [
+      "Causal Reserve Joint ACO",
+      3,
+      68.48,
+      448.0,
+      100.0
+    ],
+    [
+      "Causal Efficiency ACO",
+      0,
+      75.78,
+      482.0,
+      100.0
+    ],
+    [
+      "Causal Efficiency ACO",
+      1,
+      68.91,
+      450.0,
+      100.0
+    ],
+    [
+      "Causal Efficiency ACO",
+      2,
+      75.58,
+      482.0,
+      100.0
+    ],
+    [
+      "Causal Efficiency ACO",
+      3,
+      68.58,
+      449.0,
+      100.0
+    ]
+  ]
+}

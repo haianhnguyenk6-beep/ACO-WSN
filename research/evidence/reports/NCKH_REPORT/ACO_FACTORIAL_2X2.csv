@@ -1,0 +1,97 @@
+mote_count,seed,algorithm,key,greedy,hill_climbing,mode,hc_moves,mean_sensing_coverage,mean_connected_coverage,delivered_packets,potential_packets,total_energy_mj_model,mean_delivery_over_potential,awake_nodes,sensing_nodes
+48,44053,Reactive ACO,reactive_aco,False,False,ACO,0,0.78049,0.78049,690,1152,205.762,0.59896,47,47
+48,44053,Causal Reserve Joint ACO,reserve_joint_aco,False,False,ACO,0,0.78049,0.78049,691,1152,206.582,0.59983,47,47
+48,44053,Causal Efficiency ACO,efficiency_aco,False,False,ACO,0,0.78049,0.78049,691,1152,207.977,0.59983,47,47
+48,44054,Reactive ACO,reactive_aco,False,False,ACO,0,0.78049,0.78049,667,1152,207.517,0.57899,47,47
+48,44054,Causal Reserve Joint ACO,reserve_joint_aco,False,False,ACO,0,0.78049,0.78049,661,1152,205.852,0.57378,47,47
+48,44054,Causal Efficiency ACO,efficiency_aco,False,False,ACO,0,0.78049,0.78049,667,1152,207.517,0.57899,47,47
+48,44055,Reactive ACO,reactive_aco,False,False,ACO,0,0.78049,0.78049,675,1152,201.522,0.58594,47,47
+48,44055,Causal Reserve Joint ACO,reserve_joint_aco,False,False,ACO,0,0.78049,0.78049,678,1152,203.982,0.58854,47,47
+48,44055,Causal Efficiency ACO,efficiency_aco,False,False,ACO,0,0.78049,0.78049,678,1152,203.982,0.58854,47,47
+48,44056,Reactive ACO,reactive_aco,False,False,ACO,0,0.78049,0.78049,679,1152,205.112,0.58941,47,47
+48,44056,Causal Reserve Joint ACO,reserve_joint_aco,False,False,ACO,0,0.78049,0.78049,684,1152,205.027,0.59375,47,47
+48,44056,Causal Efficiency ACO,efficiency_aco,False,False,ACO,0,0.78049,0.78049,681,1152,204.272,0.59115,47,47
+48,44053,Reactive ACO,reactive_aco,True,False,ACO + Greedy,0,0.75457,0.75457,481,1152,144.967,0.41753,34,33
+48,44053,Causal Reserve Joint ACO,reserve_joint_aco,True,False,ACO + Greedy,0,0.75381,0.75381,484,1152,140.607,0.42014,34,33
+48,44053,Causal Efficiency ACO,efficiency_aco,True,False,ACO + Greedy,0,0.68902,0.68902,370,1152,107.734,0.32118,26,25
+48,44054,Reactive ACO,reactive_aco,True,False,ACO + Greedy,0,0.75152,0.75152,459,1152,145.505,0.39844,36,33
+48,44054,Causal Reserve Joint ACO,reserve_joint_aco,True,False,ACO + Greedy,0,0.75457,0.75457,465,1152,143.472,0.40365,34,33
+48,44054,Causal Efficiency ACO,efficiency_aco,True,False,ACO + Greedy,0,0.68979,0.68979,363,1152,107.109,0.3151,26,25
+48,44055,Reactive ACO,reactive_aco,True,False,ACO + Greedy,0,0.75,0.75,474,1152,133.697,0.41146,32,32
+48,44055,Causal Reserve Joint ACO,reserve_joint_aco,True,False,ACO + Greedy,0,0.75076,0.75076,473,1152,141.352,0.41059,34,33
+48,44055,Causal Efficiency ACO,efficiency_aco,True,False,ACO + Greedy,0,0.68521,0.68521,363,1152,104.784,0.3151,26,25
+48,44056,Reactive ACO,reactive_aco,True,False,ACO + Greedy,0,0.75381,0.75381,452,1152,133.482,0.39236,32,32
+48,44056,Causal Reserve Joint ACO,reserve_joint_aco,True,False,ACO + Greedy,0,0.75457,0.75457,467,1152,143.717,0.40538,34,33
+48,44056,Causal Efficiency ACO,efficiency_aco,True,False,ACO + Greedy,0,0.68216,0.68216,368,1152,105.009,0.31944,26,25
+48,44053,Reactive ACO,reactive_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,671,1152,201.691,0.58247,46,46
+48,44053,Causal Reserve Joint ACO,reserve_joint_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,672,1152,202.511,0.58333,46,46
+48,44053,Causal Efficiency ACO,efficiency_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,672,1152,203.906,0.58333,46,46
+48,44054,Reactive ACO,reactive_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,647,1152,203.401,0.56163,46,46
+48,44054,Causal Reserve Joint ACO,reserve_joint_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,641,1152,201.736,0.55642,46,46
+48,44054,Causal Efficiency ACO,efficiency_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,647,1152,203.401,0.56163,46,46
+48,44055,Reactive ACO,reactive_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,656,1152,197.451,0.56944,46,46
+48,44055,Causal Reserve Joint ACO,reserve_joint_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,659,1152,199.911,0.57205,46,46
+48,44055,Causal Efficiency ACO,efficiency_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,659,1152,199.911,0.57205,46,46
+48,44056,Reactive ACO,reactive_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,661,1152,201.086,0.57378,46,46
+48,44056,Causal Reserve Joint ACO,reserve_joint_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,666,1152,201.001,0.57812,46,46
+48,44056,Causal Efficiency ACO,efficiency_aco,False,True,ACO + Hill Climbing,1,0.78049,0.78049,663,1152,200.246,0.57552,46,46
+48,44053,Reactive ACO,reactive_aco,True,True,ACO + Greedy + Hill Climbing,4,0.7561,0.7561,481,1152,139.863,0.41753,33,33
+48,44053,Causal Reserve Joint ACO,reserve_joint_aco,True,True,ACO + Greedy + Hill Climbing,9,0.75381,0.75381,484,1152,139.998,0.42014,33,33
+48,44053,Causal Efficiency ACO,efficiency_aco,True,True,ACO + Greedy + Hill Climbing,5,0.68902,0.68902,372,1152,104.879,0.32292,26,25
+48,44054,Reactive ACO,reactive_aco,True,True,ACO + Greedy + Hill Climbing,6,0.75305,0.75305,450,1152,135.241,0.39062,33,32
+48,44054,Causal Reserve Joint ACO,reserve_joint_aco,True,True,ACO + Greedy + Hill Climbing,3,0.75457,0.75457,459,1152,136.122,0.39844,32,32
+48,44054,Causal Efficiency ACO,efficiency_aco,True,True,ACO + Greedy + Hill Climbing,3,0.68979,0.68979,357,1152,104.204,0.3099,26,25
+48,44055,Reactive ACO,reactive_aco,True,True,ACO + Greedy + Hill Climbing,4,0.75,0.75,458,1152,129.877,0.39757,32,32
+48,44055,Causal Reserve Joint ACO,reserve_joint_aco,True,True,ACO + Greedy + Hill Climbing,4,0.75076,0.75076,465,1152,133.436,0.40365,33,32
+48,44055,Causal Efficiency ACO,efficiency_aco,True,True,ACO + Greedy + Hill Climbing,9,0.68521,0.68521,354,1152,101.135,0.30729,25,25
+48,44056,Reactive ACO,reactive_aco,True,True,ACO + Greedy + Hill Climbing,2,0.75381,0.75381,459,1152,133.332,0.39844,32,32
+48,44056,Causal Reserve Joint ACO,reserve_joint_aco,True,True,ACO + Greedy + Hill Climbing,3,0.75457,0.75457,476,1152,137.612,0.41319,34,33
+48,44056,Causal Efficiency ACO,efficiency_aco,True,True,ACO + Greedy + Hill Climbing,5,0.68216,0.68216,350,1152,101.564,0.30382,26,25
+54,44053,Reactive ACO,reactive_aco,False,False,ACO,0,0.85899,0.85899,755,1296,230.153,0.58256,53,53
+54,44053,Causal Reserve Joint ACO,reserve_joint_aco,False,False,ACO,0,0.85899,0.85899,762,1296,234.033,0.58796,53,53
+54,44053,Causal Efficiency ACO,efficiency_aco,False,False,ACO,0,0.85899,0.85899,764,1296,238.153,0.58951,53,53
+54,44054,Reactive ACO,reactive_aco,False,False,ACO,0,0.85899,0.85899,733,1296,231.798,0.56559,53,53
+54,44054,Causal Reserve Joint ACO,reserve_joint_aco,False,False,ACO,0,0.85899,0.85899,738,1296,233.573,0.56944,53,53
+54,44054,Causal Efficiency ACO,efficiency_aco,False,False,ACO,0,0.85899,0.85899,729,1296,232.083,0.5625,53,53
+54,44055,Reactive ACO,reactive_aco,False,False,ACO,0,0.85899,0.85899,740,1296,227.153,0.57099,53,53
+54,44055,Causal Reserve Joint ACO,reserve_joint_aco,False,False,ACO,0,0.85899,0.85899,749,1296,233.603,0.57793,53,53
+54,44055,Causal Efficiency ACO,efficiency_aco,False,False,ACO,0,0.85899,0.85899,747,1296,229.638,0.57639,53,53
+54,44056,Reactive ACO,reactive_aco,False,False,ACO,0,0.85899,0.85899,749,1296,229.108,0.57793,53,53
+54,44056,Causal Reserve Joint ACO,reserve_joint_aco,False,False,ACO,0,0.85899,0.85899,744,1296,232.603,0.57407,53,53
+54,44056,Causal Efficiency ACO,efficiency_aco,False,False,ACO,0,0.85899,0.85899,745,1296,229.703,0.57485,53,53
+54,44053,Reactive ACO,reactive_aco,True,False,ACO + Greedy,0,0.82698,0.82698,516,1296,159.096,0.39815,38,37
+54,44053,Causal Reserve Joint ACO,reserve_joint_aco,True,False,ACO + Greedy,0,0.82546,0.82546,535,1296,160.261,0.41281,38,37
+54,44053,Causal Efficiency ACO,efficiency_aco,True,False,ACO + Greedy,0,0.74924,0.74924,411,1296,119.227,0.31713,29,28
+54,44054,Reactive ACO,reactive_aco,True,False,ACO + Greedy,0,0.82851,0.82851,512,1296,170.469,0.39506,42,38
+54,44054,Causal Reserve Joint ACO,reserve_joint_aco,True,False,ACO + Greedy,0,0.82622,0.82622,511,1296,164.894,0.39429,40,37
+54,44054,Causal Efficiency ACO,efficiency_aco,True,False,ACO + Greedy,0,0.75534,0.75534,391,1296,115.382,0.3017,29,28
+54,44055,Reactive ACO,reactive_aco,True,False,ACO + Greedy,0,0.82698,0.82698,519,1296,162.901,0.40046,40,38
+54,44055,Causal Reserve Joint ACO,reserve_joint_aco,True,False,ACO + Greedy,0,0.82851,0.82851,524,1296,166.06,0.40432,41,38
+54,44055,Causal Efficiency ACO,efficiency_aco,True,False,ACO + Greedy,0,0.75534,0.75534,421,1296,120.297,0.32485,29,28
+54,44056,Reactive ACO,reactive_aco,True,False,ACO + Greedy,0,0.82851,0.82851,503,1296,159.286,0.38812,38,37
+54,44056,Causal Reserve Joint ACO,reserve_joint_aco,True,False,ACO + Greedy,0,0.8247,0.8247,491,1296,154.755,0.37886,37,36
+54,44056,Causal Efficiency ACO,efficiency_aco,True,False,ACO + Greedy,0,0.75305,0.75305,398,1296,115.387,0.3071,29,28
+54,44053,Reactive ACO,reactive_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,722,1296,222.236,0.5571,51,51
+54,44053,Causal Reserve Joint ACO,reserve_joint_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,729,1296,226.116,0.5625,51,51
+54,44053,Causal Efficiency ACO,efficiency_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,731,1296,230.236,0.56404,51,51
+54,44054,Reactive ACO,reactive_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,697,1296,223.746,0.53781,51,51
+54,44054,Causal Reserve Joint ACO,reserve_joint_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,702,1296,225.521,0.54167,51,51
+54,44054,Causal Efficiency ACO,efficiency_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,693,1296,224.031,0.53472,51,51
+54,44055,Reactive ACO,reactive_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,712,1296,219.461,0.54938,51,51
+54,44055,Causal Reserve Joint ACO,reserve_joint_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,721,1296,225.911,0.55633,51,51
+54,44055,Causal Efficiency ACO,efficiency_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,719,1296,221.946,0.55478,51,51
+54,44056,Reactive ACO,reactive_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,715,1296,221.146,0.5517,51,51
+54,44056,Causal Reserve Joint ACO,reserve_joint_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,710,1296,224.641,0.54784,51,51
+54,44056,Causal Efficiency ACO,efficiency_aco,False,True,ACO + Hill Climbing,2,0.85899,0.85899,711,1296,221.741,0.54861,51,51
+54,44053,Reactive ACO,reactive_aco,True,True,ACO + Greedy + Hill Climbing,4,0.82774,0.82774,509,1296,151.236,0.39275,36,36
+54,44053,Causal Reserve Joint ACO,reserve_joint_aco,True,True,ACO + Greedy + Hill Climbing,11,0.82622,0.82622,534,1296,155.112,0.41204,37,37
+54,44053,Causal Efficiency ACO,efficiency_aco,True,True,ACO + Greedy + Hill Climbing,10,0.74924,0.74924,401,1296,115.832,0.30941,29,28
+54,44054,Reactive ACO,reactive_aco,True,True,ACO + Greedy + Hill Climbing,11,0.82927,0.82927,515,1296,154.722,0.39738,37,37
+54,44054,Causal Reserve Joint ACO,reserve_joint_aco,True,True,ACO + Greedy + Hill Climbing,10,0.82774,0.82774,514,1296,154.987,0.3966,37,37
+54,44054,Causal Efficiency ACO,efficiency_aco,True,True,ACO + Greedy + Hill Climbing,4,0.75534,0.75534,388,1296,115.247,0.29938,29,28
+54,44055,Reactive ACO,reactive_aco,True,True,ACO + Greedy + Hill Climbing,10,0.82851,0.82851,500,1296,150.637,0.3858,37,37
+54,44055,Causal Reserve Joint ACO,reserve_joint_aco,True,True,ACO + Greedy + Hill Climbing,9,0.82851,0.82851,532,1296,152.387,0.41049,37,37
+54,44055,Causal Efficiency ACO,efficiency_aco,True,True,ACO + Greedy + Hill Climbing,7,0.7561,0.7561,407,1296,113.168,0.31404,28,28
+54,44056,Reactive ACO,reactive_aco,True,True,ACO + Greedy + Hill Climbing,4,0.82851,0.82851,508,1296,156.101,0.39198,38,37
+54,44056,Causal Reserve Joint ACO,reserve_joint_aco,True,True,ACO + Greedy + Hill Climbing,3,0.8247,0.8247,500,1296,148.65,0.3858,37,36
+54,44056,Causal Efficiency ACO,efficiency_aco,True,True,ACO + Greedy + Hill Climbing,8,0.75305,0.75305,386,1296,112.832,0.29784,29,28

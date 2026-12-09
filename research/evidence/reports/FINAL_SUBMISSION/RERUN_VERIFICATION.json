@@ -1,0 +1,36 @@
+{
+  "method": "full independent Python reruns from unmodified frozen protocols; exact byte comparisons",
+  "primary_replayed_configs": 576,
+  "lifetime_replayed_configs": 192,
+  "files": [
+    {
+      "original_file": "NCKH_REPORT/RAW_RESULTS.csv",
+      "rerun_file_omitted_from_small_package": "PAPER_RERUN/RAW_RESULTS.csv",
+      "byte_identical": true,
+      "sha256": "9a118c2be26b6078d9b22fda61e671eddd899149ee853e71cf77fc3200a23554",
+      "byte_count": 418115
+    },
+    {
+      "original_file": "NCKH_REPORT/SUMMARY.json",
+      "rerun_file_omitted_from_small_package": "PAPER_RERUN/SUMMARY.json",
+      "byte_identical": true,
+      "sha256": "54fbd0c4b1ff7309c631d4a562dbb96420cf5f328668fa10d22202a88bde7399",
+      "byte_count": 83810
+    },
+    {
+      "original_file": "LIFETIME_REPORT/LIFETIME_RAW.csv",
+      "rerun_file_omitted_from_small_package": "LIFE_RERUN/LIFETIME_RAW.csv",
+      "byte_identical": true,
+      "sha256": "ea61eeb8c3de4c355f54f046637003787a15d88a9d1212edc9fb23afbc90625d",
+      "byte_count": 172792
+    },
+    {
+      "original_file": "LIFETIME_REPORT/LIFETIME_SUMMARY.csv",
+      "rerun_file_omitted_from_small_package": "LIFE_RERUN/LIFETIME_SUMMARY.csv",
+      "byte_identical": true,
+      "sha256": "85e1950c378b26b1a86f3e440822771499f0dd543d07ad352845ebeb1e8ef00d",
+      "byte_count": 18011
+    }
+  ],
+  "all_equal": true
+}

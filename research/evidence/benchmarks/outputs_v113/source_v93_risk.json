@@ -1,0 +1,9 @@
+{
+  "version": "V93",
+  "calibration_topologies": 18,
+  "fault_topologies": 12,
+  "harm_topologies": 2,
+  "wilson_upper": 0.3421875,
+  "risk_scale": 0.9144531,
+  "method": "Heuristic risk shrinkage from independent paired fault cases; no probabilistic certification"
+}

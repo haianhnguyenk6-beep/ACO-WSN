@@ -1,0 +1,244 @@
+"""V86 preregistered and replayable academic synthetic experiment.
+
+Separation: 24 new calibration topologies -> 24 validation topologies ->
+validation seal -> 24 previously untouched holdout topologies. No holdout
+feedback is used to update policy or gates. One topology is one independent unit.
+"""
+from __future__ import annotations
+import argparse, csv, statistics, shutil, hashlib, json
+from dataclasses import asdict
+from pathlib import Path
+import numpy as np
+from v85_benchmark import verify_seal as verify_previous_seal
+from v82_benchmark import sha, read, write, _wilson_upper
+from v85_generator import CandidateConfig
+from v86_service_gain import ServiceGainConfig
+from v86_simulator import simulate
+from v70_stream import STREAM_SCENARIOS
+from v73_faults import FAULT_MODES
+from v84_conditional import validate_conditional_calibration
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / 'outputs_v85'
+CHECKPOINT = ('protocol.json', 'model.json', 'calibration.json', 'source_v84_risk.json', 'source_v85_risk.json')
+CALIB_FILES = CHECKPOINT + ('calibration_pairs.csv', 'calibration_risk.json')
+SEALED = CALIB_FILES + ('calibration_manifest.json', 'validation.json', 'selection.json')
+ARMS = {'v69': 'v69_reactive', 'v85': 'v85_context_aco_shadow', 'v86': 'v86_service_gain_shadow'}
+METRICS = ('delivered', 'mj_packet', 'post_delivered', 'post_mj_packet', 'alive_end', 'connected_end', 'service_rounds_75', 'post_service_rounds_75', 'mean_post_connected', 'sink_neighbor_alive_end', 'sink_neighbor_alive_mean', 'first_three_low_service_round', 'longest_good_service_streak', 'longest_post_good_service_streak')
+
+def protocol():
+    prev = read(SOURCE / 'protocol.json')
+    hist = sorted(set(prev['historical_seeds'] + prev['development_seeds'] + prev['risk_calibration_seeds'] + prev['validation_seeds'] + prev['holdout_seeds']))
+    return {'version': 'V86', 'title': 'Predictive Service-Gain ACO & Adaptive Fault Recovery', 'source': 'V85 sealed checkpoint, V84/V85 frozen risk; V86 prospective route generator', 'historical_seeds': hist, 'development_seeds': list(range(14200, 14208)), 'risk_calibration_seeds': list(range(14250, 14274)), 'validation_seeds': list(range(14300, 14324)), 'holdout_seeds': list(range(14400, 14424)), 'rounds': 44, 'traffic_modes': list(STREAM_SCENARIOS), 'fault_modes': list(FAULT_MODES), 'v86_cfg': asdict(ServiceGainConfig()), 'calibration_method': 'Topology-level Wilson harm upper bound used as heuristic budget shrinkage', 'gate': {'min_accepted_rounds': 8, 'min_topologies_with_changes': 4, 'min_fault_service_nondegrading_pairs': 15, 'min_fault_delivery_nondegrading_pairs': 15, 'min_mean_service_gain_rounds': 0.1, 'min_mean_post_delivery_ratio': 1.0, 'max_mean_post_energy_ratio_vs_v69': 1.003, 'max_mean_post_energy_ratio_vs_v85': 1.003, 'min_mean_connected_ratio': 0.995, 'min_mean_sink_alive_ratio': 0.995, 'min_mean_longest_streak_delta': 0.0, 'min_mean_first_three_low_delta': 0.0}, 'limitations': ['Predictions are deterministic proxies based on previous traffic', 'No actual WSN device, packet radio, or statistically certified conditional safety', 'V69 fallback if any validation gate fails', 'No revisiting thresholds using holdout']}
+
+def check_splits(p):
+    seen = set(p['historical_seeds'])
+    for key in ('development_seeds', 'risk_calibration_seeds', 'validation_seeds', 'holdout_seeds'):
+        values = p[key]
+        if len(set(values)) != len(values) or any((v in seen for v in values)):
+            raise ValueError('Seed collision: ' + key)
+        seen.update(values)
+    return True
+
+def validate_risk(r):
+    if not isinstance(r, dict) or r.get('version') != 'V86' or r.get('fault_topologies', 0) < 12:
+        raise ValueError('Insufficient V86 independent calibration')
+    if not (0.5 <= r.get('risk_scale', 0) <= 1.0 and 0 <= r.get('wilson_upper', -1) <= 1):
+        raise ValueError('Invalid V86 risk shrinkage')
+    return True
+
+def fitted_risk(rows):
+    fault = [r for r in rows if r['fault_count'] > 0]
+    if len(fault) < 12:
+        raise ValueError('Too few fault calibration topologies')
+    harms = sum((r['v86_post_delivered'] < r['v69_post_delivered'] or r['v86_post_service_rounds_75'] < r['v69_post_service_rounds_75'] for r in fault))
+    upper = _wilson_upper(harms, len(fault))
+    d = {'version': 'V86', 'calibration_topologies': len(rows), 'fault_topologies': len(fault), 'harm_topologies': harms, 'observed_harm_rate': round(harms / len(fault), 7), 'wilson_upper': round(upper, 7), 'risk_scale': round(max(0.55, 1.0 - 0.4 * upper), 7), 'method': 'Synthetic topology-level Wilson bound used only for a heuristic guard', 'caveat': 'Not a formal conditional coverage or hardware reliability guarantee'}
+    validate_risk(d)
+    return d
+
+def _scenario(i):
+    return (STREAM_SCENARIOS[i % len(STREAM_SCENARIOS)], FAULT_MODES[i % len(FAULT_MODES)])
+
+def calibration_pairs(seeds, m, c, p, r84, r85):
+    rows = []
+    for idx, seed in enumerate(seeds):
+        traffic, fault = _scenario(idx)
+        b = simulate(seed, traffic, fault, 'v69_reactive', m, c, p['rounds'])
+        q = simulate(seed, traffic, fault, 'v86_service_gain_shadow', m, c, p['rounds'], ServiceGainConfig(**p['v86_cfg']), conditional_calibration=r84, candidate_calibration=r85)
+        assert [x['attempted'] for x in b['trace']] == [x['attempted'] for x in q['trace']]
+        assert [(e['round'], e['failed_nodes']) for e in b['fault_events']] == [(e['round'], e['failed_nodes']) for e in q['fault_events']]
+        row = {'seed': seed, 'traffic': traffic, 'fault_mode': fault, 'fault_count': b['fault_count']}
+        for name, x in (('v69', b), ('v86', q)):
+            for met in ('post_delivered', 'post_service_rounds_75', 'post_mj_packet'):
+                row[name + '_' + met] = x[met]
+        row['v86_accepted_rounds'] = q['accepted_rounds']
+        rows.append(row)
+    return rows
+
+def compare(seeds, m, c, p, r84, r85, r86):
+    validate_conditional_calibration(r84)
+    validate_risk(r86)
+    rows = []
+    for idx, seed in enumerate(seeds):
+        traffic, fault = _scenario(idx)
+        outs = {}
+        for label, arm in ARMS.items():
+            cfg = ServiceGainConfig(**p['v86_cfg']) if label == 'v86' else CandidateConfig(**read(SOURCE / 'protocol.json')['v85_cfg']) if label == 'v85' else None
+            outs[label] = simulate(seed, traffic, fault, arm, m, c, p['rounds'], cfg, conditional_calibration=r84 if label != 'v69' else None, candidate_calibration=r85 if label != 'v69' else None, service_gain_calibration=r86 if label == 'v86' else None)
+        b = outs['v69']
+        assert len({tuple((x['attempted'] for x in q['trace'])) for q in outs.values()}) == 1
+        assert all(([(e['round'], e['failed_nodes']) for e in x['fault_events']] == [(e['round'], e['failed_nodes']) for e in b['fault_events']] for x in outs.values()))
+        row = {'seed': seed, 'traffic': traffic, 'fault_mode': fault, 'fault_count': b['fault_count']}
+        for name, x in outs.items():
+            for met in METRICS:
+                row[name + '_' + met] = x[met]
+            for met in ('accepted_rounds', 'changed_parent_nodes'):
+                row[name + '_' + met] = x[met]
+        rows.append(row)
+    fault = [r for r in rows if r['fault_count'] > 0]
+    avg = lambda rr, k: round(statistics.mean((r[k] for r in rr)), 7) if rr else 0.0
+    out = {'topologies': len(rows), 'fault_topologies': len(fault), 'no_fault_topologies': len(rows) - len(fault), 'true_policy_changes': sum((r['v86_accepted_rounds'] for r in rows)), 'topologies_with_changes': sum((r['v86_accepted_rounds'] > 0 for r in rows)), 'changed_parents_total': sum((r['v86_changed_parent_nodes'] for r in rows)), 'fault_service_nondegrading_pairs': sum((r['v86_post_service_rounds_75'] >= r['v69_post_service_rounds_75'] for r in fault)), 'fault_delivery_nondegrading_pairs': sum((r['v86_post_delivered'] >= r['v69_post_delivered'] for r in fault))}
+    for group, rr in (('all', rows), ('fault', fault)):
+        for label in ARMS:
+            for met in METRICS:
+                out[f'avg_{group}_{label}_{met}'] = avg(rr, label + '_' + met)
+    out['rows'] = rows
+    return out
+
+def bootstrap(rows, seed, draws=2000):
+    if not rows:
+        return {}
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(rows), size=(draws, len(rows)))
+    out = {}
+    for met in ('post_delivered', 'post_mj_packet', 'post_service_rounds_75', 'longest_post_good_service_streak', 'first_three_low_service_round', 'sink_neighbor_alive_mean', 'mean_post_connected'):
+        delta = np.array([r['v86_' + met] - r['v69_' + met] for r in rows], float)
+        means = delta[idx].mean(axis=1)
+        out[met] = {'mean_v86_minus_v69': round(float(delta.mean()), 7), '95pct_topology_bootstrap': [round(float(np.quantile(means, 0.025)), 7), round(float(np.quantile(means, 0.975)), 7)]}
+    return out
+
+def select(v, g):
+    ratio = lambda a, b: a / max(1e-12, b)
+    checks = {'nontrivial': v['true_policy_changes'] >= g['min_accepted_rounds'] and v['topologies_with_changes'] >= g['min_topologies_with_changes'], 'paired_service': v['fault_service_nondegrading_pairs'] >= g['min_fault_service_nondegrading_pairs'], 'paired_delivery': v['fault_delivery_nondegrading_pairs'] >= g['min_fault_delivery_nondegrading_pairs'], 'service_gain': v['avg_fault_v86_post_service_rounds_75'] - v['avg_fault_v69_post_service_rounds_75'] >= g['min_mean_service_gain_rounds'], 'delivery_ratio': ratio(v['avg_fault_v86_post_delivered'], v['avg_fault_v69_post_delivered']) >= g['min_mean_post_delivery_ratio'], 'energy_vs_v69': ratio(v['avg_fault_v86_post_mj_packet'], v['avg_fault_v69_post_mj_packet']) <= g['max_mean_post_energy_ratio_vs_v69'], 'energy_vs_v85': ratio(v['avg_fault_v86_post_mj_packet'], v['avg_fault_v85_post_mj_packet']) <= g['max_mean_post_energy_ratio_vs_v85'], 'connectivity': ratio(v['avg_fault_v86_mean_post_connected'], v['avg_fault_v69_mean_post_connected']) >= g['min_mean_connected_ratio'], 'near_sink': ratio(v['avg_fault_v86_sink_neighbor_alive_mean'], v['avg_fault_v69_sink_neighbor_alive_mean']) >= g['min_mean_sink_alive_ratio'], 'streak': v['avg_fault_v86_longest_post_good_service_streak'] - v['avg_fault_v69_longest_post_good_service_streak'] >= g['min_mean_longest_streak_delta'], 'collapse_onset': v['avg_fault_v86_first_three_low_service_round'] - v['avg_fault_v69_first_three_low_service_round'] >= g['min_mean_first_three_low_delta']}
+    passed = all(checks.values())
+    return {'approved': passed, 'selected_policy': 'v86_service_gain' if passed else 'v69_reactive_fallback', 'checks': checks, 'stage': 'Selected before holdout; no holdout feedback', 'warning': 'Validation gate not hardware safety certification'}
+
+def _verify_checkpoint(out):
+    out = Path(out)
+    p = read(out / 'protocol.json')
+    check_splits(p)
+    verify_previous_seal(SOURCE)
+    for name in CHECKPOINT[1:]:
+        if sha(out / name) != p['frozen_sha256'][name]:
+            raise ValueError('Frozen source changed: ' + name)
+    if sha(SOURCE / 'seal_manifest.json') != p['v85_seal_sha256']:
+        raise ValueError('Previous seal changed')
+    return True
+
+def _verify_calibration(out):
+    out = Path(out)
+    _verify_checkpoint(out)
+    lock = read(out / 'calibration_manifest.json')
+    if set(lock.get('sha256', {})) != set(CALIB_FILES):
+        raise ValueError('Incomplete V86 calibration lock')
+    for name in CALIB_FILES:
+        if sha(out / name) != lock['sha256'][name]:
+            raise ValueError('Calibration changed: ' + name)
+    validate_risk(read(out / 'calibration_risk.json'))
+    return True
+
+def verify_seal(out):
+    out = Path(out)
+    lock = read(out / 'seal_manifest.json')
+    if lock.get('version') != 'V86' or set(lock.get('sha256', {})) != set(SEALED):
+        raise ValueError('Invalid V86 seal')
+    for name in SEALED:
+        if sha(out / name) != lock['sha256'][name]:
+            raise ValueError('V86 seal mismatch: ' + name)
+    _verify_calibration(out)
+    return True
+
+def freeze(out):
+    out = Path(out)
+    if out.exists():
+        raise RuntimeError('Output exists; use fresh directory')
+    verify_previous_seal(SOURCE)
+    p = protocol()
+    check_splits(p)
+    p['v85_seal_sha256'] = sha(SOURCE / 'seal_manifest.json')
+    out.mkdir(parents=True)
+    mapping = {'model.json': 'model.json', 'calibration.json': 'calibration.json', 'source_v84_risk.json': 'source_v84_risk.json', 'source_v85_risk.json': 'calibration_risk.json'}
+    p['frozen_sha256'] = {}
+    for new, old in mapping.items():
+        shutil.copy2(SOURCE / old, out / new)
+        p['frozen_sha256'][new] = sha(out / new)
+    write(out / 'protocol.json', p)
+    print('V86 FROZEN: independent splits, inherited checkpoint, gate', flush=True)
+
+def calibrate(out):
+    out = Path(out)
+    if (out / 'calibration_manifest.json').exists() or (out / 'validation.json').exists():
+        raise RuntimeError('Calibration is already locked')
+    _verify_checkpoint(out)
+    p = read(out / 'protocol.json')
+    rows = calibration_pairs(p['risk_calibration_seeds'], read(out / 'model.json'), read(out / 'calibration.json'), p, read(out / 'source_v84_risk.json'), read(out / 'source_v85_risk.json'))
+    with (out / 'calibration_pairs.csv').open('w', newline='', encoding='utf8') as f:
+        wr = csv.DictWriter(f, fieldnames=list(rows[0]))
+        wr.writeheader()
+        wr.writerows(rows)
+    risk = fitted_risk(rows)
+    write(out / 'calibration_risk.json', risk)
+    write(out / 'calibration_manifest.json', {'version': 'V86', 'sha256': {n: sha(out / n) for n in CALIB_FILES}})
+    print('V86 CALIBRATION', risk, flush=True)
+
+def validate(out):
+    out = Path(out)
+    if (out / 'validation.json').exists() or (out / 'seal_manifest.json').exists():
+        raise RuntimeError('Validation is already locked')
+    _verify_calibration(out)
+    p = read(out / 'protocol.json')
+    v = compare(p['validation_seeds'], read(out / 'model.json'), read(out / 'calibration.json'), p, read(out / 'source_v84_risk.json'), read(out / 'source_v85_risk.json'), read(out / 'calibration_risk.json'))
+    v['fault_bootstrap'] = bootstrap([r for r in v['rows'] if r['fault_count'] > 0], 860080)
+    write(out / 'validation.json', v)
+    write(out / 'selection.json', select(v, p['gate']))
+    write(out / 'seal_manifest.json', {'version': 'V86', 'sha256': {n: sha(out / n) for n in SEALED}})
+    print('V86 VALIDATION', {k: v[k] for k in ('topologies', 'fault_topologies', 'true_policy_changes', 'fault_service_nondegrading_pairs', 'fault_delivery_nondegrading_pairs')}, flush=True)
+    print('V86 SELECTION', read(out / 'selection.json'), flush=True)
+
+def holdout(out):
+    out = Path(out)
+    if (out / 'holdout.json').exists():
+        raise RuntimeError('Holdout already exists')
+    verify_seal(out)
+    p = read(out / 'protocol.json')
+    ho = compare(p['holdout_seeds'], read(out / 'model.json'), read(out / 'calibration.json'), p, read(out / 'source_v84_risk.json'), read(out / 'source_v85_risk.json'), read(out / 'calibration_risk.json'))
+    ho['fault_bootstrap'] = bootstrap([r for r in ho['rows'] if r['fault_count'] > 0], 860081)
+    choice = read(out / 'selection.json')
+    ho['deployed_policy'] = choice['selected_policy']
+    ho['deployed_metrics_arm'] = 'v86' if choice['approved'] else 'v69'
+    ho['note'] = 'Frozen selection cannot be changed using shadow holdout results'
+    write(out / 'holdout.json', ho)
+    for phase in ('validation', 'holdout'):
+        rows = read(out / (phase + '.json'))['rows']
+        with (out / (phase + '_pairs.csv')).open('w', newline='', encoding='utf8') as f:
+            wr = csv.DictWriter(f, fieldnames=list(rows[0]))
+            wr.writeheader()
+            wr.writerows(rows)
+    print('V86 HOLDOUT', {k: ho[k] for k in ('topologies', 'fault_topologies', 'true_policy_changes', 'fault_service_nondegrading_pairs', 'fault_delivery_nondegrading_pairs')}, flush=True)
+    print('V86 BOOTSTRAP', ho['fault_bootstrap'], flush=True)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--phase', choices=('all', 'freeze', 'calibration', 'validation', 'holdout'), default='all')
+    ap.add_argument('--out', type=Path, default=ROOT / 'outputs_v86')
+    a = ap.parse_args()
+    if a.phase in ('freeze', 'all'):
+        freeze(a.out)
+    if a.phase in ('calibration', 'all'):
+        calibrate(a.out)
+    if a.phase in ('validation', 'all'):
+        validate(a.out)
+    if a.phase in ('holdout', 'all'):
+        holdout(a.out)
+if __name__ == '__main__':
+    main()

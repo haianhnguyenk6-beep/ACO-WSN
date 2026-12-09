@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "checks": {
+    "observed_feedback_wakes": true,
+    "early_reactivation": false,
+    "nontrivial_activation": true,
+    "paired_delivery": true,
+    "paired_joint_service": true,
+    "paired_connected_coverage": false,
+    "coverage_each_cell": false,
+    "mean_connected_coverage": true,
+    "mean_delivered": true,
+    "joint_service": true,
+    "mean_service75": true,
+    "energy_per_packet": false,
+    "total_energy": false,
+    "offered_suppression": true
+  },
+  "selected_policy": "v69_all_awake_reference_cross_density",
+  "stage": "Locked before holdout",
+  "explanation": "V98 is a synthetic shadow study, no hardware certification; frozen gate is evaluated before holdout."
+}

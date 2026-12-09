@@ -1,0 +1,10 @@
+{
+  "version": "V79",
+  "sha256": {
+    "protocol.json": "7c16e99ac2eb48e3a92eb9baee0ed750e335fc187c2e1695589c9ef6cc4c0706",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "validation.json": "e529d81553c6420b122d32bf409a5cb99aa648af205cd3290ee6b4ce90435238",
+    "selection.json": "1a005df90e9ae1cfffdb8b417911c5b932533627d632a7b51fb1bde02b2429bf"
+  }
+}

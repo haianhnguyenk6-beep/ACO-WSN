@@ -1,0 +1,25 @@
+{
+  "source": "ACO_WSN_57_CORRECTED_Demo_VI/EN",
+  "counts": {
+    "evidence_byte_comparisons": 1324,
+    "python_source_files": 189,
+    "python_formatted": 171,
+    "remaining_unlocked_python_comments": 0,
+    "python_ast_comparisons": 361,
+    "frozen_python_files": 18
+  },
+  "duplicate_files_removed": 307,
+  "duplicate_bytes_removed": 5400179,
+  "original_runtime_files": {
+    "VI": 1063,
+    "EN": 1065
+  },
+  "unique_mapped_source_files": 811,
+  "unit_tests": {
+    "VI": "101/101",
+    "EN": "101/101"
+  },
+  "sealed_validation": "15/15 (existing seal verified, not a new research run)",
+  "windows_powerpoint": "Not tested",
+  "benchmark_rerun": "Not performed as part of this structural refactor"
+}

@@ -1,0 +1,11 @@
+{
+  "version": "V85",
+  "n_calibration_topologies": 48,
+  "n_fault_topologies": 36,
+  "harm_topologies": 8,
+  "observed_harm_rate": 0.2222222,
+  "wilson_upper": 0.3220235,
+  "risk_scale": 0.8872918,
+  "method": "Wilson upper bound modulates heuristic context-dependent risk caps",
+  "caveat": "Not a per-candidate probability or a physical reliability certificate"
+}

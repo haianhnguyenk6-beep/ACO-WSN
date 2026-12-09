@@ -1,0 +1,581 @@
+{
+  "topologies": 16,
+  "rounds": 44,
+  "shift_round": 22,
+  "prequential_evaluated_topologies": 12,
+  "prequential_v69_mae_mj": 0.093394,
+  "prequential_v70_mae_mj": 0.087104,
+  "avg_v69_packets": 417.8125,
+  "avg_v70_packets": 417.6875,
+  "avg_v69_mj_packet": 0.16733,
+  "avg_v70_mj_packet": 0.16725,
+  "avg_v69_post_packets": 116.9375,
+  "avg_v70_post_packets": 116.9375,
+  "avg_v69_post_mj_packet": 0.217279,
+  "avg_v70_post_mj_packet": 0.217012,
+  "avg_v69_alive": 16.3125,
+  "avg_v70_alive": 16.3125,
+  "stationary_false_alarms": 0,
+  "stationary_topologies": 4,
+  "drift_detected": 12,
+  "drift_topologies": 12,
+  "false_early_alarms": 1,
+  "total_updates": 178,
+  "updated_topologies": 12,
+  "total_changes": 550,
+  "nondegrading_post_delivery": 14,
+  "nondegrading_post_energy": 13,
+  "rows": [
+    {
+      "seed": 7400,
+      "scenario": "stationary",
+      "true_shift_round": null,
+      "alert_round": null,
+      "detection_delay": null,
+      "v69_packets": 350,
+      "v70_packets": 350,
+      "v69_mj_packet": 0.166176,
+      "v70_mj_packet": 0.166176,
+      "v69_alive": 17,
+      "v70_alive": 17,
+      "v69_post_packets": 43,
+      "v70_post_packets": 43,
+      "v69_post_mj_packet": 0.226699,
+      "v70_post_mj_packet": 0.226699,
+      "updates": 0,
+      "changes": 27,
+      "v69_prequential_mae": null,
+      "v70_prequential_mae": null,
+      "v69_post": {
+        "delivered": 43,
+        "generated": 325,
+        "energy_mj": 9.748041,
+        "mj_per_packet": 0.226699
+      },
+      "v70_post": {
+        "delivered": 43,
+        "generated": 325,
+        "energy_mj": 9.748041,
+        "mj_per_packet": 0.226699
+      }
+    },
+    {
+      "seed": 7401,
+      "scenario": "surge",
+      "true_shift_round": 22,
+      "alert_round": 27,
+      "detection_delay": 5,
+      "v69_packets": 394,
+      "v70_packets": 394,
+      "v69_mj_packet": 0.173322,
+      "v70_mj_packet": 0.173322,
+      "v69_alive": 17,
+      "v70_alive": 17,
+      "v69_post_packets": 100,
+      "v70_post_packets": 100,
+      "v69_post_mj_packet": 0.242041,
+      "v70_post_mj_packet": 0.242041,
+      "updates": 13,
+      "changes": 24,
+      "v69_prequential_mae": 0.023596,
+      "v70_prequential_mae": 0.023596,
+      "v69_post": {
+        "delivered": 100,
+        "generated": 479,
+        "energy_mj": 24.204119,
+        "mj_per_packet": 0.242041
+      },
+      "v70_post": {
+        "delivered": 100,
+        "generated": 479,
+        "energy_mj": 24.204119,
+        "mj_per_packet": 0.242041
+      }
+    },
+    {
+      "seed": 7402,
+      "scenario": "collapse",
+      "true_shift_round": 22,
+      "alert_round": 27,
+      "detection_delay": 5,
+      "v69_packets": 434,
+      "v70_packets": 434,
+      "v69_mj_packet": 0.164662,
+      "v70_mj_packet": 0.164039,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 121,
+      "v70_post_packets": 121,
+      "v69_post_mj_packet": 0.204607,
+      "v70_post_mj_packet": 0.202372,
+      "updates": 13,
+      "changes": 58,
+      "v69_prequential_mae": 0.12773,
+      "v70_prequential_mae": 0.11175,
+      "v69_post": {
+        "delivered": 121,
+        "generated": 183,
+        "energy_mj": 24.757472,
+        "mj_per_packet": 0.204607
+      },
+      "v70_post": {
+        "delivered": 121,
+        "generated": 183,
+        "energy_mj": 24.487006,
+        "mj_per_packet": 0.202372
+      }
+    },
+    {
+      "seed": 7403,
+      "scenario": "hotspot_shift",
+      "true_shift_round": 22,
+      "alert_round": 25,
+      "detection_delay": 3,
+      "v69_packets": 438,
+      "v70_packets": 437,
+      "v69_mj_packet": 0.162863,
+      "v70_mj_packet": 0.162319,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 141,
+      "v70_post_packets": 140,
+      "v69_post_mj_packet": 0.200553,
+      "v70_post_mj_packet": 0.199125,
+      "updates": 15,
+      "changes": 37,
+      "v69_prequential_mae": 0.106768,
+      "v70_prequential_mae": 0.095877,
+      "v69_post": {
+        "delivered": 141,
+        "generated": 255,
+        "energy_mj": 28.278002,
+        "mj_per_packet": 0.200553
+      },
+      "v70_post": {
+        "delivered": 140,
+        "generated": 255,
+        "energy_mj": 27.877535,
+        "mj_per_packet": 0.199125
+      }
+    },
+    {
+      "seed": 7404,
+      "scenario": "stationary",
+      "true_shift_round": null,
+      "alert_round": null,
+      "detection_delay": null,
+      "v69_packets": 402,
+      "v70_packets": 402,
+      "v69_mj_packet": 0.172061,
+      "v70_mj_packet": 0.172061,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 104,
+      "v70_post_packets": 104,
+      "v69_post_mj_packet": 0.23371,
+      "v70_post_mj_packet": 0.23371,
+      "updates": 0,
+      "changes": 40,
+      "v69_prequential_mae": null,
+      "v70_prequential_mae": null,
+      "v69_post": {
+        "delivered": 104,
+        "generated": 304,
+        "energy_mj": 24.30584,
+        "mj_per_packet": 0.23371
+      },
+      "v70_post": {
+        "delivered": 104,
+        "generated": 304,
+        "energy_mj": 24.30584,
+        "mj_per_packet": 0.23371
+      }
+    },
+    {
+      "seed": 7405,
+      "scenario": "surge",
+      "true_shift_round": 22,
+      "alert_round": 27,
+      "detection_delay": 5,
+      "v69_packets": 410,
+      "v70_packets": 410,
+      "v69_mj_packet": 0.170002,
+      "v70_mj_packet": 0.170002,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 111,
+      "v70_post_packets": 111,
+      "v69_post_mj_packet": 0.222775,
+      "v70_post_mj_packet": 0.222775,
+      "updates": 13,
+      "changes": 26,
+      "v69_prequential_mae": 0.01883,
+      "v70_prequential_mae": 0.01883,
+      "v69_post": {
+        "delivered": 111,
+        "generated": 464,
+        "energy_mj": 24.728059,
+        "mj_per_packet": 0.222775
+      },
+      "v70_post": {
+        "delivered": 111,
+        "generated": 464,
+        "energy_mj": 24.728059,
+        "mj_per_packet": 0.222775
+      }
+    },
+    {
+      "seed": 7406,
+      "scenario": "collapse",
+      "true_shift_round": 22,
+      "alert_round": 26,
+      "detection_delay": 4,
+      "v69_packets": 447,
+      "v70_packets": 446,
+      "v69_mj_packet": 0.158105,
+      "v70_mj_packet": 0.158855,
+      "v69_alive": 19,
+      "v70_alive": 19,
+      "v69_post_packets": 147,
+      "v70_post_packets": 146,
+      "v69_post_mj_packet": 0.177944,
+      "v70_post_mj_packet": 0.18037,
+      "updates": 14,
+      "changes": 85,
+      "v69_prequential_mae": 0.129073,
+      "v70_prequential_mae": 0.133787,
+      "v69_post": {
+        "delivered": 147,
+        "generated": 179,
+        "energy_mj": 26.157783,
+        "mj_per_packet": 0.177944
+      },
+      "v70_post": {
+        "delivered": 146,
+        "generated": 179,
+        "energy_mj": 26.334033,
+        "mj_per_packet": 0.18037
+      }
+    },
+    {
+      "seed": 7407,
+      "scenario": "hotspot_shift",
+      "true_shift_round": 22,
+      "alert_round": 12,
+      "detection_delay": -10,
+      "v69_packets": 445,
+      "v70_packets": 445,
+      "v69_mj_packet": 0.160962,
+      "v70_mj_packet": 0.159639,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 140,
+      "v70_post_packets": 142,
+      "v69_post_mj_packet": 0.19409,
+      "v70_post_mj_packet": 0.188494,
+      "updates": 28,
+      "changes": 29,
+      "v69_prequential_mae": 0.122043,
+      "v70_prequential_mae": 0.114982,
+      "v69_post": {
+        "delivered": 140,
+        "generated": 258,
+        "energy_mj": 27.172605,
+        "mj_per_packet": 0.19409
+      },
+      "v70_post": {
+        "delivered": 142,
+        "generated": 258,
+        "energy_mj": 26.766202,
+        "mj_per_packet": 0.188494
+      }
+    },
+    {
+      "seed": 7408,
+      "scenario": "stationary",
+      "true_shift_round": null,
+      "alert_round": null,
+      "detection_delay": null,
+      "v69_packets": 378,
+      "v70_packets": 378,
+      "v69_mj_packet": 0.182665,
+      "v70_mj_packet": 0.182665,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 86,
+      "v70_post_packets": 86,
+      "v69_post_mj_packet": 0.298115,
+      "v70_post_mj_packet": 0.298115,
+      "updates": 0,
+      "changes": 27,
+      "v69_prequential_mae": null,
+      "v70_prequential_mae": null,
+      "v69_post": {
+        "delivered": 86,
+        "generated": 333,
+        "energy_mj": 25.637865,
+        "mj_per_packet": 0.298115
+      },
+      "v70_post": {
+        "delivered": 86,
+        "generated": 333,
+        "energy_mj": 25.637865,
+        "mj_per_packet": 0.298115
+      }
+    },
+    {
+      "seed": 7409,
+      "scenario": "surge",
+      "true_shift_round": 22,
+      "alert_round": 26,
+      "detection_delay": 4,
+      "v69_packets": 429,
+      "v70_packets": 429,
+      "v69_mj_packet": 0.16248,
+      "v70_mj_packet": 0.16248,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 137,
+      "v70_post_packets": 137,
+      "v69_post_mj_packet": 0.191201,
+      "v70_post_mj_packet": 0.191201,
+      "updates": 14,
+      "changes": 6,
+      "v69_prequential_mae": 0.048389,
+      "v70_prequential_mae": 0.048389,
+      "v69_post": {
+        "delivered": 137,
+        "generated": 471,
+        "energy_mj": 26.194511,
+        "mj_per_packet": 0.191201
+      },
+      "v70_post": {
+        "delivered": 137,
+        "generated": 471,
+        "energy_mj": 26.194511,
+        "mj_per_packet": 0.191201
+      }
+    },
+    {
+      "seed": 7410,
+      "scenario": "collapse",
+      "true_shift_round": 22,
+      "alert_round": 27,
+      "detection_delay": 5,
+      "v69_packets": 424,
+      "v70_packets": 424,
+      "v69_mj_packet": 0.163249,
+      "v70_mj_packet": 0.164718,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 112,
+      "v70_post_packets": 112,
+      "v69_post_mj_packet": 0.207014,
+      "v70_post_mj_packet": 0.212577,
+      "updates": 13,
+      "changes": 37,
+      "v69_prequential_mae": 0.142817,
+      "v70_prequential_mae": 0.115618,
+      "v69_post": {
+        "delivered": 112,
+        "generated": 180,
+        "energy_mj": 23.185601,
+        "mj_per_packet": 0.207014
+      },
+      "v70_post": {
+        "delivered": 112,
+        "generated": 180,
+        "energy_mj": 23.808632,
+        "mj_per_packet": 0.212577
+      }
+    },
+    {
+      "seed": 7411,
+      "scenario": "hotspot_shift",
+      "true_shift_round": 22,
+      "alert_round": 26,
+      "detection_delay": 4,
+      "v69_packets": 454,
+      "v70_packets": 454,
+      "v69_mj_packet": 0.161586,
+      "v70_mj_packet": 0.16054,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 155,
+      "v70_post_packets": 155,
+      "v69_post_mj_packet": 0.182088,
+      "v70_post_mj_packet": 0.179024,
+      "updates": 14,
+      "changes": 38,
+      "v69_prequential_mae": 0.100451,
+      "v70_prequential_mae": 0.090006,
+      "v69_post": {
+        "delivered": 155,
+        "generated": 245,
+        "energy_mj": 28.223643,
+        "mj_per_packet": 0.182088
+      },
+      "v70_post": {
+        "delivered": 155,
+        "generated": 245,
+        "energy_mj": 27.748722,
+        "mj_per_packet": 0.179024
+      }
+    },
+    {
+      "seed": 7412,
+      "scenario": "stationary",
+      "true_shift_round": null,
+      "alert_round": null,
+      "detection_delay": null,
+      "v69_packets": 402,
+      "v70_packets": 402,
+      "v69_mj_packet": 0.1678,
+      "v70_mj_packet": 0.1678,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 101,
+      "v70_post_packets": 101,
+      "v69_post_mj_packet": 0.217187,
+      "v70_post_mj_packet": 0.217187,
+      "updates": 0,
+      "changes": 28,
+      "v69_prequential_mae": null,
+      "v70_prequential_mae": null,
+      "v69_post": {
+        "delivered": 101,
+        "generated": 324,
+        "energy_mj": 21.935937,
+        "mj_per_packet": 0.217187
+      },
+      "v70_post": {
+        "delivered": 101,
+        "generated": 324,
+        "energy_mj": 21.935937,
+        "mj_per_packet": 0.217187
+      }
+    },
+    {
+      "seed": 7413,
+      "scenario": "surge",
+      "true_shift_round": 22,
+      "alert_round": 26,
+      "detection_delay": 4,
+      "v69_packets": 402,
+      "v70_packets": 402,
+      "v69_mj_packet": 0.177132,
+      "v70_mj_packet": 0.177127,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 96,
+      "v70_post_packets": 96,
+      "v69_post_mj_packet": 0.261012,
+      "v70_post_mj_packet": 0.260994,
+      "updates": 14,
+      "changes": 37,
+      "v69_prequential_mae": 0.042577,
+      "v70_prequential_mae": 0.042577,
+      "v69_post": {
+        "delivered": 96,
+        "generated": 473,
+        "energy_mj": 25.057187,
+        "mj_per_packet": 0.261012
+      },
+      "v70_post": {
+        "delivered": 96,
+        "generated": 473,
+        "energy_mj": 25.055396,
+        "mj_per_packet": 0.260994
+      }
+    },
+    {
+      "seed": 7414,
+      "scenario": "collapse",
+      "true_shift_round": 22,
+      "alert_round": 27,
+      "detection_delay": 5,
+      "v69_packets": 421,
+      "v70_packets": 421,
+      "v69_mj_packet": 0.168172,
+      "v70_mj_packet": 0.168172,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 133,
+      "v70_post_packets": 133,
+      "v69_post_mj_packet": 0.21151,
+      "v70_post_mj_packet": 0.21151,
+      "updates": 13,
+      "changes": 34,
+      "v69_prequential_mae": 0.123838,
+      "v70_prequential_mae": 0.124406,
+      "v69_post": {
+        "delivered": 133,
+        "generated": 176,
+        "energy_mj": 28.130803,
+        "mj_per_packet": 0.21151
+      },
+      "v70_post": {
+        "delivered": 133,
+        "generated": 176,
+        "energy_mj": 28.130803,
+        "mj_per_packet": 0.21151
+      }
+    },
+    {
+      "seed": 7415,
+      "scenario": "hotspot_shift",
+      "true_shift_round": 22,
+      "alert_round": 26,
+      "detection_delay": 4,
+      "v69_packets": 455,
+      "v70_packets": 455,
+      "v69_mj_packet": 0.166051,
+      "v70_mj_packet": 0.166078,
+      "v69_alive": 16,
+      "v70_alive": 16,
+      "v69_post_packets": 144,
+      "v70_post_packets": 144,
+      "v69_post_mj_packet": 0.205919,
+      "v70_post_mj_packet": 0.206002,
+      "updates": 14,
+      "changes": 17,
+      "v69_prequential_mae": 0.134611,
+      "v70_prequential_mae": 0.125432,
+      "v69_post": {
+        "delivered": 144,
+        "generated": 242,
+        "energy_mj": 29.652323,
+        "mj_per_packet": 0.205919
+      },
+      "v70_post": {
+        "delivered": 144,
+        "generated": 242,
+        "energy_mj": 29.664222,
+        "mj_per_packet": 0.206002
+      }
+    }
+  ],
+  "paired_ci": {
+    "post_packets_v70_minus_v69": {
+      "mean": 0.0,
+      "95pct_topology_bootstrap": [
+        -0.25,
+        0.3125
+      ]
+    },
+    "post_mj_per_packet_v70_minus_v69": {
+      "mean": -0.000267,
+      "95pct_topology_bootstrap": [
+        -0.001386,
+        0.000885
+      ]
+    },
+    "alive_v70_minus_v69": {
+      "mean": 0.0,
+      "95pct_topology_bootstrap": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "version": "V87",
+  "calibration_topologies": 24,
+  "fault_topologies": 18,
+  "harm_topologies": 7,
+  "observed_harm_rate": 0.3888889,
+  "wilson_upper": 0.5394503,
+  "risk_scale": 0.7842199,
+  "method": "Synthetic topology-level Wilson bound used for heuristic risk budget only",
+  "caveat": "Does not provide a conditional safety guarantee in real hardware"
+}

@@ -1,0 +1,11 @@
+{
+  "version": "V73",
+  "sha256": {
+    "protocol.json": "e58533c3af7e24f5c5b85df72a9813006c1011800d575d793cf8f3d7c95a65e3",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "validation.json": "14a2824ddcc20f6ef1f6c545b184c24be58b340d7f074b0a8c8cbf2556fde398",
+    "selection.json": "b95e426f46bc5d753104d1e7a20030771e01de5a6bebec7aea76fa7c076fa510"
+  },
+  "purpose": "Integrity of frozen protocol/model, validation, and policy decision prior to opening holdout"
+}

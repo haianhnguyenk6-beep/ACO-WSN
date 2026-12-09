@@ -1,0 +1,53 @@
+{
+  "type": "reviewer_audit_without_new_measurements",
+  "study_input": "single Intel Berkeley Lab deployment; positions and time-averaged directed PDR are measured",
+  "all_coverage_delivery_energy_lifetime_outcomes": "modeled / Monte Carlo simulation, NOT device measurements",
+  "primary": {
+    "configurations": 576,
+    "algorithm_results": 2880,
+    "arms": 5,
+    "per_split_configs": {
+      "calibration": 96,
+      "validation": 192,
+      "holdout": 288
+    },
+    "seeds_disjoint": true
+  },
+  "lifetime": {
+    "configurations": 192,
+    "algorithm_results": 960,
+    "arms": 5,
+    "per_split_configs": {
+      "development": 48,
+      "holdout": 144
+    },
+    "seeds_disjoint": true
+  },
+  "source_provenance": {
+    "connectivity_sha256": "25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e",
+    "source_git_blob_sha1": "c27df202b68448db39f06a833efb2ff304b33934",
+    "PDR_links": 2916
+  },
+  "frozen_protocols": {
+    "primary_sha256": "978b31a64adcdf0b7d16a7e5a87a8190c225d6d58cf1c3887cc9323e1d4dd14d",
+    "lifetime_sha256": "c18db31f72d4b32557b2c91289f8c5b3f65b7a55a0f9c9669a35f62dff487fdb"
+  },
+  "source_result_sha256": {
+    "primary_csv": "9a118c2be26b6078d9b22fda61e671eddd899149ee853e71cf77fc3200a23554",
+    "lifetime_csv": "53f769ae1ca56aa0b58cfad729df0f721993ee2d5d8d31b08d09d0395d57fa0b"
+  },
+  "posthoc_statistics": {
+    "unit": "paired Monte Carlo seed on same measured topology",
+    "bootstrap_iterations": 2000,
+    "sign_test": "two-sided exact conditional sign test on nonzero paired differences",
+    "holm_family": "72 primary comparisons across 2 sizes x 3 scenarios x 4 other arms x 3 metrics",
+    "not_new_field_evidence": true,
+    "energy_scope_warning": "Primary model includes 0.045mJ Sink Rx per delivered packet; lifetime model excludes Sink. See ENERGY_SCOPE_SENSITIVITY.csv."
+  },
+  "outputs": {
+    "primary_comparisons": 72,
+    "lifetime_table_rows": 180,
+    "pareto_rows": 30
+  },
+  "publication_readiness": "Ready for supervised simulation-study presentation; NOT sufficient to claim hardware-validated battery lifetime or journal acceptance."
+}

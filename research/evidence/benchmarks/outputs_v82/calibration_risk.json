@@ -1,0 +1,16 @@
+{
+  "version": "V82",
+  "n_calibration_topologies": 24,
+  "n_fault_topologies": 18,
+  "bad_pair_topologies": 8,
+  "calibrated_bad_pair_rate": 0.444444,
+  "risk_rate_wilson_upper": 0.59285,
+  "observed_service_harm_quantile_rounds": 1.0,
+  "observed_packet_harm_quantile_fraction": 0.011765,
+  "service_budget_rounds": 0.137572,
+  "delivery_budget_fraction": 0.003,
+  "alpha": 0.2,
+  "confidence": 0.8,
+  "method": "Empirical prior V81 loss quantile + Wilson topology-level rate, converted to heuristic V82 screening limits",
+  "caveat": "Not route-conditional conformal coverage or WSN safety guarantee"
+}

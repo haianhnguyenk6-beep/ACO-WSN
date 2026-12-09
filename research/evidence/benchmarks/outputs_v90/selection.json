@@ -1,0 +1,23 @@
+{
+  "approved": true,
+  "selected_policy": "v90_lifetime",
+  "checks": {
+    "nontrivial": true,
+    "paired_service": true,
+    "paired_delivery": true,
+    "paired_multithreshold": true,
+    "service_gain": true,
+    "delivery_ratio": true,
+    "energy_vs_v69": true,
+    "energy_vs_v89": true,
+    "multithreshold_auc": true,
+    "threshold_60": true,
+    "threshold_90": true,
+    "connectivity": true,
+    "near_sink": true,
+    "streak": true,
+    "collapse_onset": true
+  },
+  "stage": "Locked before independent holdout",
+  "warning": "Synthetic validation is not a wireless safety certificate"
+}

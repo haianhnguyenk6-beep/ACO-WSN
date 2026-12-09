@@ -1,0 +1,13 @@
+{
+  "version": "V82",
+  "sha256": {
+    "protocol.json": "b395a11ab053119ce9444c4f3a00d4a7721976301052e3c0c6d5dd0179933866",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "calibration_risk.json": "19685bdb35dd9f4a55b360498715258677c7e4821501b21690925d1870e26870",
+    "calibration_pairs.csv": "3c86c064c796aabbf85c614ad010c24ceae5828d14d1836c36aaf428afa20f4e",
+    "calibration_manifest.json": "e4d911e8685ec3158e63a957ae1cbc266421e7b2f58f999dc3c818de4d7e1458",
+    "validation.json": "803c6d49de2f418f2f7e251191a622070be6bc0a19ae60d77f8951037a9b8cb6",
+    "selection.json": "205b8e4c02617ad54d7550baba0df98d5d4af0972b65718d4663bb2b24f93248"
+  }
+}

@@ -1,0 +1,8 @@
+BỘ BÁO CÁO CHÍNH — NHÓM 12
+Chạy START_FOR_ALL.bat. Trang Báo cáo dẫn tới Word/PDF chính, PowerPoint/PDF 63 slide, hai script Anh–Việt và CSV.
+Thư mục: OUTPUT/02_BAO_CAO_VA_BIEU_DO/NCKH_REPORT.
+Xem HUONG_DAN_CSV.md và DANH_MUC_CSV.csv để chọn đúng nguồn.
+Intel 12 cấu hình: 96 dòng; synthetic 12 cấu hình: 24 dòng. Nghiên cứu tuổi thọ HC OFF/ON riêng, chưa đủ ma trận 2×2.
+Kiểm chứng gốc: Reactive không chấm, Reserve Joint 13/15, Efficiency 15/15. Không ghi đè dữ liệu đã khóa.
+Các báo cáo, slide, chỉ mục và CSV lịch sử khác giữ nguyên để tái lập; không dùng nộp chính.
+Chạy KIEM_TRA_WINDOWS.bat và kiểm tra PowerPoint F5 trên máy bảo vệ.

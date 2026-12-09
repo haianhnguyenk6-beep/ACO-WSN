@@ -1,0 +1,181 @@
+﻿motes,scenario,battery_mj_per_node_model,algorithm,metric,n_paired_seeds,mean,mean_ci95_low,mean_ci95_high,advantage_vs_reactive,advantage_ci95_low,advantage_ci95_high,advantage_positive_is_better,censored_count
+48,nominal,6.0,Reactive ACO,joint_service_rounds,12,41.58333,39.41667,43.5,0.0,0.0,0.0,1,
+48,nominal,6.0,Reactive ACO,first_node_dead_round,12,17.0,16.25,17.58333,0.0,0.0,0.0,1,0
+48,nominal,6.0,Reactive ACO,total_sensor_energy_mj_model,12,280.66292,280.2275,281.11083,0.0,0.0,0.0,1,
+48,nominal,6.0,Causal Reserve Joint ACO,joint_service_rounds,12,42.33333,40.75,43.5,0.75,-1.58333,3.08333,1,
+48,nominal,6.0,Causal Reserve Joint ACO,first_node_dead_round,12,21.08333,19.83333,22.58333,4.08333,2.66667,5.66667,1,0
+48,nominal,6.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,279.40208,278.26,280.435,1.26083,0.2675,2.44792,1,
+48,nominal,6.0,Causal Efficiency ACO,joint_service_rounds,12,33.58333,32.66667,34.41667,-8.0,-10.41667,-5.33333,1,
+48,nominal,6.0,Causal Efficiency ACO,first_node_dead_round,12,28.08333,26.91667,29.33333,11.08333,9.91667,12.16667,1,0
+48,nominal,6.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,260.01792,258.47042,261.63833,20.645,19.28083,21.90125,1,
+48,nominal,6.0,Dijkstra All-On,joint_service_rounds,12,39.0,37.33333,41.0,-2.58333,-5.5,0.66667,1,
+48,nominal,6.0,Dijkstra All-On,first_node_dead_round,12,17.66667,17.25,18.16667,0.66667,0.0,1.66667,1,0
+48,nominal,6.0,Dijkstra All-On,total_sensor_energy_mj_model,12,280.185,279.89125,280.50458,0.47792,0.14292,0.89375,1,
+48,nominal,6.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,43.41667,43.0,43.75,1.83333,0.0,4.0,1,
+48,nominal,6.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,20.41667,19.5,21.33333,3.41667,2.33333,4.58333,1,0
+48,nominal,6.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,276.0,276.0,276.0,4.66292,4.22667,5.1275,1,
+48,nominal,12.0,Reactive ACO,joint_service_rounds,12,80.75,79.33333,81.91667,0.0,0.0,0.0,1,
+48,nominal,12.0,Reactive ACO,first_node_dead_round,12,32.25,30.83333,33.41667,0.0,0.0,0.0,1,0
+48,nominal,12.0,Reactive ACO,total_sensor_energy_mj_model,12,560.74792,559.85792,561.69333,0.0,0.0,0.0,1,
+48,nominal,12.0,Causal Reserve Joint ACO,joint_service_rounds,12,88.0,87.33333,88.5,7.25,5.75,8.91667,1,
+48,nominal,12.0,Causal Reserve Joint ACO,first_node_dead_round,12,40.83333,39.08333,42.66667,8.58333,6.33333,10.75,1,0
+48,nominal,12.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,475.68958,474.06417,477.295,85.05833,83.42958,86.61417,1,
+48,nominal,12.0,Causal Efficiency ACO,joint_service_rounds,12,71.66667,68.91667,74.66667,-9.08333,-12.75,-4.91667,1,
+48,nominal,12.0,Causal Efficiency ACO,first_node_dead_round,12,53.66667,52.83333,54.58333,21.41667,20.0,22.91667,1,0
+48,nominal,12.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,383.49333,380.52125,386.0425,177.25458,174.92333,180.20625,1,
+48,nominal,12.0,Dijkstra All-On,joint_service_rounds,12,84.0,82.83333,85.0,3.25,1.58333,4.75,1,
+48,nominal,12.0,Dijkstra All-On,first_node_dead_round,12,33.33333,32.41667,34.08333,1.08333,0.25,2.08333,1,0
+48,nominal,12.0,Dijkstra All-On,total_sensor_energy_mj_model,12,560.43583,559.935,560.99458,0.31208,-0.19167,0.8675,1,
+48,nominal,12.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,88.66667,88.41667,88.91667,7.91667,6.66667,9.41667,1,
+48,nominal,12.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,37.83333,36.75,39.0,5.58333,4.08333,7.33333,1,0
+48,nominal,12.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,475.42292,474.59917,476.39625,85.325,84.04875,86.49875,1,
+48,link_stress,6.0,Reactive ACO,joint_service_rounds,12,29.83333,28.58333,31.08333,0.0,0.0,0.0,1,
+48,link_stress,6.0,Reactive ACO,first_node_dead_round,12,14.83333,13.08333,16.33333,0.0,0.0,0.0,1,0
+48,link_stress,6.0,Reactive ACO,total_sensor_energy_mj_model,12,280.2625,279.57167,280.96375,0.0,0.0,0.0,1,
+48,link_stress,6.0,Causal Reserve Joint ACO,joint_service_rounds,12,31.5,29.33333,33.66667,1.66667,-0.75,4.0,1,
+48,link_stress,6.0,Causal Reserve Joint ACO,first_node_dead_round,12,17.66667,15.58333,19.75,2.83333,0.83333,4.83333,1,0
+48,link_stress,6.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,279.4,278.26208,280.45667,0.8625,-0.38292,2.2275,1,
+48,link_stress,6.0,Causal Efficiency ACO,joint_service_rounds,12,23.0,19.83333,26.75,-6.83333,-10.5,-2.75,1,
+48,link_stress,6.0,Causal Efficiency ACO,first_node_dead_round,12,23.58333,20.41667,26.66667,8.75,5.83333,11.66667,1,0
+48,link_stress,6.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,262.285,259.88292,264.33833,17.9775,15.6375,20.575,1,
+48,link_stress,6.0,Dijkstra All-On,joint_service_rounds,12,31.66667,29.66667,34.66667,1.83333,0.0,4.0,1,
+48,link_stress,6.0,Dijkstra All-On,first_node_dead_round,12,14.25,12.58333,15.91667,-0.58333,-1.58333,0.16667,1,0
+48,link_stress,6.0,Dijkstra All-On,total_sensor_energy_mj_model,12,280.34917,279.57917,281.05458,-0.08667,-0.77625,0.60417,1,
+48,link_stress,6.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,30.5,27.75,33.58333,0.66667,-2.08333,3.75,1,
+48,link_stress,6.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,16.66667,14.33333,19.0,1.83333,0.08333,3.58333,1,0
+48,link_stress,6.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,277.65125,276.38708,278.85958,2.61125,1.12833,4.07583,1,
+48,link_stress,12.0,Reactive ACO,joint_service_rounds,12,67.91667,64.16667,71.91667,0.0,0.0,0.0,1,
+48,link_stress,12.0,Reactive ACO,first_node_dead_round,12,28.25,25.33333,31.0,0.0,0.0,0.0,1,0
+48,link_stress,12.0,Reactive ACO,total_sensor_energy_mj_model,12,560.47833,558.82375,561.99,0.0,0.0,0.0,1,
+48,link_stress,12.0,Causal Reserve Joint ACO,joint_service_rounds,12,66.25,62.25,71.25,-1.66667,-5.66667,2.16667,1,
+48,link_stress,12.0,Causal Reserve Joint ACO,first_node_dead_round,12,32.75,29.25,36.16667,4.5,1.83333,7.0,1,0
+48,link_stress,12.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,486.40083,479.58083,492.08667,74.0775,68.01125,82.12,1,
+48,link_stress,12.0,Causal Efficiency ACO,joint_service_rounds,12,52.75,47.91667,57.83333,-15.16667,-20.16667,-10.08333,1,
+48,link_stress,12.0,Causal Efficiency ACO,first_node_dead_round,12,44.83333,39.25,50.58333,16.58333,11.66667,21.25,1,0
+48,link_stress,12.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,392.7925,384.37042,401.67875,167.68583,158.87917,176.34833,1,
+48,link_stress,12.0,Dijkstra All-On,joint_service_rounds,12,70.16667,65.41667,75.0,2.25,-0.75,5.83333,1,
+48,link_stress,12.0,Dijkstra All-On,first_node_dead_round,12,26.83333,23.75,29.83333,-1.41667,-3.16667,0.0,1,0
+48,link_stress,12.0,Dijkstra All-On,total_sensor_energy_mj_model,12,560.45125,559.2475,561.80167,0.02708,-1.58667,1.45167,1,
+48,link_stress,12.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,68.83333,63.41667,74.5,0.91667,-3.83333,6.16667,1,
+48,link_stress,12.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,32.08333,27.83333,36.83333,3.83333,0.58333,6.83333,1,0
+48,link_stress,12.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,485.03542,478.20208,490.715,75.44292,68.75375,82.63167,1,
+48,battery_heterogeneity,6.0,Reactive ACO,joint_service_rounds,12,37.16667,35.75,38.75,0.0,0.0,0.0,1,
+48,battery_heterogeneity,6.0,Reactive ACO,first_node_dead_round,12,15.66667,14.41667,16.83333,0.0,0.0,0.0,1,0
+48,battery_heterogeneity,6.0,Reactive ACO,total_sensor_energy_mj_model,12,281.6957,278.44833,285.29854,0.0,0.0,0.0,1,
+48,battery_heterogeneity,6.0,Causal Reserve Joint ACO,joint_service_rounds,12,37.91667,35.75,39.83333,0.75,-1.66667,2.75,1,
+48,battery_heterogeneity,6.0,Causal Reserve Joint ACO,first_node_dead_round,12,18.58333,17.25,19.83333,2.91667,1.25,4.75,1,0
+48,battery_heterogeneity,6.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,281.68691,279.04367,285.09187,0.00879,-1.89974,1.63789,1,
+48,battery_heterogeneity,6.0,Causal Efficiency ACO,joint_service_rounds,12,30.25,27.91667,32.33333,-6.91667,-9.33333,-4.5,1,
+48,battery_heterogeneity,6.0,Causal Efficiency ACO,first_node_dead_round,12,25.83333,23.33333,28.58333,10.16667,7.75,12.75,1,0
+48,battery_heterogeneity,6.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,265.2425,263.05313,267.6449,16.4532,13.6385,19.3757,1,
+48,battery_heterogeneity,6.0,Dijkstra All-On,joint_service_rounds,12,37.5,36.08333,39.0,0.33333,-1.08333,1.83333,1,
+48,battery_heterogeneity,6.0,Dijkstra All-On,first_node_dead_round,12,16.08333,14.75,17.66667,0.41667,-0.66667,1.5,1,0
+48,battery_heterogeneity,6.0,Dijkstra All-On,total_sensor_energy_mj_model,12,281.22899,277.79988,284.99165,0.46671,-0.44885,1.57687,1,
+48,battery_heterogeneity,6.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,37.91667,36.16667,39.58333,0.75,-0.5,2.0,1,
+48,battery_heterogeneity,6.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,19.41667,17.5,21.83333,3.75,1.91667,5.75,1,0
+48,battery_heterogeneity,6.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,280.80061,278.04309,283.96715,0.89508,-0.98499,2.55086,1,
+48,battery_heterogeneity,12.0,Reactive ACO,joint_service_rounds,12,77.25,75.08333,79.16667,0.0,0.0,0.0,1,
+48,battery_heterogeneity,12.0,Reactive ACO,first_node_dead_round,12,29.91667,27.66667,32.41667,0.0,0.0,0.0,1,0
+48,battery_heterogeneity,12.0,Reactive ACO,total_sensor_energy_mj_model,12,562.93034,556.61652,570.66568,0.0,0.0,0.0,1,
+48,battery_heterogeneity,12.0,Causal Reserve Joint ACO,joint_service_rounds,12,80.25,76.66667,84.08333,3.0,0.16667,6.16667,1,
+48,battery_heterogeneity,12.0,Causal Reserve Joint ACO,first_node_dead_round,12,37.83333,34.33333,41.33333,7.91667,4.5,11.66667,1,0
+48,battery_heterogeneity,12.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,475.32655,468.81607,481.29211,87.60378,80.80122,95.04581,1,
+48,battery_heterogeneity,12.0,Causal Efficiency ACO,joint_service_rounds,12,64.0,60.25,68.08333,-13.25,-16.83333,-9.58333,1,
+48,battery_heterogeneity,12.0,Causal Efficiency ACO,first_node_dead_round,12,49.33333,44.75,54.58333,19.41667,15.25,23.75,1,0
+48,battery_heterogeneity,12.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,382.11698,377.96546,386.25354,180.81335,174.14485,188.13348,1,
+48,battery_heterogeneity,12.0,Dijkstra All-On,joint_service_rounds,12,77.25,75.75,78.91667,0.0,-1.5,1.5,1,
+48,battery_heterogeneity,12.0,Dijkstra All-On,first_node_dead_round,12,30.08333,27.75,33.25,0.16667,-1.41667,1.5,1,0
+48,battery_heterogeneity,12.0,Dijkstra All-On,total_sensor_energy_mj_model,12,563.1565,557.09629,570.53276,-0.22617,-1.36645,0.8876,1,
+48,battery_heterogeneity,12.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,81.25,77.91667,84.91667,4.0,0.83333,6.75,1,
+48,battery_heterogeneity,12.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,36.66667,32.91667,40.66667,6.75,3.5,10.25,1,0
+48,battery_heterogeneity,12.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,478.0186,472.3748,483.20888,84.91174,78.85883,90.78539,1,
+54,nominal,6.0,Reactive ACO,joint_service_rounds,12,44.0,44.0,44.0,0.0,0.0,0.0,1,
+54,nominal,6.0,Reactive ACO,first_node_dead_round,12,17.41667,16.41667,18.25,0.0,0.0,0.0,1,0
+54,nominal,6.0,Reactive ACO,total_sensor_energy_mj_model,12,316.27583,315.9125,316.635,0.0,0.0,0.0,1,
+54,nominal,6.0,Causal Reserve Joint ACO,joint_service_rounds,12,42.83333,42.16667,43.5,-1.16667,-1.83333,-0.5,1,
+54,nominal,6.0,Causal Reserve Joint ACO,first_node_dead_round,12,20.25,19.33333,21.16667,2.83333,1.66667,4.16667,1,0
+54,nominal,6.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,316.18167,315.415,316.9125,0.09417,-0.73917,0.96,1,
+54,nominal,6.0,Causal Efficiency ACO,joint_service_rounds,12,34.91667,33.5,36.25,-9.08333,-10.33333,-7.75,1,
+54,nominal,6.0,Causal Efficiency ACO,first_node_dead_round,12,27.91667,27.0,29.0,10.5,9.25,11.91667,1,0
+54,nominal,6.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,292.09292,289.84542,294.72958,24.18292,21.77625,26.41917,1,
+54,nominal,6.0,Dijkstra All-On,joint_service_rounds,12,44.0,44.0,44.0,0.0,0.0,0.0,1,
+54,nominal,6.0,Dijkstra All-On,first_node_dead_round,12,17.66667,17.25,18.16667,0.25,-0.25,1.0,1,0
+54,nominal,6.0,Dijkstra All-On,total_sensor_energy_mj_model,12,316.185,315.85458,316.51125,0.09083,-0.2475,0.46083,1,
+54,nominal,6.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,43.08333,42.75,43.41667,-0.91667,-1.25,-0.58333,1,
+54,nominal,6.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,20.41667,19.5,21.33333,3.0,1.91667,4.33333,1,0
+54,nominal,6.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,311.97208,311.92833,312.0,4.30375,3.94375,4.65333,1,
+54,nominal,12.0,Reactive ACO,joint_service_rounds,12,87.33333,86.75,87.91667,0.0,0.0,0.0,1,
+54,nominal,12.0,Reactive ACO,first_node_dead_round,12,32.58333,31.25,33.91667,0.0,0.0,0.0,1,0
+54,nominal,12.0,Reactive ACO,total_sensor_energy_mj_model,12,632.83292,632.17333,633.6075,0.0,0.0,0.0,1,
+54,nominal,12.0,Causal Reserve Joint ACO,joint_service_rounds,12,87.75,87.0,88.33333,0.41667,-0.33333,1.16667,1,
+54,nominal,12.0,Causal Reserve Joint ACO,first_node_dead_round,12,38.33333,36.91667,39.91667,5.75,4.25,7.25,1,0
+54,nominal,12.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,538.90375,534.59583,543.0925,93.92917,89.76333,98.41167,1,
+54,nominal,12.0,Causal Efficiency ACO,joint_service_rounds,12,71.0,68.25,73.75,-16.33333,-18.91667,-13.66667,1,
+54,nominal,12.0,Causal Efficiency ACO,first_node_dead_round,12,53.83333,52.91667,54.75,21.25,19.83333,22.75,1,0
+54,nominal,12.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,429.64917,426.19042,433.35042,203.18375,199.90958,206.33625,1,
+54,nominal,12.0,Dijkstra All-On,joint_service_rounds,12,88.66667,88.16667,89.0,1.33333,0.66667,2.08333,1,
+54,nominal,12.0,Dijkstra All-On,first_node_dead_round,12,33.33333,32.5,34.08333,0.75,-0.16667,1.75,1,0
+54,nominal,12.0,Dijkstra All-On,total_sensor_energy_mj_model,12,632.43583,631.92458,633.01792,0.39708,-0.115,0.94542,1,
+54,nominal,12.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,88.16667,87.66667,88.66667,0.83333,0.0,1.66667,1,
+54,nominal,12.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,37.83333,36.83333,38.91667,5.25,4.0,6.83333,1,0
+54,nominal,12.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,537.6825,537.1725,538.21417,95.15042,94.22333,96.1275,1,
+54,link_stress,6.0,Reactive ACO,joint_service_rounds,12,33.33333,30.75,36.25,0.0,0.0,0.0,1,
+54,link_stress,6.0,Reactive ACO,first_node_dead_round,12,15.0,13.33333,16.66667,0.0,0.0,0.0,1,0
+54,link_stress,6.0,Reactive ACO,total_sensor_energy_mj_model,12,316.52625,315.87,317.17208,0.0,0.0,0.0,1,
+54,link_stress,6.0,Causal Reserve Joint ACO,joint_service_rounds,12,32.5,30.0,35.08333,-0.83333,-2.91667,1.33333,1,
+54,link_stress,6.0,Causal Reserve Joint ACO,first_node_dead_round,12,16.91667,15.16667,18.75,1.91667,0.75,3.33333,1,0
+54,link_stress,6.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,314.86125,313.77667,315.88708,1.665,0.75083,2.56042,1,
+54,link_stress,6.0,Causal Efficiency ACO,joint_service_rounds,12,23.41667,20.58333,26.41667,-9.91667,-12.83333,-6.83333,1,
+54,link_stress,6.0,Causal Efficiency ACO,first_node_dead_round,12,20.25,17.83333,22.91667,5.25,3.33333,7.5,1,0
+54,link_stress,6.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,298.24583,295.655,301.04375,18.28042,15.5125,21.03417,1,
+54,link_stress,6.0,Dijkstra All-On,joint_service_rounds,12,34.0,31.16667,37.25,0.66667,-0.5,1.91667,1,
+54,link_stress,6.0,Dijkstra All-On,first_node_dead_round,12,14.25,12.58333,15.91667,-0.75,-1.66667,0.08333,1,0
+54,link_stress,6.0,Dijkstra All-On,total_sensor_energy_mj_model,12,316.27583,315.36125,317.0325,0.25042,-0.14458,0.72542,1,
+54,link_stress,6.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,32.33333,29.66667,35.0,-1.0,-3.5,1.75,1,
+54,link_stress,6.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,15.83333,14.08333,17.75,0.83333,-0.58333,2.16667,1,0
+54,link_stress,6.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,313.16917,311.75833,314.48792,3.35708,1.96417,4.90708,1,
+54,link_stress,12.0,Reactive ACO,joint_service_rounds,12,73.91667,69.41667,78.58333,0.0,0.0,0.0,1,
+54,link_stress,12.0,Reactive ACO,first_node_dead_round,12,28.16667,25.33333,31.25,0.0,0.0,0.0,1,0
+54,link_stress,12.0,Reactive ACO,total_sensor_energy_mj_model,12,632.66042,631.22667,634.04333,0.0,0.0,0.0,1,
+54,link_stress,12.0,Causal Reserve Joint ACO,joint_service_rounds,12,71.66667,67.25,76.33333,-2.25,-4.33333,0.08333,1,
+54,link_stress,12.0,Causal Reserve Joint ACO,first_node_dead_round,12,32.41667,29.0,35.66667,4.25,2.16667,6.33333,1,0
+54,link_stress,12.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,550.02083,545.42292,554.92167,82.63958,77.25708,88.39875,1,
+54,link_stress,12.0,Causal Efficiency ACO,joint_service_rounds,12,50.16667,45.66667,55.0,-23.75,-28.91667,-18.58333,1,
+54,link_stress,12.0,Causal Efficiency ACO,first_node_dead_round,12,39.66667,35.58333,44.58333,11.5,8.5,14.91667,1,0
+54,link_stress,12.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,439.70708,434.65125,444.865,192.95333,187.0275,198.99417,1,
+54,link_stress,12.0,Dijkstra All-On,joint_service_rounds,12,75.66667,70.58333,80.5,1.75,0.16667,3.5,1,
+54,link_stress,12.0,Dijkstra All-On,first_node_dead_round,12,26.83333,23.91667,29.83333,-1.33333,-2.75,-0.08333,1,0
+54,link_stress,12.0,Dijkstra All-On,total_sensor_energy_mj_model,12,632.54792,631.29667,633.83417,0.1125,-1.795,1.79792,1,
+54,link_stress,12.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,70.25,65.16667,75.66667,-3.66667,-7.0,-0.25,1,
+54,link_stress,12.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,30.5,27.16667,34.08333,2.33333,-0.25,4.83333,1,0
+54,link_stress,12.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,547.31583,540.51833,553.60292,85.34458,78.34583,93.47792,1,
+54,battery_heterogeneity,6.0,Reactive ACO,joint_service_rounds,12,41.33333,40.25,42.41667,0.0,0.0,0.0,1,
+54,battery_heterogeneity,6.0,Reactive ACO,first_node_dead_round,12,15.25,14.0,16.66667,0.0,0.0,0.0,1,0
+54,battery_heterogeneity,6.0,Reactive ACO,total_sensor_energy_mj_model,12,317.50367,313.84941,321.47231,0.0,0.0,0.0,1,
+54,battery_heterogeneity,6.0,Causal Reserve Joint ACO,joint_service_rounds,12,40.75,39.0,42.33333,-0.58333,-2.25,1.25,1,
+54,battery_heterogeneity,6.0,Causal Reserve Joint ACO,first_node_dead_round,12,19.16667,17.33333,21.58333,3.91667,2.0,5.75,1,0
+54,battery_heterogeneity,6.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,317.35228,313.97753,321.07206,0.15139,-1.52103,1.66706,1,
+54,battery_heterogeneity,6.0,Causal Efficiency ACO,joint_service_rounds,12,30.91667,29.16667,32.41667,-10.41667,-12.83333,-8.08333,1,
+54,battery_heterogeneity,6.0,Causal Efficiency ACO,first_node_dead_round,12,25.75,23.16667,28.16667,10.5,8.08333,12.91667,1,0
+54,battery_heterogeneity,6.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,296.15778,292.66981,299.52576,21.34589,17.7728,24.92519,1,
+54,battery_heterogeneity,6.0,Dijkstra All-On,joint_service_rounds,12,42.16667,41.25,43.0,0.83333,0.0,2.0,1,
+54,battery_heterogeneity,6.0,Dijkstra All-On,first_node_dead_round,12,16.08333,14.83333,17.75,0.83333,0.0,1.75,1,0
+54,battery_heterogeneity,6.0,Dijkstra All-On,total_sensor_energy_mj_model,12,316.62555,312.8608,320.76332,0.87812,0.31709,1.61669,1,
+54,battery_heterogeneity,6.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,39.58333,38.25,40.91667,-1.75,-3.25,-0.08333,1,
+54,battery_heterogeneity,6.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,19.41667,17.5,21.91667,4.16667,2.16667,6.25,1,0
+54,battery_heterogeneity,6.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,315.53547,312.39794,319.12442,1.9682,0.3466,3.54489,1,
+54,battery_heterogeneity,12.0,Reactive ACO,joint_service_rounds,12,81.66667,80.16667,83.08333,0.0,0.0,0.0,1,
+54,battery_heterogeneity,12.0,Reactive ACO,first_node_dead_round,12,29.08333,26.5,32.0,0.0,0.0,0.0,1,0
+54,battery_heterogeneity,12.0,Reactive ACO,total_sensor_energy_mj_model,12,634.52935,627.54669,642.34215,0.0,0.0,0.0,1,
+54,battery_heterogeneity,12.0,Causal Reserve Joint ACO,joint_service_rounds,12,84.5,81.0,87.58333,2.83333,0.25,5.16667,1,
+54,battery_heterogeneity,12.0,Causal Reserve Joint ACO,first_node_dead_round,12,36.91667,33.08333,41.25,7.83333,3.58333,11.66667,1,0
+54,battery_heterogeneity,12.0,Causal Reserve Joint ACO,total_sensor_energy_mj_model,12,537.17491,532.655,541.11103,97.35445,91.54027,103.68473,1,
+54,battery_heterogeneity,12.0,Causal Efficiency ACO,joint_service_rounds,12,67.66667,64.75,71.0,-14.0,-16.83333,-11.25,1,
+54,battery_heterogeneity,12.0,Causal Efficiency ACO,first_node_dead_round,12,49.91667,45.75,54.75,20.83333,16.58333,25.08333,1,0
+54,battery_heterogeneity,12.0,Causal Efficiency ACO,total_sensor_energy_mj_model,12,430.78611,425.9578,435.81611,203.74324,196.968,210.54351,1,
+54,battery_heterogeneity,12.0,Dijkstra All-On,joint_service_rounds,12,82.58333,81.16667,83.91667,0.91667,-0.58333,2.16667,1,
+54,battery_heterogeneity,12.0,Dijkstra All-On,first_node_dead_round,12,30.08333,27.75,33.0,1.0,0.0,2.25,1,0
+54,battery_heterogeneity,12.0,Dijkstra All-On,total_sensor_energy_mj_model,12,633.92872,627.10627,642.2782,0.60064,-0.43991,1.6991,1,
+54,battery_heterogeneity,12.0,Greedy Coverage + Dijkstra,joint_service_rounds,12,83.91667,80.58333,87.16667,2.25,-0.41667,5.16667,1,
+54,battery_heterogeneity,12.0,Greedy Coverage + Dijkstra,first_node_dead_round,12,36.66667,32.91667,40.58333,7.58333,3.75,11.5,1,0
+54,battery_heterogeneity,12.0,Greedy Coverage + Dijkstra,total_sensor_energy_mj_model,12,541.84503,535.26473,548.33905,92.68432,86.24392,99.60535,1,

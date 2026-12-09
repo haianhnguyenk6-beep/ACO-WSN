@@ -1,0 +1,28 @@
+Ran 100 tests in 25.775s
+
+OK
+FINAL DELIVERY VERIFIED: 1001 files; SHA-256 all match
+ACO-WSN | ONE START FOR ALL
+SOURCE: CORE/ENGINE  |  RESULTS: OUTPUT/
+[OK] Connected 41 historical output folders to OUTPUT/.
+[OK] Validation seal: 15/15; Intel PDR records: 2916
+{
+  "release": "2026-12-08 final course presentation",
+  "language": "VI",
+  "unit_tests": "100/100 PASS",
+  "delivery_manifest": "1001 files verified",
+  "locked_validation": "Efficiency original policy: 15/15; not recomputed",
+  "live_backend_smoke": {
+    "5453": "PASS: identity, HTML, JS, health",
+    "5443": "PASS: identity, HTML, JS, health",
+    "intel": "PASS: 3 ACO, G=ON HC=ON",
+    "synthetic": "PASS: 3 ACO, G=ON HC=ON"
+  },
+  "pptx_slides": 57,
+  "pdf_pages": 57,
+  "relative_links": "All checked in presentation and Reports local copies",
+  "embedded_object_preinserted": false,
+  "windows_bat_and_office_slideshow": "NOT TESTED",
+  "full_validation_holdout_recompute": "NOT RUN",
+  "note": "Original scientific policy files and validation seals not changed."
+}

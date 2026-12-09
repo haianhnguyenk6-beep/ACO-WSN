@@ -1,0 +1,30 @@
+{
+  "version": "V84",
+  "n_calibration_topologies": 48,
+  "n_fault_topologies": 36,
+  "contexts": {
+    "steady": {
+      "n_fault_topologies": 19,
+      "harm_topologies": 7,
+      "observed_harm_rate": 0.3684211,
+      "risk_wilson_upper": 0.5153558,
+      "virtual_loss_cap": 0.0543858,
+      "packet_loss_cap": 0.0088772,
+      "service_loss_cap": 0.9923221
+    },
+    "variable": {
+      "n_fault_topologies": 17,
+      "harm_topologies": 10,
+      "observed_harm_rate": 0.5882353,
+      "risk_wilson_upper": 0.7267468,
+      "virtual_loss_cap": 0.0459301,
+      "packet_loss_cap": 0.007186,
+      "service_loss_cap": 0.8866266
+    }
+  },
+  "confidence": 0.8,
+  "alpha": 0.2,
+  "observed_context_cutoff": 0.14,
+  "method": "Observed-traffic-stratified Wilson-modulated engineering thresholds",
+  "caveat": "Context quotas are small; this is NOT route-conditional statistical safety certification"
+}

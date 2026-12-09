@@ -1,0 +1,13 @@
+﻿ACO,Greedy,Hill Climbing,Energy_mJ,Coverage_pct,Demand_delivery_pct
+Reactive ACO,OFF,OFF,229.55,85.9,57.43
+Reactive ACO,ON,OFF,162.94,82.77,39.54
+Reactive ACO,OFF,ON,221.65,85.9,54.9
+Reactive ACO,ON,ON,153.17,82.85,39.2
+Causal Reserve Joint ACO,OFF,OFF,233.45,85.9,57.73
+Causal Reserve Joint ACO,ON,OFF,161.49,82.62,39.76
+Causal Reserve Joint ACO,OFF,ON,225.55,85.9,55.21
+Causal Reserve Joint ACO,ON,ON,152.78,82.68,40.12
+Causal Efficiency ACO,OFF,OFF,232.39,85.9,57.58
+Causal Efficiency ACO,ON,OFF,117.57,75.32,31.27
+Causal Efficiency ACO,OFF,ON,224.49,85.9,55.05
+Causal Efficiency ACO,ON,ON,114.27,75.34,30.52

@@ -1,0 +1,10 @@
+{
+  "original_manifest_preserved": true,
+  "legacy_mismatches": [
+    "BAO_CAO_NCKH_ACO_WSN_INTEL_LAB.pdf",
+    "SLIDE_BAO_CAO_NCKH_ACO_WSN.pptx",
+    "BAO_CAO_NCKH_ACO_WSN_INTEL_LAB.docx",
+    "INDEX.html"
+  ],
+  "note": "Historical document/HTML checksums differ; frozen original numerical data remain untouched. Delivery manifest covers current files."
+}

@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "selected_policy": "v69_reactive_fallback",
+  "checks": {
+    "nontrivial_real_route_changes": false,
+    "paired_service_guard": true,
+    "paired_delivery_guard": true,
+    "measured_service_gain": false,
+    "delivery_ratio_guard": true,
+    "energy_vs_v69": true,
+    "energy_vs_v77": false,
+    "connectivity_guard": false,
+    "sink_relays_guard": true,
+    "service_streak_guard": true,
+    "low_service_onset_guard": true
+  },
+  "stage": "Validation-only selection; frozen before holdout",
+  "warning": "Simulation safety gate is not a field safety certificate"
+}

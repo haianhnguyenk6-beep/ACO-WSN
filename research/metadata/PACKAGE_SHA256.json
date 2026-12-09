@@ -1,0 +1,24 @@
+{
+  "scope": "ACO-WSN publication-oriented software package; no real-world hardware measurement asserted",
+  "critical_files_sha256": {
+    "lifetime_study.py": "9b3b6fc793fb055e796ed86ae8a1d896456872a0a352dd1b99373cc2cb34fb5b",
+    "LIFETIME_PROTOCOL_LOCK.json": "c18db31f72d4b32557b2c91289f8c5b3f65b7a55a0f9c9669a35f62dff487fdb",
+    "verify_nckh_complete.py": "0ffde24678c1f20f46c9e602867aa25d2b81056545192a2d599c8b898ad4ddb2",
+    "PROTOCOL_LOCK.json": "978b31a64adcdf0b7d16a7e5a87a8190c225d6d58cf1c3887cc9323e1d4dd14d",
+    "calibrate_power.py": "6036e95c2f1d65274637e16c2730494692fbd461057e8ebfea9466693f38227c",
+    "LIFETIME_REPORT/LIFETIME_RAW.csv": "53f769ae1ca56aa0b58cfad729df0f721993ee2d5d8d31b08d09d0395d57fa0b",
+    "LIFETIME_REPORT/LIFETIME_SUMMARY.csv": "f12c294a528fe5679c8d64117a0606b99291b50d455dd08e0dbed9de1dc390d9",
+    "LIFETIME_REPORT/PAIRED_CI.json": "cd56881bad560f5583b4039deaf68b02439acb058748601edf586e72c7149482",
+    "NCKH_REPORT/RAW_RESULTS.csv": "9a118c2be26b6078d9b22fda61e671eddd899149ee853e71cf77fc3200a23554",
+    "NCKH_REPORT/SLIDE_BAO_CAO_NCKH_MO_RONG.pptx": "b14da394fcdee5aed0c725da9414e0f466147342ed75d195940ff2a0095d8334",
+    "NCKH_REPORT/BAO_CAO_NCKH_ACO_WSN_MO_RONG_TUOI_THO.docx": "7d53a14d31c2ba90e34764f3c55c27057ceed3012b544cf853c4b8a297c82651",
+    "NCKH_REPORT/BAO_CAO_NCKH_ACO_WSN_MO_RONG_TUOI_THO.pdf": "c15d1fbcd779c295f0c545f0941a46e300b4ac024a1d90834b49a237f916d0a0",
+    "data/intel_lab/connectivity.txt": "25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e",
+    "data/intel_lab/mote_locs.txt": "3865c0263110c24c40e3377690cecaa552e0575cf56cdb9f5f8bd17130b6bf04"
+  },
+  "original_manifest_kept": true,
+  "document_pages": 11,
+  "slide_count": 63,
+  "checks": "20 stdlib unittests and 7 pytest compatibility tests passed in work folder",
+  "lifetime_correction": "Corrected end-of-round live-relay connectivity; protocol and seed splits unchanged; old raw archived."
+}

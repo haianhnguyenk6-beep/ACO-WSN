@@ -1,0 +1,17 @@
+ACO–WSN | HƯỚNG DẪN TRÌNH CHIẾU BÀI TẬP LỚN
+
+1. Giải nén ZIP, nháy đúp START_FOR_ALL.bat.
+2. Trong dashboard, chọn mục cần trình bày bằng sidebar.
+3. Bấm “Chế độ trình chiếu” cuối sidebar, hoặc nhấn P khi không nhập liệu.
+4. Trong danh sách ở mép dưới, chọn “Kiểm chứng” để xem 15 điều kiện từ trang Tổng quan. Chọn “Phân tích kiểm chứng” để xem lịch sử V105, V110 và V113. Hai nút Trước và Tiếp đi qua 11 mục trong menu.
+5. Có thể dùng phím ← → hoặc Page Up / Page Down để đổi phần; phím Esc để thoát.
+6. Tùy chọn: nhấn F11 trên Chrome/Edge để ẩn thanh trình duyệt khi chiếu.
+7. Sau khi kết thúc, tắt trình chiếu để thao tác biểu đồ, chọn seed và xuất CSV bình thường.
+Trong PowerPoint, nhấn F5. Ở slide 2, bấm tên phần hoặc liên kết đến slide 49 để mở kết quả kiểm chứng. Dùng liên kết trên slide 49 để quay lại mục lục.
+
+
+GHI CHÚ
+- Không có dữ liệu/thuật toán nào bị thay đổi trong bản nâng cấp UX/UI này.
+- Mô hình dùng PDR đo thực Intel Lab và tính coverage, năng lượng bằng mô phỏng.
+- Trình chiếu không chạy lại thuật toán hay thay đổi bộ validation/holdout đã khóa.
+- Phím chuyển phần sẽ không can thiệp khi bạn đang nhập số liệu hoặc dùng thanh chọn vòng.

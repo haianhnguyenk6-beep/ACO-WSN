@@ -1,0 +1,11 @@
+{
+  "version": "V86",
+  "calibration_topologies": 24,
+  "fault_topologies": 18,
+  "harm_topologies": 1,
+  "observed_harm_rate": 0.0555556,
+  "wilson_upper": 0.1686655,
+  "risk_scale": 0.9325338,
+  "method": "Synthetic topology-level Wilson bound used only for a heuristic guard",
+  "caveat": "Not a formal conditional coverage or hardware reliability guarantee"
+}

@@ -1,0 +1,11 @@
+{
+  "version": "V74",
+  "sha256": {
+    "protocol.json": "706825e18a2fd460fb4d7dbc7e91df9eb0b8d5c671440b33304f3cfd93c7c531",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "validation.json": "4073103049a61be827f80df5635a1f959a4e6416c413acac6ba9ce82e8148cb4",
+    "selection.json": "07c1e3d5552c9bcc8a248760fb9cce04a4ea4a37f74be1343010773ad1378521"
+  },
+  "integrity": "Frozen pre-holdout model, protocol and selection"
+}

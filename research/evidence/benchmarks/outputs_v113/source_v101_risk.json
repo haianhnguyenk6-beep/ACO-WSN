@@ -1,0 +1,9 @@
+{
+  "version": "V101",
+  "calibration_topologies": 18,
+  "fault_topologies": 12,
+  "harm_topologies": 1,
+  "wilson_upper": 0.241719,
+  "risk_scale": 0.9516562,
+  "method": "Independent heuristic risk shrinkage; not statistical safety certification"
+}

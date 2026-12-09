@@ -1,0 +1,17 @@
+{
+  "approved": false,
+  "selected_policy": "v69_fixed_fallback",
+  "validation_gates": {
+    "drift_detection": true,
+    "stationary_false_alarms": true,
+    "early_alerts": true,
+    "online_updates": true,
+    "nontrivial_actions": true,
+    "post_delivery_pairs": true,
+    "post_delivery_mean": true,
+    "post_energy_mean": false,
+    "sensor_survival_mean": true
+  },
+  "source": "V70 validation topology seeds ONLY; decision sealed before V70 holdout",
+  "caution": "No causal proof of battery lifetime improvement; no post-drift conformal coverage guarantee."
+}

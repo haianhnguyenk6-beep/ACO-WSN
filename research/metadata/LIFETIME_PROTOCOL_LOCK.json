@@ -1,0 +1,62 @@
+{
+  "kind": "exploratory_counterfactual_lifetime_v1",
+  "scope": "Per-mote battery budget and attrition, not physically measured battery lifetime",
+  "dataset": "Intel Lab 2004: 54 observed locations and 2916 directed non-self PDR links, fixed 16-bit bundled quantization",
+  "mote_counts": [
+    48,
+    54
+  ],
+  "seed_splits": {
+    "development": {
+      "start": 80000,
+      "count": 4
+    },
+    "holdout": {
+      "start": 90000,
+      "count": 12
+    }
+  },
+  "experiments": [
+    {
+      "id": "nominal",
+      "link_mode": "original_pdr",
+      "battery_mode": "uniform_battery"
+    },
+    {
+      "id": "link_stress",
+      "link_mode": "link_degradation",
+      "battery_mode": "uniform_battery"
+    },
+    {
+      "id": "battery_heterogeneity",
+      "link_mode": "original_pdr",
+      "battery_mode": "heterogeneous_battery"
+    }
+  ],
+  "battery_capacity_mj_per_node": [
+    6.0,
+    12.0
+  ],
+  "max_rounds": 120,
+  "reopt_every_rounds": 20,
+  "min_pdr": 0.12,
+  "radius_m": 4.0,
+  "tx_mj": 0.11,
+  "rx_mj": 0.045,
+  "sense_mj": 0.018,
+  "awake_mj": 0.006,
+  "joint_coverage_threshold": 0.6,
+  "joint_delivery_threshold": 0.25,
+  "consecutive_failure_rounds": 3,
+  "right_censoring": "FND/HND/service-end beyond 120 is written as 121 and flagged; never equate it with measured failure",
+  "assumptions": [
+    "Imaginary battery capacity in mJ; NOT voltage-derived, and not calibrated to particular hardware",
+    "All algorithms use identical per-hop PDR and energy model; routes are recomputed at epochs and on depletion",
+    "PDR edge degradation and heterogeneous capacities are stochastic stress-test scenarios, not extra field measurements",
+    "No PHY-layer temporal correlation, collision, retransmission, ACK, contention, sleep-switch costs or sink power",
+    "Fixed sensing area is ideal 41x32 m rectangle and radius 4m; indoor obstacles not modeled",
+    "Seed repetitions are paired Monte Carlo scenarios on a SINGLE measured topology, NOT distinct field deployments",
+    "Selection thresholds chosen as scenario assumptions before running study; no hardware calibration",
+    "Replanning every 20 rounds rather than instant repair after depletion; dead intermediates can interrupt routes until next epoch"
+  ]
+}

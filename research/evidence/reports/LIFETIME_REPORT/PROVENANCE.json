@@ -1,0 +1,10 @@
+{
+  "protocol_sha256": "c18db31f72d4b32557b2c91289f8c5b3f65b7a55a0f9c9669a35f62dff487fdb",
+  "pdr_sha256": "25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e",
+  "script_sha256": "9b3b6fc793fb055e796ed86ae8a1d896456872a0a352dd1b99373cc2cb34fb5b",
+  "measurement_class": "measured location and averaged PDR; all lifetime, coverage and energy outcomes are simulated",
+  "run_mode": "full",
+  "rows": 960,
+  "correction": "End-of-round connected coverage requires every relay alive; same protocol/seeds; no tuning.",
+  "previous_raw_sha256": "ea61eeb8c3de4c355f54f046637003787a15d88a9d1212edc9fb23afbc90625d"
+}

@@ -1,0 +1,7 @@
+ACO–WSN | NHÓM 12 | BỘ THUYẾT TRÌNH TIẾNG VIỆT
+
+Giải nén toàn bộ ACO_WSN_DONG_BO_VI.zip vào thư mục MỚI. Chạy START_FOR_ALL.bat. Tại Báo cáo > Slide và kiểm chứng, tải SLIDE_3_ACO.pptx, SLIDE_3_ACO.pdf và SCRIPT_PRESENTATION.docx. Đây chính là các tệp VI tải riêng. Nhấn F5; sau slide 53 chuyển demo, rồi quay lại slide 54.
+
+Hai bản cùng ba ACO, hai công tắc Greedy/HC độc lập, dữ liệu thực nghiệm lưu sẵn và kiểm chứng đã khóa. Tên thuật toán, thuật ngữ kỹ thuật, tên bài báo và một số nhãn biểu đồ gốc được giữ để dễ đối chiếu.
+
+Windows: khởi tạo môi trường, đóng demo, chạy KIEM_TRA_WINDOWS.bat, rồi mở lại demo. Kiểm tra animation trên PowerPoint ở máy bảo vệ. Để bản Anh trong thư mục riêng. Các hướng dẫn và Markdown cũ chỉ là tài liệu hỗ trợ; dùng script Word ở trên.

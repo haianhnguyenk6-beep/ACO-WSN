@@ -1,0 +1,31 @@
+﻿motes,scenario,algorithm,connected_coverage_percent,delivery_per_potential_percent,energy_mj_modeled_including_sink_rx,energy_mj_sensor_only_sensitivity
+48,base,Reactive ACO,78.049,58.1471,204.48731,174.34387
+48,base,Causal Reserve Joint ACO,75.3159,40.2959,141.07531,120.18594
+48,base,Causal Efficiency ACO,68.4705,30.8992,104.54075,88.52263
+48,base,Dijkstra All-On,78.049,58.2122,203.40054,173.22335
+48,base,Greedy Coverage + Dijkstra,75.457,41.7806,146.16915,124.51008
+48,link_stress,Reactive ACO,78.049,58.2158,204.78773,174.60867
+48,link_stress,Causal Reserve Joint ACO,75.3079,40.2814,141.12917,120.24729
+48,link_stress,Causal Efficiency ACO,68.5102,30.9281,104.59437,88.56125
+48,link_stress,Dijkstra All-On,78.049,58.2122,203.40054,173.22335
+48,link_stress,Greedy Coverage + Dijkstra,75.457,41.7806,146.16915,124.51008
+48,small_radius,Reactive ACO,65.854,58.1471,204.48731,174.34387
+48,small_radius,Causal Reserve Joint ACO,63.7307,51.4775,186.22471,159.53877
+48,small_radius,Causal Efficiency ACO,57.8362,41.7499,152.71698,131.07385
+48,small_radius,Dijkstra All-On,65.854,58.2122,203.40054,173.22335
+48,small_radius,Greedy Coverage + Dijkstra,63.643,51.5426,184.00704,157.28735
+54,base,Reactive ACO,85.899,56.5201,229.98331,197.02081
+54,base,Causal Reserve Joint ACO,82.7252,39.2795,159.58675,136.67894
+54,base,Causal Efficiency ACO,75.4796,30.1746,116.83933,99.24152
+54,base,Dijkstra All-On,85.899,56.5619,228.56102,195.57415
+54,base,Greedy Coverage + Dijkstra,82.774,40.6363,164.27194,140.57288
+54,link_stress,Reactive ACO,85.899,56.4943,229.98446,197.03696
+54,link_stress,Causal Reserve Joint ACO,82.722,39.2458,159.23619,136.34806
+54,link_stress,Causal Efficiency ACO,75.4923,30.2244,116.83229,99.20542
+54,link_stress,Dijkstra All-On,85.899,56.5619,228.56102,195.57415
+54,link_stress,Greedy Coverage + Dijkstra,82.774,40.6363,164.27194,140.57288
+54,small_radius,Reactive ACO,73.857,56.5201,229.98331,197.02081
+54,small_radius,Causal Reserve Joint ACO,71.1527,49.6399,208.85623,179.90623
+54,small_radius,Causal Efficiency ACO,64.731,40.7616,170.97927,147.20708
+54,small_radius,Dijkstra All-On,73.857,56.5619,228.56102,195.57415
+54,small_radius,Greedy Coverage + Dijkstra,71.265,49.7605,205.44246,176.42215

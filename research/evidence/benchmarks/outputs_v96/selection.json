@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "checks": {
+    "observed_feedback_wakes": true,
+    "early_reactivation": true,
+    "nontrivial_activation": true,
+    "paired_delivery": false,
+    "paired_joint_service": false,
+    "paired_connected_coverage": false,
+    "coverage_each_cell": false,
+    "mean_connected_coverage": true,
+    "mean_delivered": true,
+    "joint_service": true,
+    "mean_service75": true,
+    "energy_per_packet": true,
+    "total_energy": false,
+    "offered_suppression": true
+  },
+  "selected_policy": "v69_all_awake_reference_cross_density",
+  "stage": "Locked before holdout",
+  "explanation": "V96 is not hardware-certified; V95 failed validation on paired delivery."
+}

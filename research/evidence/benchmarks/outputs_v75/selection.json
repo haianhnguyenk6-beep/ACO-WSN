@@ -1,0 +1,18 @@
+{
+  "approved": false,
+  "selected_policy": "v69_reactive_fallback",
+  "checks": {
+    "actual_nontrivial_routes": true,
+    "paired_delivery_guard": false,
+    "paired_service_guard": false,
+    "mean_delivery_guard": true,
+    "mean_service_guard": false,
+    "energy_vs_v69": true,
+    "energy_vs_v74": false,
+    "sink_relay_guard": true,
+    "reachability_guard": false,
+    "service_survival_guard": false
+  },
+  "stage": "Validation only; sealed before holdout",
+  "warning": "Simulation policy gate, not a safety or reliability certificate"
+}

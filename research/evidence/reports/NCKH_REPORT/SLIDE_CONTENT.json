@@ -1,0 +1,143 @@
+[
+  [
+    "Triển khai cảm biến đảm bảo coverage và connectivity",
+    [
+      "Ba biến thể ACO trên WSN",
+      "Báo cáo bài tập lớn | Mô phỏng synthetic và Intel Lab"
+    ],
+    "Mở đầu: đề tài chọn tập nguồn và tuyến về Sink trên vị trí đã biết, không tối ưu tọa độ vật lý mới."
+  ],
+  [
+    "Vì sao cần tối ưu?",
+    [
+      "Nhiều nguồn → vùng phủ chồng lặp, tốn năng lượng",
+      "Có vùng phủ nhưng mất tuyến → dữ liệu không tới Sink",
+      "Mục tiêu: cân bằng vùng phủ, giao gói và chi phí"
+    ],
+    "Nêu ví dụ mạng giám sát: một mote có thể cảm nhận nhưng không gửi được dữ liệu. Chỉ tăng số nguồn không giải quyết được bài toán."
+  ],
+  [
+    "Mục tiêu và phạm vi",
+    [
+      "Chọn nguồn hoạt động, giữ relay cần thiết",
+      "Tạo tuyến hợp lệ về Sink, đo coverage và delivery",
+      "So sánh đúng 3 ACO; không tuyên bố tối ưu toàn cục"
+    ],
+    "Phân biệt nguồn hoạt động với mote đã triển khai. Đề tài mô phỏng và đánh giá đánh đổi, chưa thực nghiệm phần cứng."
+  ],
+  [
+    "Mạng WSN và hai loại coverage",
+    [
+      "Sensing: hợp vùng cảm nhận",
+      "Connected: chỉ nguồn có tuyến",
+      "PDR có hướng; có tuyến chưa chắc giao gói"
+    ],
+    "Coverage hình học khác coverage có kết nối. Xác suất thành công từng hop quyết định giao gói.",
+    "DEF_CONCEPT.png"
+  ],
+  [
+    "Mô hình toán học",
+    [
+      "Đồ thị G=(V,E), lọc cạnh theo PDR ≥ p_min",
+      "C(S)=|hợp mask của S| / 1.312 ô",
+      "E=0,11Ntx+0,045Nrx+0,018Nsense+0,006Nawake"
+    ],
+    "Giải thích miền 41×32 m, mask đĩa tròn và hệ số mJ giả định. Không nhầm năng lượng mô hình với đo pin."
+  ],
+  [
+    "ACO lai: xây dựng cây định tuyến",
+    [
+      "9 kiến × 6 vòng = 54 cây",
+      "Chi phí: PDR, pheromone, jitter, điện áp",
+      "τ mới = max(0,15; 0,83τ) + 1,3 trên cạnh tốt"
+    ],
+    "Giải thích cây từ Sink, ứng viên có J nhỏ nhất được giữ. Đây là heuristic lai, không phải Ant System nguyên bản.",
+    "DEF_FLOW.png"
+  ],
+  [
+    "Ba biến thể và tập nguồn",
+    [
+      "Reactive: giữ tất cả nguồn khả đạt",
+      "Reserve Joint: mục tiêu 96% vùng phủ khả đạt",
+      "Efficiency: mục tiêu 87%, phạt hop/điện áp mạnh hơn"
+    ],
+    "Nhấn mạnh 96% và 87% là tương đối với vùng phủ khả đạt. Nguồn giảm không đồng nghĩa relay giảm cùng tỷ lệ."
+  ],
+  [
+    "Kiến trúc hệ thống",
+    [
+      "Python HTTP Server → API → Dashboard",
+      "Synthetic | Intel Lab | lifetime",
+      "OUTPUT: CSV, Word/PDF, slide"
+    ],
+    "Trình bày luồng cấu hình, tối ưu, mô phỏng, tổng hợp. Giữ nhánh kiểm chứng tách riêng với Intel.",
+    "DEF_ARCH.png"
+  ],
+  [
+    "Intel Berkeley Lab: 54 mote",
+    [
+      "Tọa độ và PDR quan sát; Sink không có tọa độ công bố",
+      "48 mote = ID 1–48, không phải lưới vật lý 7×7",
+      "Điện áp: 36 ngày, không quy đổi thành pin mJ"
+    ],
+    "Dữ liệu vị trí và PDR đo thực, kết quả coverage, giao gói và năng lượng mô hình. Điện áp ngày đầu dùng cho lựa chọn ban đầu.",
+    "DEF_MAP.png"
+  ],
+  [
+    "Thiết kế thực nghiệm",
+    [
+      "2 quy mô × 3 kịch bản × 3 ACO",
+      "16 calibration / 32 validation / 48 holdout seed",
+      "1.728 bản ghi; ghép cặp seed; 2.500 bootstrap"
+    ],
+    "Nêu base: PDR 0,12, bán kính 4 m, 24 vòng; stress PDR 0,22 hoặc bán kính 3 m. Seed không phải địa điểm độc lập."
+  ],
+  [
+    "Coverage và delivery: kết quả holdout",
+    [
+      "48 mote · base · 48 seed",
+      "Reactive có độ phủ kết nối và delivery cao nhất",
+      "Delivery / nhu cầu: 58,15% / 40,30% / 30,90%"
+    ],
+    "Đọc số 78,05%, 75,32%, 68,47%. Delivery/potential tương ứng 58,15%, 40,30%, 30,90%. Không bỏ nhu cầu nguồn ngủ khỏi mẫu số.",
+    "DEF_COVERAGE.png"
+  ],
+  [
+    "Năng lượng và số nguồn hoạt động",
+    [
+      "Reserve: giảm 31,01% năng lượng",
+      "Efficiency: giảm 48,88% năng lượng",
+      "Nguồn trung bình: 47,00 / 32,90 / 24,83"
+    ],
+    "Năng lượng 204,49; 141,08; 104,54 mJ. Nhấn mạnh đây là đánh đổi với delivery, không phải thắng tuyệt đối.",
+    "DEF_ENERGY.png"
+  ],
+  [
+    "Tuổi thọ pin và tuổi thọ dịch vụ",
+    [
+      "FND: 32,25 / 40,83 / 53,67 vòng",
+      "Số vòng đạt dịch vụ: 89,00 / 88,00 / 77,08",
+      "Pin 12 mJ giả định, 48 mote, 12 seed"
+    ],
+    "FND trì hoãn không nghĩa dịch vụ lâu hơn. Các kịch bản stress và CI đầy đủ trong báo cáo; pin mô hình, không dự đoán tuổi thọ phần cứng.",
+    "DEF_LIFE.png"
+  ],
+  [
+    "Kiểm chứng V113 và demo",
+    [
+      "15/15 gate validation synthetic đã khóa",
+      "24 topology validation; 36 topology holdout",
+      "Demo: 7×7 → Intel Lab → Phân tích 3 ACO → Báo cáo"
+    ],
+    "Nhấn mạnh holdout synthetic có suy giảm nhỏ ở vài chỉ tiêu, CI năng lượng/gói chứa 0. Trình diễn bằng seed cố định; kiểm tra máy trước."
+  ],
+  [
+    "Kết luận và hướng phát triển",
+    [
+      "Reserve Joint: lựa chọn cân bằng ở base",
+      "Efficiency: tiết kiệm hơn, đổi lại mức dịch vụ thấp",
+      "Tiếp theo: đo công suất, nhiều topology, PDR theo thời gian"
+    ],
+    "Kết luận theo phạm vi mô phỏng. Không khẳng định tốt nhất tuyệt đối hoặc tuổi thọ thật. Cảm ơn và mời câu hỏi."
+  ]
+]

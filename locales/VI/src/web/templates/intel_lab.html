@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACO–WSN | Thực nghiệm Intel Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--surface:#162136;--line:#304057;--muted:#a5b6cd;--txt:#f4f8ff;--blue:#4a9eff;--cyan:#58d8ce;--amber:#f8ba66}
+*{box-sizing:border-box}body{background:radial-gradient(circle at 80% 0%,#182f56,transparent 40%),var(--bg);color:var(--txt);font:15px/1.55 system-ui,'Segoe UI',sans-serif;margin:0}
+main{max-width:1180px;margin:auto;padding:28px 22px 60px}.eyebrow{color:var(--cyan);letter-spacing:.13em;font-weight:700;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,43px);line-height:1.2;margin:6px 0}.muted{color:var(--muted)}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+a{color:#89c3ff}a.link{background:#1b2c46;color:#ddecff;padding:9px 14px;border:1px solid var(--line);border-radius:9px;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.card{background:var(--surface);padding:19px;border:1px solid var(--line);border-radius:13px}.card small{display:block;color:var(--muted);margin-bottom:9px}.card strong{font-size:25px;line-height:1.1}.card strong.warn{color:var(--amber)}section{margin-top:25px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:21px;margin-top:15px}
+h2{font-size:19px;margin:0 0 13px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted)}.scroll{overflow:auto}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label{font-size:12px;color:var(--muted)}input,select{display:block;background:#0c1727;color:var(--txt);border:1px solid var(--line);padding:11px;width:100%;border-radius:8px;margin-top:5px;font:inherit}button{border:0;background:var(--blue);color:#061628;font-weight:750;padding:11px 20px;border-radius:9px;cursor:pointer;margin-top:15px}button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--amber);padding-left:12px;margin-top:17px}.grid-chart{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid-chart img{display:block;width:100%;border-radius:8px;background:#fff}.pass{color:var(--cyan)}.fail{color:var(--amber)}.mini{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.cols,.grid-chart{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}}@media(max-width:480px){.cards,.form{grid-template-columns:1fr}}
+
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.chart-frame{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#0e1b2e;padding:12px;margin-top:14px;min-height:185px}.chart-frame svg{display:block;width:100%;min-width:550px;height:auto}.chart-frame .axis{fill:#b4c4db;font-size:12px}.chart-frame .grid{stroke:#3b4960;stroke-dasharray:3 5;stroke-width:.8}.chart-frame .legend{font-size:14px;fill:#edf5ff}.chart-frame .marker{stroke:#f8ba66;stroke-dasharray:5 4;stroke-width:1.5}.chart-frame .barlabel{font-size:12px;fill:#f4f8ff}.subtle-btn{border:1px solid #4c6380;background:#233c5e;color:#e7f2ff}.archive{margin-top:18px}.archive summary{cursor:pointer;color:#89c3ff}.archive figure{margin:12px 0}.archive figcaption{font-size:12px;color:var(--muted)}.archive img{max-width:100%}[hidden]{display:none!important}input[type=range]{padding:0;accent-color:var(--cyan);cursor:pointer;margin-top:10px}
+@media(max-width:650px){.controls{grid-template-columns:1fr}}
+
+/* Dynamic topology visualizations are calculated solely from the actual trial. */
+.algorithm-intro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.algorithm-intro>div{background:#0e1b2e;border:1px solid var(--line);border-radius:9px;padding:12px}
+.algorithm-intro strong{display:block;color:var(--cyan);font-size:13px}
+.algorithm-intro span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.algo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:13px}
+.algo-card{background:#0b182a;border:1px solid #3c5269;border-radius:12px;padding:13px;min-width:0}
+.algo-card h3{font-size:15px;line-height:1.3;margin:0;min-height:40px}
+.algo-card .algo-subtitle{font-size:11px;color:var(--muted);min-height:34px;margin-top:5px}
+.algo-card svg.topology{display:block;width:100%;height:auto;max-height:295px;margin:10px auto 7px;border-radius:8px;background:#0d2037}
+.algo-card .telemetry{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
+.algo-card .telemetry div{background:#13283e;border-radius:7px;padding:8px;min-width:0}
+.algo-card .telemetry small{display:block;font-size:10px;color:#b2c6df}
+.algo-card .telemetry strong{font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
+.algo-card svg.spark{display:block;width:100%;height:auto;margin:5px 0 0}
+.algo-card .algo-caption{font-size:11px;color:#b5cae2;margin-top:4px}
+.algo-card .capacity{height:7px;background:#30445e;border-radius:6px;overflow:hidden;margin:6px 0}
+.algo-card .capacity>i{display:block;height:100%;transition:width .18s linear}
+.sink-pulse{animation:sink-heartbeat 2s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes sink-heartbeat{0%{opacity:.1;transform:scale(.85)}55%{opacity:.35;transform:scale(1.5)}100%{opacity:.05;transform:scale(1.75)}}
+@media(prefers-reduced-motion:reduce){.sink-pulse{animation:none}}
+@media(max-width:950px){.algo-grid,.algorithm-intro{grid-template-columns:1fr}}
+.seed-chart{overflow-x:auto}.seed-chart svg{display:block;height:auto;max-width:none}.seed-chart .seed-dot{stroke:#0e2239;stroke-width:1.5}.seed-chart .seed-values{font-variant-numeric:tabular-nums}
+
+/* Intel Lab externally observed topology / separate experimental module. */
+.intel-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.intel-badge{display:inline-block;border:1px solid #378781;border-radius:100px;padding:2px 10px;color:#72e2d4;font-size:12px;font-weight:700}.intel-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:13px 0}.intel-stats div{background:#11263c;border:1px solid #344961;border-radius:10px;padding:12px}.intel-stats strong{display:block;font-size:23px;color:#a8ecfc}.intel-stats small{font-size:11px;color:var(--muted)}.intel-topos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.intel-topos article{background:#091b30;border:1px solid #324961;border-radius:12px;padding:13px}.intel-topos article h3{font-size:14px;margin:0 0 7px}.intel-topos svg{width:100%;height:auto;border-radius:8px;background:#0b1a2c}.intel-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.intel-details{display:grid;grid-template-columns:1fr 1fr;gap:16px}.intel-status{color:#a5e7de;white-space:pre-line}.intel-chart{overflow:auto;border:1px solid #2d4863;background:#0d1e34;border-radius:10px;padding:10px;min-height:150px}.intel-chart svg{display:block;min-width:600px;width:100%;max-height:340px}.intel-topos .tlegend{font-size:11px;color:#a8bed6}.intel-buttons{display:flex;gap:9px;flex-wrap:wrap}.intel-buttons button{font-size:13px}.intel-limits{background:#101e32;border-left:3px solid #f3ba69;padding:12px;font-size:12px;color:#cbd5e4}.intel-controls label{min-width:0}.intel-controls input,.intel-controls select{width:100%}@media(max-width:950px){.intel-controls{grid-template-columns:repeat(3,1fr)}.intel-topos{grid-template-columns:1fr}.intel-details{grid-template-columns:1fr}}@media(max-width:600px){.intel-controls,.intel-stats{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="stylesheet" href="/assets/ux.css">
+<link rel="stylesheet" href="/assets/modern_dashboard.css">
+</head>
+<body><a href="#main-content" class="skip-link">Bỏ qua menu, tới nội dung chính</a>
+<aside class="ux-sidebar" id="ux-sidebar" aria-label="Điều hướng demo">
+  <a class="ux-brand" href="/" aria-label="ACO WSN - Trang chủ"><span class="brand-symbol" aria-hidden="true">◈</span><span><strong>ACO / WSN</strong><small>BÀI TẬP LỚN</small></span></a>
+  <div class="ux-sidebar-label">KHÔNG GIAN LÀM VIỆC</div>
+  <nav class="ux-navigation" aria-label="Các khu vực nghiên cứu">
+    <a href="/" class="ux-nav-link"><span aria-hidden="true">⌂</span> Tổng quan</a>
+    <a href="/#validation-section" class="ux-nav-link"><span aria-hidden="true">✓</span> Kiểm chứng</a>
+    <a href="/#benchmark-section" class="ux-nav-link"><span aria-hidden="true">▥</span> Benchmark</a>
+    <a href="/#seed-coverage-section" class="ux-nav-link"><span aria-hidden="true">⌁</span> Coverage theo seed</a>
+    <a href="/#simulator-section" class="ux-nav-link"><span aria-hidden="true">◈</span> Mô phỏng ACO</a>
+    <a href="/intel-lab" class="ux-nav-link active" aria-current="page"><span aria-hidden="true">⊙</span> Thực nghiệm Intel Lab</a>
+    <a href="/mo-hinh" class="ux-nav-link"><span aria-hidden="true">∑</span> Mô hình toán</a>
+    <a href="/aco-tung-buoc" class="ux-nav-link"><span aria-hidden="true">◎</span> ACO từng bước</a>
+    <a href="/phan-tich" class="ux-nav-link"><span aria-hidden="true">▤</span> Phân tích 3 thuật toán ACO</a>
+    <a href="/kiem-chung-thuat-toan" class="ux-nav-link"><span aria-hidden="true">◫</span> Phân tích kiểm chứng</a>
+    <a href="/bao-cao" class="ux-nav-link"><span aria-hidden="true">▤</span> Báo cáo</a>
+  </nav>
+  <div class="ux-side-bottom"><span class="ux-status" id="ux-status"><span class="status-dot"></span> Đang kiểm tra dữ liệu</span>
+  <p>Điều kiện kiểm chứng được giữ nguyên. Các kết quả đo thực và mô hình được phân biệt rõ ràng.</p>
+  <button class="ux-present-button" type="button" id="ux-present" aria-pressed="false">⛶ Chế độ trình chiếu</button></div>
+</aside>
+<div class="ux-mobile-top"><a href="/" class="ux-brand"><span class="brand-symbol">◈</span><span><strong>ACO / WSN</strong><small>BÀI TẬP LỚN</small></span></a><button id="ux-menu" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="ux-sidebar">☰</button></div>
+<div class="ux-overlay" id="ux-overlay" hidden></div>
+<main id="main-content" class="ux-subpage">
+<div class="ux-workbar" aria-label="Ngữ cảnh trang"><div class="ux-crumbs"><span>KHÔNG GIAN BÀI TẬP</span><span class="ux-crumb-divider">/</span><span class="ux-crumb-title">Thực nghiệm Intel Lab</span></div><div class="ux-work-actions"><span class="ux-data-pill">Dữ liệu đã tích hợp</span><span class="ux-mode-pill">ACO · WSN</span></div></div>
+
+ <div class="ux-page-heading"><div class="eyebrow">THỰC NGHIỆM · INTEL BERKELEY LAB</div><h1>Thực nghiệm Intel Lab</h1><p>Không gian riêng cho dữ liệu 54 sensor và mô phỏng ACO trên PDR đo thực. Đầu ra mô hình được phân biệt với số liệu đo.</p>
+ <div class="ux-page-actions"><a class="ux-outline-link" href="/">← Tổng quan</a><a class="ux-outline-link" href="/bao-cao">Báo cáo ↗</a></div></div>
+<section class="box" id="intel-real-dataset">
+  <div class="intel-banner"><h2 style="margin:0">Thực nghiệm mới: Intel Berkeley Lab Dataset</h2><span class="intel-badge">Tọa độ thực + PDR đo thực lượng tử hóa · 2004</span></div>
+  <p class="muted">Chạy ba <b>biến thể ACO điều chỉnh riêng cho Intel Lab</b> với 54 vị trí sensor đo thực và xác suất nhận gói có hướng. Chế độ <b>48 mote + Sink</b> là 49 nút logic tương đương số nút của 7×7; <b>tọa độ vẫn là bố trí phòng thí nghiệm</b>, không ép thành lưới. Đây là thực nghiệm mới, <b>không tính vào validation 15/15 đã khóa</b>.</p>
+  <div class="intel-stats"><div><small>Tọa độ quan sát</small><strong id="intel-locs">54</strong></div><div><small>Liên kết PDR</small><strong id="intel-links">—</strong></div><div><small>Điện áp theo ngày</small><strong id="intel-volt">—</strong></div><div><small>Nguồn</small><strong>Intel Lab</strong></div></div>
+  <div class="intel-buttons"><button id="intel-download" class="subtle-btn">Tải lại PDR gốc độ chính xác đầy đủ (tùy chọn)</button><button id="intel-download-readings" class="subtle-btn">Tải lại log điện áp nếu cần (~34 MB)</button><a class="link" href="https://db.csail.mit.edu/labdata/labdata.html" target="_blank" rel="noopener noreferrer">Nguồn và định dạng dữ liệu</a></div>
+  <p class="mini">Đã có sẵn trong ZIP: <b>54 tọa độ, toàn bộ PDR có hướng đã lượng tử hóa 16-bit và data.txt.gz chứa điện áp đo thực</b>, chạy offline không cần tải thêm. Sai số PDR ≤0,00000763; nếu cần số thập phân gốc đầy đủ, có thể chọn tải lại <a href="https://db.csail.mit.edu/labdata/connectivity.txt" target="_blank" rel="noopener noreferrer">connectivity.txt từ MIT</a>. <a href="https://db.csail.mit.edu/labdata/data.txt.gz" target="_blank" rel="noopener noreferrer">data.txt.gz</a> là tệp điện áp gốc (~34 MB). Điện áp được đọc trực tiếp từ ZIP đã giải nén, không cần Internet; các nút tải/nhập chỉ để thay thế dữ liệu khi cần. Số liệu coverage, năng lượng và gói nhận là mô hình, không phải kết quả đo trực tiếp.</p>
+  <p id="intel-status" class="intel-status" role="status">Đang kiểm tra dữ liệu Intel Lab…</p>
+  <div class="intel-layout-card" id="intel-layout"><p class="mini">Đang dựng bản đồ 54 mote đo thực…</p></div>
+  <div class="intel-controls">
+    <label>Quy mô<select id="intel-count"><option value="48">48 mote + Sink · 49 nút logic</option><option value="54">54 mote + Sink · đầy đủ</option></select></label>
+    <label>Seed đầu<input id="intel-seed" type="number" min="0" max="999999" value="44053"/></label>
+    <label>Số seed<select id="intel-seeds"><option value="1">1</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="8">8</option></select></label>
+    <label>PDR tối thiểu<select id="intel-pdr"><option value="0.05">0,05</option><option value="0.12" selected>0,12</option><option value="0.25">0,25</option><option value="0.4">0,40</option></select></label>
+    <label>Bán kính cảm nhận (m)<select id="intel-radius"><option value="3">3 m</option><option value="4" selected>4 m</option><option value="5">5 m</option><option value="6">6 m</option></select></label>
+  </div>
+  <div class="hc-help" style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin:12px 0">
+ <strong>Thực nghiệm đối chứng 2×2 · áp dụng cho cả 3 ACO</strong>
+ <div style="display:flex;flex-wrap:wrap;gap:16px;margin:10px 0">
+ <label class="hc-toggle"><input id="intel-greedy" type="checkbox"> Bật Greedy</label>
+ <label class="hc-toggle"><input id="intel-hc" type="checkbox"> Bật Hill Climbing</label>
+ <label class="hc-toggle"><input id="intel-legacy" type="checkbox"> Chính sách gốc (giữ nguyên trước mở rộng)</label>
+ </div><p id="intel-hc-help" style="margin:0">Mặc định: cả ba ACO dùng toàn bộ nguồn có tuyến về Sink. Greedy chọn tập nguồn; Hill Climbing thử bỏ/hoán đổi nguồn, giữ độ phủ và ít nhất 95% lượng gói nhận kỳ vọng ban đầu (tối đa 20 bước). Hai công tắc độc lập. Chính sách gốc có Greedy nội tại ở Reserve Joint/Efficiency; chọn chế độ gốc để tái lập kết quả cũ.</p></div>
+  <div class="intel-buttons"><button id="intel-run">Chạy ACO trên dữ liệu Intel Lab</button><button id="intel-factorial" class="subtle-btn">So sánh cả 12 cấu hình</button><button id="intel-csv" class="subtle-btn" disabled>Xuất CSV theo seed</button></div>
+  <p class="mini">Trên cả ba thuật toán, mỗi seed dùng cùng số mote, cùng ma trận PDR đo thực, cùng giả định cảm nhận và số vòng, cùng bộ số ngẫu nhiên gói truyền ở các liên kết trùng nhau. PDR đo thực là <em>trung bình theo thời gian</em>; gói nhận và năng lượng trong biểu đồ là <em>kết quả mô hình</em>.</p>
+  <p id="intel-run-identity" class="research-help" role="status" hidden></p><div id="intel-factorial-output" hidden><h2>Đối chứng 3 ACO × 4 chế độ (trung bình seed)</h2><p class="mini">So sánh từng cấu hình với ACO thuần cùng họ. Reactive ACO thuần là đối chứng chính của nhóm Reactive. Kết quả thăm dò độc lập, không thay thế kiểm chứng đã khóa.</p><div class="scroll" id="intel-factorial-table"></div><button id="intel-factorial-csv" class="subtle-btn">Xuất CSV 12 cấu hình</button></div><div id="intel-output" hidden>
+    <h2>Đối chứng theo seed – mạng đo thực</h2><div class="intel-chart" id="intel-seed-chart"></div>
+    <div class="controls"><label>Loại độ bao phủ<select id="intel-coverage-type"><option value="mean_connected_coverage">Connected coverage</option><option value="mean_sensing_coverage">Sensing coverage</option></select></label><label>Seed trực quan<select id="intel-seed-view"></select></label></div>
+    <div id="intel-table" class="scroll"></div><h2>Hill Climbing · trước và sau tối ưu (kỳ vọng mỗi vòng)</h2><div id="intel-hc-results" class="scroll" aria-live="polite"></div><h2 style="margin-top:19px">Tuyến ACO và trạng thái sensing riêng từng thuật toán</h2>
+    <div id="intel-topos" class="intel-topos"></div>
+    <h2 style="margin-top:21px">Gói nhận và năng lượng (theo vòng mô phỏng)</h2>
+    <div class="intel-details"><div class="intel-chart" id="intel-delivery-chart"></div><div class="intel-chart" id="intel-energy-chart"></div></div>
+  </div>
+    <h2 style="margin-top:20px">Điện áp trung bình của sensor từ dữ liệu đo gốc</h2>
+    <div class="intel-chart" id="intel-voltage-chart"><p class="mini">Đang tải điện áp đo thực đã tích hợp...</p></div>
+    <div class="intel-buttons intel-voltage-actions" aria-label="Nạp dữ liệu điện áp Intel Lab">
+      <button id="intel-import-readings" type="button" class="subtle-btn">Nhập data.txt.gz từ máy</button>
+      <input id="intel-readings-file" type="file" accept=".gz,application/gzip" hidden aria-label="Chọn file data.txt.gz"/>
+      <button id="intel-fetch-voltage" type="button" class="subtle-btn">Tải tệp điện áp gốc (~34 MB)</button>
+      <a class="link" href="https://db.csail.mit.edu/labdata/labdata.html" target="_blank" rel="noopener noreferrer">Thông tin bộ dữ liệu gốc</a>
+    </div>
+    <p class="mini">Biểu đồ hiển thị <strong>điện áp đo thực theo ngày</strong>, có ghi rõ số mote được quan sát mỗi ngày. Dữ liệu đã có trong ZIP và hoạt động offline. Đây không phải năng lượng tiêu thụ (mJ) hoặc tuổi thọ pin đo thực.</p>
+  <div class="intel-limits">Phân biệt nguồn dữ liệu: <b>Đo thực</b>: tọa độ 54 mote, PDR sender → receiver và điện áp theo ngày đã tích hợp. <b>Giả định của mô hình</b>: tọa độ Sink hiển thị, bán kính sensing, khu vực hình chữ nhật, trạng thái standby, số gói gửi/nhận mô phỏng và năng lượng tính mJ. Không coi đây là số đo thực về coverage hoặc lifetime. Thuật toán ACO trong chế độ này là bản điều chỉnh thử nghiệm, không phải chạy lại bộ benchmark mô phỏng đã niêm phong.</div>
+</section>
+
+<footer class="ux-footer"><strong>ACO / WSN</strong><span>54 mote · PDR đo thực; các chỉ số năng lượng và coverage được mô phỏng</span><a href="/">Tổng quan ↗</a></footer>
+</main><script src="/assets/algorithm_display.js" defer></script><script src="/assets/ux.js" defer></script><script src="/assets/intel_lab.js" defer></script></body></html>

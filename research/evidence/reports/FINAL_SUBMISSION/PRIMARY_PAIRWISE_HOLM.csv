@@ -1,0 +1,73 @@
+﻿motes,scenario,arm,compared_to,metric,improvement_direction,unit,n_paired_seeds,mean_improvement,bootstrap_ci95_low,bootstrap_ci95_high,p_sign_raw,p_sign_holm,significant_05_simulation_only
+48,base,Causal Reserve Joint ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-2.733125,-2.777625,-2.690271,7.105427357601002e-15,0.0,1
+48,base,Causal Reserve Joint ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-17.851201,-18.205657,-17.480469,7.105427357601002e-15,0.0,1
+48,base,Causal Reserve Joint ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,63.412,62.488167,64.279688,7.105427357601002e-15,0.0,1
+48,base,Causal Efficiency ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-9.578479,-9.672167,-9.486417,7.105427357601002e-15,0.0,1
+48,base,Causal Efficiency ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-27.247902,-27.65842,-26.85366,7.105427357601002e-15,0.0,1
+48,base,Causal Efficiency ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,99.946562,99.044812,100.827667,7.105427357601002e-15,0.0,1
+48,base,Dijkstra All-On,Reactive ACO,connected_coverage,positive means better,percentage points,48,0.0,0.0,0.0,1.0,1.0,0
+48,base,Dijkstra All-On,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,0.065104,-0.025318,0.160952,0.26493089646101,1.0,0
+48,base,Dijkstra All-On,Reactive ACO,energy_mj,positive means better,mJ modeled,48,1.086771,0.730833,1.472812,1.9301194697618484e-05,0.0003281203,1
+48,base,Greedy Coverage + Dijkstra,Reactive ACO,connected_coverage,positive means better,percentage points,48,-2.592,-2.592,-2.592,7.105427357601002e-15,0.0,1
+48,base,Greedy Coverage + Dijkstra,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-16.366464,-16.59252,-16.138599,7.105427357601002e-15,0.0,1
+48,base,Greedy Coverage + Dijkstra,Reactive ACO,energy_mj,positive means better,mJ modeled,48,58.318167,57.886083,58.799313,7.105427357601002e-15,0.0,1
+48,link_stress,Causal Reserve Joint ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-2.741063,-2.787167,-2.696521,7.105427357601002e-15,0.0,1
+48,link_stress,Causal Reserve Joint ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-17.934389,-18.285229,-17.587167,7.105427357601002e-15,0.0,1
+48,link_stress,Causal Reserve Joint ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,63.658563,62.678708,64.569708,7.105427357601002e-15,0.0,1
+48,link_stress,Causal Efficiency ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-9.538792,-9.627688,-9.44825,7.105427357601002e-15,0.0,1
+48,link_stress,Causal Efficiency ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-27.287688,-27.636719,-26.925998,7.105427357601002e-15,0.0,1
+48,link_stress,Causal Efficiency ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,100.193354,99.410875,100.991812,7.105427357601002e-15,0.0,1
+48,link_stress,Dijkstra All-On,Reactive ACO,connected_coverage,positive means better,percentage points,48,0.0,0.0,0.0,1.0,1.0,0
+48,link_stress,Dijkstra All-On,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-0.003617,-0.07053,0.05787,1.0,1.0,0
+48,link_stress,Dijkstra All-On,Reactive ACO,energy_mj,positive means better,mJ modeled,48,1.387188,1.020104,1.790625,5.774199962615967e-08,1.0394e-06,1
+48,link_stress,Greedy Coverage + Dijkstra,Reactive ACO,connected_coverage,positive means better,percentage points,48,-2.592,-2.592,-2.592,7.105427357601002e-15,0.0,1
+48,link_stress,Greedy Coverage + Dijkstra,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-16.435185,-16.646774,-16.21998,7.105427357601002e-15,0.0,1
+48,link_stress,Greedy Coverage + Dijkstra,Reactive ACO,energy_mj,positive means better,mJ modeled,48,58.618583,58.182333,59.071708,7.105427357601002e-15,0.0,1
+48,small_radius,Causal Reserve Joint ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-2.123333,-2.145646,-2.102604,7.105427357601002e-15,0.0,1
+48,small_radius,Causal Reserve Joint ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-6.66956,-6.846788,-6.476056,7.105427357601002e-15,0.0,1
+48,small_radius,Causal Reserve Joint ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,18.262604,17.708167,18.812521,7.105427357601002e-15,0.0,1
+48,small_radius,Causal Efficiency ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-8.017771,-8.113042,-7.920937,7.105427357601002e-15,0.0,1
+48,small_radius,Causal Efficiency ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-16.397208,-16.670284,-16.131366,7.105427357601002e-15,0.0,1
+48,small_radius,Causal Efficiency ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,51.770333,51.008229,52.583167,7.105427357601002e-15,0.0,1
+48,small_radius,Dijkstra All-On,Reactive ACO,connected_coverage,positive means better,percentage points,48,0.0,0.0,0.0,1.0,1.0,0
+48,small_radius,Dijkstra All-On,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,0.065104,-0.025318,0.153718,0.26493089646101,1.0,0
+48,small_radius,Dijkstra All-On,Reactive ACO,energy_mj,positive means better,mJ modeled,48,1.086771,0.733542,1.451562,1.9301194697618484e-05,0.0003281203,1
+48,small_radius,Greedy Coverage + Dijkstra,Reactive ACO,connected_coverage,positive means better,percentage points,48,-2.211,-2.211,-2.211,7.105427357601002e-15,0.0,1
+48,small_radius,Greedy Coverage + Dijkstra,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-6.604456,-6.765408,-6.443504,7.105427357601002e-15,0.0,1
+48,small_radius,Greedy Coverage + Dijkstra,Reactive ACO,energy_mj,positive means better,mJ modeled,48,20.480271,20.123292,20.851313,7.105427357601002e-15,0.0,1
+54,base,Causal Reserve Joint ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-3.173813,-3.215125,-3.132563,7.105427357601002e-15,0.0,1
+54,base,Causal Reserve Joint ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-17.240548,-17.545975,-16.922261,7.105427357601002e-15,0.0,1
+54,base,Causal Reserve Joint ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,70.396563,69.527021,71.293167,7.105427357601002e-15,0.0,1
+54,base,Causal Efficiency ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-10.419417,-10.505167,-10.330479,7.105427357601002e-15,0.0,1
+54,base,Causal Efficiency ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-26.345486,-26.535172,-26.147762,7.105427357601002e-15,0.0,1
+54,base,Causal Efficiency ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,113.143979,112.342333,113.931438,7.105427357601002e-15,0.0,1
+54,base,Dijkstra All-On,Reactive ACO,connected_coverage,positive means better,percentage points,48,0.0,0.0,0.0,1.0,1.0,0
+54,base,Dijkstra All-On,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,0.041795,-0.056263,0.141461,0.7492586247608415,1.0,0
+54,base,Dijkstra All-On,Reactive ACO,energy_mj,positive means better,mJ modeled,48,1.422292,0.848542,2.000625,0.0014504910141113214,0.0217573652,1
+54,base,Greedy Coverage + Dijkstra,Reactive ACO,connected_coverage,positive means better,percentage points,48,-3.125,-3.125,-3.125,7.105427357601002e-15,0.0,1
+54,base,Greedy Coverage + Dijkstra,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-15.883809,-16.060635,-15.70216,7.105427357601002e-15,0.0,1
+54,base,Greedy Coverage + Dijkstra,Reactive ACO,energy_mj,positive means better,mJ modeled,48,65.711375,65.08325,66.33075,7.105427357601002e-15,0.0,1
+54,link_stress,Causal Reserve Joint ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-3.177,-3.219833,-3.137333,7.105427357601002e-15,0.0,1
+54,link_stress,Causal Reserve Joint ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-17.248585,-17.526685,-16.981739,7.105427357601002e-15,0.0,1
+54,link_stress,Causal Reserve Joint ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,70.748271,69.656521,71.833667,7.105427357601002e-15,0.0,1
+54,link_stress,Causal Efficiency ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-10.406708,-10.495646,-10.321042,7.105427357601002e-15,0.0,1
+54,link_stress,Causal Efficiency ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-26.269933,-26.511059,-26.027199,7.105427357601002e-15,0.0,1
+54,link_stress,Causal Efficiency ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,113.152167,112.143542,114.107062,7.105427357601002e-15,0.0,1
+54,link_stress,Dijkstra All-On,Reactive ACO,connected_coverage,positive means better,percentage points,48,0.0,0.0,0.0,1.0,1.0,0
+54,link_stress,Dijkstra All-On,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,0.067515,-0.014468,0.151106,0.6358280026288412,1.0,0
+54,link_stress,Dijkstra All-On,Reactive ACO,energy_mj,positive means better,mJ modeled,48,1.423438,0.61875,2.223438,0.001913961001264397,0.024881493,1
+54,link_stress,Greedy Coverage + Dijkstra,Reactive ACO,connected_coverage,positive means better,percentage points,48,-3.125,-3.125,-3.125,7.105427357601002e-15,0.0,1
+54,link_stress,Greedy Coverage + Dijkstra,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-15.858089,-16.03813,-15.674833,7.105427357601002e-15,0.0,1
+54,link_stress,Greedy Coverage + Dijkstra,Reactive ACO,energy_mj,positive means better,mJ modeled,48,65.712521,64.967104,66.463354,7.105427357601002e-15,0.0,1
+54,small_radius,Causal Reserve Joint ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-2.704312,-2.74075,-2.664667,7.105427357601002e-15,0.0,1
+54,small_radius,Causal Reserve Joint ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-6.880144,-7.039287,-6.706533,7.105427357601002e-15,0.0,1
+54,small_radius,Causal Reserve Joint ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,21.127083,20.29,21.949167,7.105427357601002e-15,0.0,1
+54,small_radius,Causal Efficiency ACO,Reactive ACO,connected_coverage,positive means better,percentage points,48,-9.125979,-9.187896,-9.060854,7.105427357601002e-15,0.0,1
+54,small_radius,Causal Efficiency ACO,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-15.758423,-16.009195,-15.517297,7.105427357601002e-15,0.0,1
+54,small_radius,Causal Efficiency ACO,Reactive ACO,energy_mj,positive means better,mJ modeled,48,59.004042,58.199958,59.901812,7.105427357601002e-15,0.0,1
+54,small_radius,Dijkstra All-On,Reactive ACO,connected_coverage,positive means better,percentage points,48,0.0,0.0,0.0,1.0,1.0,0
+54,small_radius,Dijkstra All-On,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,0.041795,-0.054655,0.131816,0.7492586247608415,1.0,0
+54,small_radius,Dijkstra All-On,Reactive ACO,energy_mj,positive means better,mJ modeled,48,1.422292,0.797292,2.0375,0.0014504910141113214,0.0217573652,1
+54,small_radius,Greedy Coverage + Dijkstra,Reactive ACO,connected_coverage,positive means better,percentage points,48,-2.592,-2.592,-2.592,7.105427357601002e-15,0.0,1
+54,small_radius,Greedy Coverage + Dijkstra,Reactive ACO,delivery_per_potential,positive means better,percentage points,48,-6.759581,-6.875322,-6.642232,7.105427357601002e-15,0.0,1
+54,small_radius,Greedy Coverage + Dijkstra,Reactive ACO,energy_mj,positive means better,mJ modeled,48,24.540854,23.950021,25.114917,7.105427357601002e-15,0.0,1

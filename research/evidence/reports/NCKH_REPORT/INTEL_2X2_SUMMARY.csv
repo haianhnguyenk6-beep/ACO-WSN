@@ -1,0 +1,25 @@
+﻿mote_count,algorithm,mode,n_seeds,energy_mj,connected_coverage_pct,delivery_potential_pct,sensing_nodes_mean,energy_saving_vs_family_aco_pct,coverage_delta_pp,delivery_delta_pp
+48,Reactive ACO,ACO,4,204.97825,78.049,58.8325,47.0,0.0,0.0,0.0
+48,Reactive ACO,ACO + Greedy,4,139.41275,75.2475,40.49475,32.5,31.986564,-2.8015,-18.33775
+48,Reactive ACO,ACO + Hill Climbing,4,200.90725,78.049,57.183,46.0,1.986064,0.0,-1.6495
+48,Reactive ACO,ACO + Greedy + Hill Climbing,4,134.57825,75.324,40.104,32.25,34.345107,-2.725,-18.7285
+48,Causal Reserve Joint ACO,ACO,4,205.36075,78.049,58.8975,47.0,0.0,0.0,0.0
+48,Causal Reserve Joint ACO,ACO + Greedy,4,142.287,75.34275,40.994,33.0,30.713634,-2.70625,-17.9035
+48,Causal Reserve Joint ACO,ACO + Hill Climbing,4,201.28975,78.049,57.248,46.0,1.982365,0.0,-1.6495
+48,Causal Reserve Joint ACO,ACO + Greedy + Hill Climbing,4,136.792,75.34275,40.8855,32.5,33.389414,-2.70625,-18.012
+48,Causal Efficiency ACO,ACO,4,205.937,78.049,58.96275,47.0,0.0,0.0,0.0
+48,Causal Efficiency ACO,ACO + Greedy,4,106.159,68.6545,31.7705,25.0,48.45074,-9.3945,-27.19225
+48,Causal Efficiency ACO,ACO + Hill Climbing,4,201.866,78.049,57.31325,46.0,1.976818,0.0,-1.6495
+48,Causal Efficiency ACO,ACO + Greedy + Hill Climbing,4,102.9455,68.6545,31.09825,25.0,50.011168,-9.3945,-27.8645
+54,Reactive ACO,ACO,4,229.553,85.899,57.42675,53.0,0.0,0.0,0.0
+54,Reactive ACO,ACO + Greedy,4,162.938,82.7745,39.54475,37.5,29.019442,-3.1245,-17.882
+54,Reactive ACO,ACO + Hill Climbing,4,221.64725,85.899,54.89975,51.0,3.443976,0.0,-2.527
+54,Reactive ACO,ACO + Greedy + Hill Climbing,4,153.174,82.85075,39.19775,36.75,33.272926,-3.04825,-18.229
+54,Causal Reserve Joint ACO,ACO,4,233.453,85.899,57.735,53.0,0.0,0.0,0.0
+54,Causal Reserve Joint ACO,ACO + Greedy,4,161.4925,82.62225,39.757,37.0,30.824406,-3.27675,-17.978
+54,Causal Reserve Joint ACO,ACO + Hill Climbing,4,225.54725,85.899,55.2085,51.0,3.386442,0.0,-2.5265
+54,Causal Reserve Joint ACO,ACO + Greedy + Hill Climbing,4,152.784,82.67925,40.12325,36.75,34.554707,-3.21975,-17.61175
+54,Causal Efficiency ACO,ACO,4,232.39425,85.899,57.58125,53.0,0.0,0.0,0.0
+54,Causal Efficiency ACO,ACO + Greedy,4,117.57325,75.32425,31.2695,28.0,49.407849,-10.57475,-26.31175
+54,Causal Efficiency ACO,ACO + Hill Climbing,4,224.4885,85.899,55.05375,51.0,3.40187,0.0,-2.5275
+54,Causal Efficiency ACO,ACO + Greedy + Hill Climbing,4,114.26975,75.34325,30.51675,28.0,50.829356,-10.55575,-27.0645

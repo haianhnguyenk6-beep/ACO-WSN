@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "selected_policy": "v69_reactive_fallback",
+  "checks": {
+    "nontrivial_policy": true,
+    "paired_service": true,
+    "paired_delivery": true,
+    "measured_service_gain": false,
+    "mean_delivery_ratio": true,
+    "energy_vs_v69": true,
+    "energy_vs_v79": true,
+    "connectivity": true,
+    "sink_relay_survival": true,
+    "longest_streak": true,
+    "service_collapse_onset": false
+  },
+  "stage": "Frozen validation decision; holdout cannot revise.",
+  "warning": "This is synthetic simulation screening, not a safety guarantee."
+}

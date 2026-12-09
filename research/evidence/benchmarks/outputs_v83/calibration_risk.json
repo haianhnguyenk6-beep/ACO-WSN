@@ -1,0 +1,17 @@
+{
+  "version": "V83",
+  "n_calibration_topologies": 24,
+  "n_fault_topologies": 18,
+  "bad_pair_topologies": 9,
+  "observed_harm_rate": 0.5,
+  "risk_rate_wilson_upper": 0.6445803,
+  "service_harm_quantile_rounds": 1.0,
+  "delivery_harm_quantile_fraction": 0.0187793,
+  "max_extra_virtual_loss": 0.0142006,
+  "service_loss_screen": 0.092762,
+  "packet_loss_screen": 0.0028232,
+  "confidence": 0.8,
+  "alpha": 0.2,
+  "method": "Wilson-modulated conservative proxy using V82 calibration harms",
+  "caveat": "NOT route-conditional statistical calibration or WSN safety guarantee"
+}

@@ -1,0 +1,206 @@
+"""V92 successor: paired fault-injection evaluation against real V69 reroute-after-observed-fault.
+
+Simulator knows exogenous future events; the two policies see ONLY failed nodes
+already observed. Packet attempts are revealed after each routing decision.
+"""
+from __future__ import annotations
+from collections import Counter, defaultdict
+import statistics
+from v68_core import make_network, edge_tx, RX
+from v69_policy import decide
+from v69_data import HISTORY, source_paths
+from v70_stream import make_trace, STREAM_SCENARIOS
+from v73_faults import FAULT_MODES, fault_schedule, physical_reachable, affected_sources, check_rooted_repair
+from v73_repair import FaultRepairACO, RepairConfig
+from v74_balancer import SinkAwareACO, SinkConfig, sink_neighbors
+from v75_scheduler import CriticalRelayScheduler, CriticalConfig
+from v76_lifetime import LifetimeAwareACO, LifetimeConfig
+from v77_service import ServiceConstrainedACO, ServiceConfig
+from v78_recovery import RobustAdaptiveRecovery, RecoveryConfig
+from v79_explorer import RecoveryAwareExplorer, ExplorationConfig
+from v81_rotation import RiskConstrainedRelayRotation
+from v82_stability import ServiceStabilityRotation
+from v83_reliability import ReliabilityConstrainedACO
+from v84_conditional import ConditionalReliabilityACO
+from v85_generator import ContextAwareACO
+from v86_service_gain import PredictiveServiceGainACO
+from v87_multihorizon import MultiHorizonACO
+from v88_energy_service import EnergyServiceACO
+from v89_service_first import ServiceFirstParetoACO
+from v90_lifetime import AdaptiveLifetimeACO
+from v91_generalization import GeneralizationAwareACO
+from v92_density import DensityNormalizedACO, fixed_area_network, balanced_attempt_trace, LOAD_REGIMES, geometry_diagnostics
+from v80_safe_pareto import CalibratedParetoShield
+ROUNDS = 44
+
+def simulate(seed, traffic, fault_mode, arm, model, calibration, rounds=ROUNDS, repair_cfg=None, _schedule_override=None, risk_calibration=None, stability_calibration=None, reliability_calibration=None, conditional_calibration=None, candidate_calibration=None, service_gain_calibration=None, multihorizon_calibration=None, energy_service_calibration=None, service_first_calibration=None, lifetime_calibration=None, side=5, load_regime='per_sensor'):
+    if traffic not in STREAM_SCENARIOS:
+        raise ValueError('Unknown traffic scenario')
+    if fault_mode not in FAULT_MODES:
+        raise ValueError('Unknown relay fault scenario')
+    if arm not in ('v69_reactive', 'v73_repair_shadow', 'v74_sink_aware_shadow', 'v75_critical_scheduler_shadow', 'v76_lifetime_shadow', 'v77_service_shadow', 'v78_robust_recovery_shadow', 'v79_recovery_explorer_shadow', 'v80_calibrated_pareto_shadow', 'v81_relay_rotation_shadow', 'v82_service_stability_shadow', 'v83_reliability_shadow', 'v84_conditional_shadow', 'v85_context_aco_shadow', 'v86_service_gain_shadow', 'v87_multihorizon_shadow', 'v88_energy_service_shadow', 'v89_service_first_shadow', 'v90_lifetime_shadow', 'v91_generalization_shadow', 'v92_density_shadow'):
+        raise ValueError('Unsupported policy')
+    net = fixed_area_network(seed, side=side)
+    if load_regime not in LOAD_REGIMES:
+        raise ValueError('Unknown load regime')
+    battery = net.batteries.copy()
+    hidden = balanced_attempt_trace(make_trace(seed, len(battery), traffic, rounds, rounds // 2), seed, side, load_regime)
+    schedule = fault_schedule(net, seed, fault_mode, rounds) if _schedule_override is None else {int(t): tuple(v) for t, v in _schedule_override.items()}
+    if any((t < 0 or t >= rounds for t in schedule)):
+        raise ValueError('Event outside simulation')
+    first_fault = min(schedule) if schedule else rounds // 3
+    actual_failed = set()
+    history_base = hidden[:HISTORY]
+    completed = []
+    planner = DensityNormalizedACO(seed, repair_cfg, conditional_calibration, candidate_calibration, service_gain_calibration, multihorizon_calibration, energy_service_calibration, service_first_calibration, lifetime_calibration) if arm == 'v92_density_shadow' else GeneralizationAwareACO(seed, repair_cfg, conditional_calibration, candidate_calibration, service_gain_calibration, multihorizon_calibration, energy_service_calibration, service_first_calibration, lifetime_calibration) if arm == 'v91_generalization_shadow' else AdaptiveLifetimeACO(seed, repair_cfg, conditional_calibration, candidate_calibration, service_gain_calibration, multihorizon_calibration, energy_service_calibration, service_first_calibration, lifetime_calibration) if arm == 'v90_lifetime_shadow' else ServiceFirstParetoACO(seed, repair_cfg, conditional_calibration, candidate_calibration, service_gain_calibration, multihorizon_calibration, energy_service_calibration, service_first_calibration) if arm == 'v89_service_first_shadow' else EnergyServiceACO(seed, repair_cfg, conditional_calibration, candidate_calibration, service_gain_calibration, multihorizon_calibration, energy_service_calibration) if arm == 'v88_energy_service_shadow' else MultiHorizonACO(seed, repair_cfg, conditional_calibration, candidate_calibration, service_gain_calibration, multihorizon_calibration) if arm == 'v87_multihorizon_shadow' else PredictiveServiceGainACO(seed, repair_cfg, conditional_calibration, candidate_calibration, service_gain_calibration) if arm == 'v86_service_gain_shadow' else ContextAwareACO(seed, repair_cfg, conditional_calibration, candidate_calibration) if arm == 'v85_context_aco_shadow' else ConditionalReliabilityACO(seed, repair_cfg, risk_calibration, stability_calibration, reliability_calibration, conditional_calibration) if arm == 'v84_conditional_shadow' else ReliabilityConstrainedACO(seed, repair_cfg, risk_calibration, stability_calibration, reliability_calibration) if arm == 'v83_reliability_shadow' else ServiceStabilityRotation(seed, repair_cfg, risk_calibration, stability_calibration) if arm == 'v82_service_stability_shadow' else RiskConstrainedRelayRotation(seed, repair_cfg, risk_calibration) if arm == 'v81_relay_rotation_shadow' else CalibratedParetoShield(seed, repair_cfg, risk_calibration) if arm == 'v80_calibrated_pareto_shadow' else RecoveryAwareExplorer(seed, repair_cfg) if arm == 'v79_recovery_explorer_shadow' else RobustAdaptiveRecovery(seed, repair_cfg) if arm == 'v78_robust_recovery_shadow' else ServiceConstrainedACO(seed, repair_cfg) if arm == 'v77_service_shadow' else LifetimeAwareACO(seed, repair_cfg) if arm == 'v76_lifetime_shadow' else CriticalRelayScheduler(seed, repair_cfg) if arm == 'v75_critical_scheduler_shadow' else SinkAwareACO(seed, repair_cfg) if arm == 'v74_sink_aware_shadow' else FaultRepairACO(seed, repair_cfg)
+    stats = {'generated': 0, 'delivered': 0, 'energy_mj': 0.0, 'post_attempted': 0, 'post_delivered': 0, 'post_energy_mj': 0.0, 'rounds_at_least_75pct': 0, 'post_rounds_at_least_75pct': 0}
+    first_low_service = None
+    first_dead = None
+    changes = accept_rounds = search_rounds = 0
+    decisions = []
+    trace = []
+    events = []
+    recovery_count = 0
+    post_connected_nodes = []
+    last_tree = {}
+    decision_reasons = Counter()
+    low_streak = 0
+    first_three_low = None
+    sink_relay_alive_trace = []
+    good_streak = 0
+    longest_good_streak = 0
+    post_good_streak = 0
+    longest_post_good_streak = 0
+    completed_service = []
+    post_service_60 = post_service_90 = post_service_auc = 0
+    for t in range(rounds):
+        newly = set(schedule.get(t, ()))
+        previous_tree = last_tree.copy()
+        if newly:
+            if newly & actual_failed:
+                raise ValueError('Duplicate failure in private schedule')
+            actual_failed.update(newly)
+            for i in newly:
+                battery[i] = 0.0
+        history = (history_base + completed)[-HISTORY:]
+        baseline, _ = decide(net, battery, history, model, calibration, seed * 1009 + t)
+        if not check_rooted_repair(net, baseline, battery):
+            raise AssertionError('V69 did not connect all physically reachable nodes')
+        tree = baseline
+        info = {'accepted': False, 'changed_nodes': 0, 'reason': 'v69_reactive_baseline', 'alternatives': 0, 'pareto_candidates': 0}
+        if arm == 'v73_repair_shadow' and actual_failed:
+            trigger = bool(newly) or (t - first_fault) % planner.config.retry_interval == 0
+            if trigger:
+                tree, info = planner.choose(net, battery, history, baseline, model, calibration, t, frozenset(actual_failed))
+                search_rounds += 1
+        if arm in ('v74_sink_aware_shadow', 'v75_critical_scheduler_shadow', 'v76_lifetime_shadow', 'v77_service_shadow', 'v78_robust_recovery_shadow', 'v79_recovery_explorer_shadow', 'v80_calibrated_pareto_shadow', 'v81_relay_rotation_shadow', 'v82_service_stability_shadow', 'v83_reliability_shadow', 'v84_conditional_shadow', 'v85_context_aco_shadow', 'v86_service_gain_shadow', 'v87_multihorizon_shadow', 'v88_energy_service_shadow', 'v89_service_first_shadow', 'v90_lifetime_shadow', 'v91_generalization_shadow', 'v92_density_shadow'):
+            trigger = bool(newly) or t % planner.config.retry_interval == 0
+            if trigger:
+                if arm in ('v78_robust_recovery_shadow', 'v79_recovery_explorer_shadow', 'v80_calibrated_pareto_shadow', 'v81_relay_rotation_shadow', 'v82_service_stability_shadow', 'v83_reliability_shadow', 'v84_conditional_shadow', 'v85_context_aco_shadow', 'v86_service_gain_shadow', 'v87_multihorizon_shadow', 'v88_energy_service_shadow', 'v89_service_first_shadow', 'v90_lifetime_shadow', 'v91_generalization_shadow', 'v92_density_shadow'):
+                    tree, info = planner.choose(net, battery, history, baseline, model, calibration, t, frozenset(actual_failed), tuple(completed_service))
+                else:
+                    tree, info = planner.choose(net, battery, history, baseline, model, calibration, t, frozenset(actual_failed))
+                search_rounds += 1
+        assert check_rooted_repair(net, tree, battery)
+        changed = sum((tree.get(i) != baseline.get(i) for i in range(1, len(battery))))
+        if changed != info['changed_nodes'] or bool(changed) != bool(info['accepted']):
+            raise AssertionError('Phantom policy route changes')
+        changes += changed
+        accept_rounds += bool(changed)
+        decision_reasons[info['reason']] += 1
+        if newly:
+            affected = affected_sources(previous_tree, newly)
+            restored = [i for i in affected if i not in actual_failed and i in tree]
+            recovery_count += len(restored)
+            events.append({'round': t + 1, 'failed_nodes': sorted(newly), 'affected_sources_before_fault': len(affected), 'restored_sources_via_current_graph': len(restored), 'physically_reachable_after_event': len(physical_reachable(net, battery)) - 1})
+        row = hidden[HISTORY + t]
+        paths = source_paths(net, tree)
+        total_attempts = sum(row[1:])
+        delivered = 0
+        energy = 0.0
+        for i in range(1, len(battery)):
+            if row[i] != 1:
+                continue
+            if battery[i] <= 1e-12 or i not in paths:
+                continue
+            debit = defaultdict(float)
+            for u, v in paths[i]:
+                debit[u] += edge_tx(net.edges[u][v])
+                if v != 0:
+                    debit[v] += RX
+            feasible = all((battery[u] + 1e-12 >= cost for u, cost in debit.items()))
+            for u, cost in debit.items():
+                consumed = min(battery[u], cost)
+                battery[u] -= consumed
+                energy += consumed
+            if feasible:
+                delivered += 1
+        completed.append(row)
+        stats['generated'] += total_attempts
+        stats['delivered'] += delivered
+        stats['energy_mj'] += energy
+        if t >= first_fault:
+            stats['post_attempted'] += total_attempts
+            stats['post_delivered'] += delivered
+            stats['post_energy_mj'] += energy
+        ratio = delivered / max(1, total_attempts)
+        completed_service.append(ratio)
+        if t >= first_fault:
+            post_service_60 += int(ratio >= 0.6)
+            post_service_90 += int(ratio >= 0.9)
+            post_service_auc += int(ratio >= 0.6) + int(ratio >= 0.75) + int(ratio >= 0.9)
+        if ratio >= 0.75:
+            good_streak += 1
+            if t >= first_fault:
+                post_good_streak += 1
+            stats['rounds_at_least_75pct'] += 1
+            if t >= first_fault:
+                stats['post_rounds_at_least_75pct'] += 1
+        else:
+            good_streak = 0
+            post_good_streak = 0
+            if first_low_service is None and total_attempts:
+                first_low_service = t + 1
+        longest_good_streak = max(longest_good_streak, good_streak)
+        longest_post_good_streak = max(longest_post_good_streak, post_good_streak)
+        low_streak = 0 if ratio >= 0.75 else low_streak + 1
+        if low_streak >= 3 and first_three_low is None:
+            first_three_low = t + 1
+        alive = sum((x > 1e-12 for x in battery[1:]))
+        if first_dead is None and alive < len(battery) - 1 - len(actual_failed):
+            first_dead = t + 1
+        reachable = len(physical_reachable(net, battery)) - 1
+        if t >= first_fault:
+            post_connected_nodes.append(reachable)
+        sink_relay_alive_trace.append(sum((battery[i] > 1e-12 for i in sink_neighbors(net))))
+        decisions.append({'round': t + 1, 'observed_failed_nodes': sorted(actual_failed), 'accepted': bool(changed), 'changed_nodes_vs_v69': changed, 'reason': info['reason'], 'v92_guard_pass': info.get('v92_guard_pass'), 'v92_normalized_energy_ratio': info.get('v92_normalized_energy_ratio'), 'v92_cv_delta': info.get('v92_cv_delta'), 'alternatives': info.get('alternatives', 0), 'pareto_candidates': info.get('pareto_candidates', 0), 'worst_virtual_fraction_loss': info.get('worst_virtual_fraction_loss'), 'calibrated_budget': info.get('calibrated_budget'), 'predicted_critical_ttd_before': info.get('predicted_critical_ttd_before'), 'predicted_critical_ttd_after': info.get('predicted_critical_ttd_after'), 'predicted_service_gain_rounds': info.get('predicted_service_gain_rounds'), 'source_proposer': info.get('source_proposer'), 'surrogate_service_delta': info.get('surrogate_service_delta'), 'calibrated_service_budget': info.get('calibrated_service_budget'), 'recent_low_service_fraction': info.get('recent_low_service_fraction'), 'observed_context': info.get('observed_context'), 'candidate_generation_mode': info.get('candidate_generation_mode'), 'predicted_energy_gain': info.get('predicted_energy_gain'), 'projected_observed_service_gain': info.get('projected_observed_service_gain'), 'conditional_joint_risk': info.get('conditional_joint_risk'), 'extra_virtual_relay_loss': info.get('extra_virtual_relay_loss'), 'calibrated_virtual_risk_cap': info.get('calibrated_virtual_risk_cap'), 'projected_worst_service_loss': info.get('projected_worst_service_loss'), 'predicted_worst_service_loss_rounds': info.get('predicted_worst_service_loss_rounds'), 'predicted_stress_delivery_ratio': info.get('predicted_stress_delivery_ratio'), 'predicted_first_collapse_gain': info.get('predicted_first_collapse_gain'), 'horizon_predictions': info.get('horizon_predictions'), 'stress_energy_ratios': info.get('stress_energy_ratios'), 'worst_stress_energy_ratio': info.get('worst_stress_energy_ratio'), 'predicted_near_sink_peak_pressure_gain': info.get('predicted_near_sink_peak_pressure_gain'), 'recent_service_debt': info.get('recent_service_debt'), 'trailing_low_service': info.get('trailing_low_service', 0)})
+        trace.append({'round': t + 1, 'attempted': total_attempts, 'delivered': delivered, 'energy_mj': round(energy, 6), 'alive': alive, 'physically_reachable': reachable, 'fault_events_now': sorted(newly), 'route_changes_vs_v69': changed, 'sink_neighbor_alive': sink_relay_alive_trace[-1]})
+        last_tree = tree.copy()
+    stats['energy_mj'] = round(stats['energy_mj'], 6)
+    stats['post_energy_mj'] = round(stats['post_energy_mj'], 6)
+    return {'seed': seed, 'side': side, 'load_regime': load_regime, 'geometry': geometry_diagnostics(net), 'traffic': traffic, 'fault_mode': fault_mode, 'arm': arm, 'rounds': rounds, 'fault_count': len(actual_failed), 'fault_events': events, 'fault_first_round': first_fault + 1 if schedule else None, 'generated': stats['generated'], 'delivered': stats['delivered'], 'energy_mj': stats['energy_mj'], 'mj_packet': round(stats['energy_mj'] / max(1, stats['delivered']), 6), 'post_attempted': stats['post_attempted'], 'post_delivered': stats['post_delivered'], 'post_energy_mj': stats['post_energy_mj'], 'post_mj_packet': round(stats['post_energy_mj'] / max(1, stats['post_delivered']), 6), 'alive_end': sum((x > 1e-12 for x in battery[1:])), 'connected_end': len(physical_reachable(net, battery)) - 1, 'mean_post_connected': round(statistics.mean(post_connected_nodes), 5), 'service_rounds_75': stats['rounds_at_least_75pct'], 'post_service_rounds_75': stats['post_rounds_at_least_75pct'], 'post_service_rounds_60': post_service_60, 'post_service_rounds_90': post_service_90, 'post_service_auc': post_service_auc, 'first_low_service_round': first_low_service, 'first_three_low_service_round': first_three_low if first_three_low is not None else rounds + 1, 'first_energy_death_round': first_dead, 'longest_good_service_streak': longest_good_streak, 'longest_post_good_service_streak': longest_post_good_streak, 'sink_neighbor_alive_end': sink_relay_alive_trace[-1], 'sink_neighbor_alive_mean': round(statistics.mean(sink_relay_alive_trace), 5), 'restored_sources_at_events': recovery_count, 'repair_search_rounds': search_rounds, 'accepted_rounds': accept_rounds, 'changed_parent_nodes': changes, 'decisions': decisions, 'trace': trace, 'decision_counts': dict(decision_reasons)}
+
+def compare(seeds, model, calibration, rounds=ROUNDS, repair_cfg=None):
+    rows = []
+    for idx, seed in enumerate(seeds):
+        traffic = STREAM_SCENARIOS[idx % len(STREAM_SCENARIOS)]
+        faults = FAULT_MODES[idx % len(FAULT_MODES)]
+        b = simulate(seed, traffic, faults, 'v69_reactive', model, calibration, rounds)
+        c = simulate(seed, traffic, faults, 'v74_sink_aware_shadow', model, calibration, rounds, repair_cfg)
+        assert b['generated'] == c['generated'] and b['post_attempted'] == c['post_attempted']
+        assert b['fault_events'][0]['failed_nodes'] == c['fault_events'][0]['failed_nodes'] if b['fault_events'] else not c['fault_events']
+        row = {'seed': seed, 'traffic': traffic, 'fault_mode': faults, 'fault_count': c['fault_count']}
+        for key in ('delivered', 'mj_packet', 'post_delivered', 'post_mj_packet', 'alive_end', 'connected_end', 'service_rounds_75', 'post_service_rounds_75', 'mean_post_connected', 'restored_sources_at_events', 'sink_neighbor_alive_end', 'sink_neighbor_alive_mean', 'first_three_low_service_round'):
+            row['v69_' + key] = b[key]
+            row['v74_' + key] = c[key]
+        row.update({'v74_changed_parent_nodes': c['changed_parent_nodes'], 'v74_accepted_rounds': c['accepted_rounds'], 'v74_search_rounds': c['repair_search_rounds']})
+        rows.append(row)
+    f = [r for r in rows if r['fault_count'] > 0]
+    avg = lambda rs, key: round(statistics.mean((r[key] for r in rs)), 6) if rs else 0.0
+    result = {'topologies': len(rows), 'fault_topologies': len(f), 'no_fault_topologies': len(rows) - len(f), 'rounds': rounds, 'true_policy_changes': sum((r['v74_accepted_rounds'] for r in rows)), 'topologies_with_changes': sum((r['v74_accepted_rounds'] > 0 for r in rows)), 'changed_parents_total': sum((r['v74_changed_parent_nodes'] for r in rows)), 'repair_search_rounds': sum((r['v74_search_rounds'] for r in rows)), 'fault_post_delivery_nonworse_pairs': sum((r['v74_post_delivered'] >= r['v69_post_delivered'] for r in f)), 'fault_post_energy_nonworse_pairs': sum((r['v74_post_mj_packet'] <= r['v69_post_mj_packet'] for r in f)), 'fault_alive_nonworse_pairs': sum((r['v74_alive_end'] >= r['v69_alive_end'] for r in f)), 'fault_service_nonworse_pairs': sum((r['v74_post_service_rounds_75'] >= r['v69_post_service_rounds_75'] for r in f))}
+    for group, rs in [('all', rows), ('fault', f)]:
+        for col in ('delivered', 'mj_packet', 'post_delivered', 'post_mj_packet', 'alive_end', 'connected_end', 'service_rounds_75', 'post_service_rounds_75', 'mean_post_connected', 'restored_sources_at_events', 'sink_neighbor_alive_end', 'sink_neighbor_alive_mean', 'first_three_low_service_round'):
+            for arm in ('v69', 'v74'):
+                result[f'avg_{group}_{arm}_{col}'] = avg(rs, f'{arm}_{col}')
+    result['rows'] = rows
+    return result

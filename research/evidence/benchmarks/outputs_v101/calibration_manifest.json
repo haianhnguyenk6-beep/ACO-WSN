@@ -1,0 +1,27 @@
+{
+  "version": "V101",
+  "sha256": {
+    "protocol.json": "54c4af969c6b03581230d806114b215ec079fe00595ecc7aa2fba4b343486139",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "source_v84_risk.json": "80e5ba7cd61d4da752b9bf1d5c52e054187be14434e1609467c7b99d5156b121",
+    "source_v85_risk.json": "41541cae405957b722a24efbf973bb6a02d55fee131199914dd692f5cd912f49",
+    "source_v86_risk.json": "8d7f477e70941632b7ec2a6793fe880c3bd80dc4dc90bbed09505bb0e6cfea3a",
+    "source_v87_risk.json": "e99228c74b150b5c6a897f7214104f915dc58185509ec9c04bf749f47a0962f8",
+    "source_v88_risk.json": "fec722814e7db6c4295f531b7fd90bfce5c494d17a44ebfe42a766af509afe0e",
+    "source_v89_risk.json": "f2adf08f6110a281608543400c2a16e5a6820da010232f46f767a0c7ee6cff11",
+    "source_v90_risk.json": "8f9d2daffa0a3a79472e378a77813db02c2f48cbdc3f3022c27bfbe1dc59ee35",
+    "source_v91_risk.json": "052c3abfa1ff9f18f995ed047fddd0438542a151c42307549ae90bba9234b39e",
+    "source_v92_risk.json": "ccd337552c636eb3cea91600789c0280abcc52be9aece436d4f292d21cd2b4c5",
+    "source_v93_risk.json": "6ab134520d2c038b98f274da884b768ee89b3815f34ee1cb6d85e64802febf40",
+    "source_v94_risk.json": "f83632275ac8001dedb1f819890e6b4d5a48768cab5124315d0482cc39dba5bc",
+    "source_v95_risk.json": "5f7f0a57564939dc6c01f05e9b651cef1374a4d1cc4eda5973fbb26c13ae853e",
+    "source_v96_risk.json": "e4b6b69e865ebaa4f9996f115af3e3038ae15929842f7e38ec72eaa4b2cac756",
+    "source_v97_risk.json": "6d13c916f7d39faa7c459e808fd5beb86bf63973756486846b6acf6df73e8200",
+    "source_v98_risk.json": "7a27144fc771b527435c14330118f01a8f77a581fcc4bc1f77a679f31a43f5e2",
+    "source_v99_risk.json": "260325f9d830716fb298766aea6bb8cacad8a0732243d0a3eafe1ec4401cbf37",
+    "source_v100_risk.json": "6c96edb223d6c46cbc433faab49f822bc405e65178dc1b46b47b00e5a6b59efe",
+    "calibration_pairs.csv": "12ca0d37c20eef281288656d6f3306b6e30042f8169aa7414cfd0c8fc6b35ce7",
+    "calibration_risk.json": "1aa156e1daad86917e8562544ee4773f2b9116fcda37fa9a13ce273379712344"
+  }
+}

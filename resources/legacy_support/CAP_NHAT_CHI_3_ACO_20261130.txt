@@ -1,0 +1,13 @@
+BẢN HOÀN THIỆN 3 ACO — 30/11/2026
+
+Phạm vi Intel Lab: Reactive ACO, Causal Reserve Joint ACO, Causal Efficiency ACO.
+- Giao diện báo cáo và API công khai chỉ sử dụng dữ liệu ba biến thể; các endpoint 5 phương pháp cũ trả 404.
+- Benchmark lưu sẵn: 1.728 dòng; tuổi thọ: 576 dòng chi tiết, 72 dòng tổng hợp.
+- Báo cáo Word/PDF 4 trang và slide PowerPoint 8 trang đồng bộ với dữ liệu đã khóa.
+- Giữ giao diện, nhãn seed, điều hướng trình chiếu và dữ liệu điện áp tích hợp của bản nền.
+- Dữ liệu/thuật toán đối chứng lịch sử vẫn lưu nội bộ để bảo toàn khả năng tái lập; không còn được công khai qua trang Báo cáo.
+- Validation synthetic V113: 15/15 điều kiện đã khóa, không phải kết quả validation Intel Lab.
+
+Kiểm tra: 73/73 unittest đạt; 937 tệp SHA-256 khớp. Môi trường Linux; chưa chạy START_FOR_ALL.bat trên Windows trong lượt này.
+
+Mở: giải nén toàn bộ ZIP vào thư mục mới, nhấp START_FOR_ALL.bat. Báo cáo mới nằm trong OUTPUT/02_BAO_CAO_VA_BIEU_DO/NCKH_REPORT (BAO_CAO_3_ACO.docx/.pdf, SLIDE_3_ACO.pptx).

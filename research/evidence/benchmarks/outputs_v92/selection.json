@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "selected_policy": "v90_previous_in_domain_only",
+  "checks": {
+    "nontrivial": true,
+    "paired_service": true,
+    "paired_delivery": true,
+    "all_strata_service": false,
+    "all_strata_delivery": false,
+    "mean_service_gain": false,
+    "mean_delivered": false,
+    "mean_energy": false,
+    "all_strata_energy": false,
+    "multi_service": false,
+    "connectivity": true
+  },
+  "stage": "Frozen before independent holdout",
+  "explanation": "On rejection, V90 remains historically selected only on its original 5x5 domain; do not assert approval in new geometries/load regimes."
+}

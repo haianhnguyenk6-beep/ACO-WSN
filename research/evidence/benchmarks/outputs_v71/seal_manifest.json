@@ -1,0 +1,11 @@
+{
+  "version": "V71",
+  "sha256": {
+    "protocol.json": "0254f45536d1e1f5843e187825bc62d7ef3ddcfd58959f14d72dea5e6cbb1711",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "validation.json": "d26dc8f953bcf29b3035ae1671ae680132ae1328d45e710453f75a5b65aa4f1e",
+    "selection.json": "59ddc4443af8b60e7d602cb176564a60b0e87731ddfef760fd58983160c0e2dd"
+  },
+  "warning": "Integrity hashes are not a signed third-party audit."
+}

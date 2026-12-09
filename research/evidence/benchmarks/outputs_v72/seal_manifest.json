@@ -1,0 +1,11 @@
+{
+  "version": "V72",
+  "sha256": {
+    "protocol.json": "1d284e345741fca74b0ed119db34ef6cd7a6be7fa7f746f7a5c94d9334d74e37",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "validation.json": "f53bfc411ef9d2bdaa004b325f6e4c287995926346110f500a08cf9f1f63ee14",
+    "selection.json": "b3a6918472c827ec4740243822e0f84b2215bfe4c894a70313793bf0d8927641"
+  },
+  "purpose": "Detect changes to training checkpoint, protocol, validation and policy approval before holdout"
+}

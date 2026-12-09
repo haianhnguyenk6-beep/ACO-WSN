@@ -1,0 +1,16 @@
+{
+  "version": "V87",
+  "sha256": {
+    "protocol.json": "f4be94b8940a2a6cdf6edc70bf8ef00a933d451bb4ec95838904b17e584c352d",
+    "model.json": "c49aa4762205f060b4cbafe5da8567f695f0ea1d5943ddd47682e628c1879c8b",
+    "calibration.json": "b5477dfe95a4de31a872e09f848cada3b33f5ee6e5531103e0753d01b13b373d",
+    "source_v84_risk.json": "80e5ba7cd61d4da752b9bf1d5c52e054187be14434e1609467c7b99d5156b121",
+    "source_v85_risk.json": "41541cae405957b722a24efbf973bb6a02d55fee131199914dd692f5cd912f49",
+    "source_v86_risk.json": "8d7f477e70941632b7ec2a6793fe880c3bd80dc4dc90bbed09505bb0e6cfea3a",
+    "calibration_pairs.csv": "486b55f801bd57697c37bcb6b50ef05747c05ad8a93b88282b4337837ff8a589",
+    "calibration_risk.json": "e99228c74b150b5c6a897f7214104f915dc58185509ec9c04bf749f47a0962f8",
+    "calibration_manifest.json": "60a774b5040596d7134f71c4c9cb8516fd0fbb58505e74b104828e361d7d3ad2",
+    "validation.json": "48a4692782f45d7fe4616abbf270385c43decaf7ba5d2cd12202b56d22cd52ba",
+    "selection.json": "a1f92aec5f5865a2f4f217ff6f92bdf79fff0902e288a750ef6e226aca036d7f"
+  }
+}

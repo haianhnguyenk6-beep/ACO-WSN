@@ -1,0 +1,37 @@
+ACO–WSN | DEMO BÀI TẬP LỚN – THUYẾT MINH VÀ ĐỐI CHỨNG
+
+CÀI VÀ MỞ: giải nén ZIP và nháy đúp START_FOR_ALL.bat.
+Python 3.11–3.14. Bản Intel Lab, biểu đồ, báo cáo và giải thích ACO
+chạy bằng thư viện chuẩn. Mô phỏng lưới 4×4–7×7 có thể cần NumPy.
+
+GIAO DIỆN:
+  /                 Tổng quan, Validation, biểu đồ và mô phỏng lưới.
+  /intel-lab        Chạy 3 biến thể ACO trên PDR đo thực.
+  /mo-hinh          Công thức và đối chiếu trực tiếp với mã nguồn.
+  /aco-tung-buoc    6 lượt ACO × 9 cây, topology parent và pheromone thực.
+  /phan-tich        Phân tích 3 biến thể ACO từ kết quả đã chạy
+                     và CHẠY TRỰC TIẾP 3 ACO ở một seed để minh họa.
+  /bao-cao          Word/PDF/CSV và đồ thị báo cáo bài tập lớn.
+
+LƯU Ý KHOA HỌC:
+- Chỉ vị trí sensor và PDR dài hạn của Intel Lab là dữ liệu đo thực.
+- Chọn sensor, connected/sensing coverage, gói nhận, năng lượng và
+  thời gian sống đều dùng giả định mô hình.
+- Tập calibration 16, validation 32, holdout 48 là các SEED Monte Carlo,
+  không phải các deployment ngoài thực địa khác nhau.
+- Intel Lab ACO tạo cây parent TRƯỚC khi phát các vòng gói, không thay
+  tuyến liên tục trong runtime. Demo mới ghi lại các BƯỚC TỐI ƯU ĐÓ.
+- Đối chứng 3 biến thể ACO cùng giao thức thực nghiệm Intel Lab, không
+  nhầm với validation 15/15 lịch sử của benchmark mô phỏng khác.
+- Không thay đổi mã nguồn thuật toán gốc hoặc kết quả đã niêm phong.
+
+KIỂM TRA:
+Tại thư mục gốc, mở Terminal:
+  python CORE/bootstrap.py --check
+
+Dữ liệu và báo cáo: OUTPUT/
+Mã nguồn: CORE/ENGINE/
+
+TRANG PHAN TICH KIEM CHUNG MỚI:
+  /kiem-chung-thuat-toan — xem 15 điều kiện, lần thử bị trượt, bằng chứng và hướng sửa.
+  Coi ý tưởng cải tiến là đề xuất; không thay đổi các kết quả validation đã khóa.

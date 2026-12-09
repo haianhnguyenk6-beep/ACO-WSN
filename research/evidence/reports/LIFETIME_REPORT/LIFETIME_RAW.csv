@@ -1,0 +1,961 @@
+﻿split,seed,motes,scenario,link_mode,battery_mode,battery_capacity_mj,algorithm_key,algorithm,first_node_dead_round,fnd_censored,half_nodes_dead_round,hnd_censored,joint_service_end_round,joint_censored,joint_service_rounds,average_connected_coverage,average_delivery_per_potential,delivered_packets,total_sensor_energy_mj_model,energy_per_delivered_mj_model,alive_end,route_recomputations,battery_total_initial_mj
+development,80000,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,35,0,38,0.285512,0.185417,1068,280.305,0.262458,4,6,288.0
+development,80000,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,49,0,45,0,43,0.40625,0.185069,1066,280.87,0.26348,3,6,288.0
+development,80000,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,20,0,69,0,27,0,26,0.42641,0.160938,927,249.92,0.269601,8,6,288.0
+development,80000,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,35,0,36,0.288186,0.186285,1073,279.65,0.260624,3,6,288.0
+development,80000,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,49,0,45,0,44,0.390136,0.179167,1032,276.0,0.267442,2,6,288.0
+development,80001,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,35,0,38,0.286738,0.187847,1082,280.07,0.258845,3,6,288.0
+development,80001,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,49,0,35,0,37,0.4012,0.185938,1071,280.16,0.261587,4,6,288.0
+development,80001,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,73,0,35,0,37,0.427553,0.167361,964,262.01,0.271795,8,6,288.0
+development,80001,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,35,0,38,0.286738,0.187847,1082,280.07,0.258845,3,6,288.0
+development,80001,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,49,0,45,0,44,0.390955,0.184375,1062,276.0,0.259887,2,6,288.0
+development,80002,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.296068,0.185764,1070,281.11,0.26272,2,6,288.0
+development,80002,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,27,0,49,0,45,0,42,0.405882,0.186285,1073,282.0,0.262815,1,6,288.0
+development,80002,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,32,0,89,0,37,0,33,0.432673,0.172917,996,260.885,0.261933,10,6,288.0
+development,80002,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,45,0,44,0.295814,0.185764,1070,280.75,0.262383,3,6,288.0
+development,80002,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),21,0,49,0,45,0,43,0.394315,0.179167,1032,276.0,0.267442,2,6,288.0
+development,80003,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,12,0,49,0,35,0,38,0.293617,0.188021,1083,281.99,0.260379,2,6,288.0
+development,80003,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,27,0,49,0,33,0,36,0.39544,0.188021,1083,279.51,0.258089,3,6,288.0
+development,80003,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,73,0,33,0,36,0.436878,0.172569,994,263.77,0.265362,8,6,288.0
+development,80003,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,35,0,38,0.286452,0.187326,1079,280.16,0.259648,3,6,288.0
+development,80003,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),21,0,49,0,45,0,44,0.391279,0.180382,1039,276.0,0.26564,2,6,288.0
+development,80000,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,31,0,93,0,58,0,83,0.550457,0.375347,2162,564.0,0.26087,1,6,576.0
+development,80000,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,38,0,93,0,90,0,89,0.639501,0.311285,1793,477.0,0.266035,16,6,576.0
+development,80000,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,50,0,121,1,69,0,70,0.599301,0.257465,1483,376.22,0.253688,27,6,576.0
+development,80000,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,77,0,83,0.549409,0.376042,2166,558.71,0.257946,5,6,576.0
+development,80000,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,89,0.619607,0.311111,1792,478.985,0.267291,13,6,576.0
+development,80001,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,87,0,86,0.549143,0.378993,2183,558.85,0.256001,4,6,576.0
+development,80001,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,44,0,93,0,57,0,84,0.634769,0.324306,1868,483.01,0.258571,18,6,576.0
+development,80001,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,57,0,68,0.60108,0.26059,1501,383.135,0.255253,28,6,576.0
+development,80001,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,87,0,86,0.554884,0.380729,2193,559.07,0.254934,4,6,576.0
+development,80001,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,87,0.621653,0.316146,1821,478.72,0.262889,13,6,576.0
+development,80002,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,35,0,93,0,88,0,85,0.551937,0.378819,2182,562.735,0.257899,2,6,576.0
+development,80002,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,53,0,106,0,90,0,88,0.638053,0.319444,1840,476.035,0.258715,18,6,576.0
+development,80002,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,59,0,121,1,73,0,70,0.616228,0.256771,1479,382.08,0.258337,30,6,576.0
+development,80002,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),35,0,93,0,86,0,84,0.554846,0.380035,2189,562.515,0.256974,2,6,576.0
+development,80002,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,90,0,89,0.620281,0.315278,1816,475.955,0.26209,13,6,576.0
+development,80003,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,27,0,93,0,89,0,86,0.550648,0.382465,2203,556.09,0.252424,6,6,576.0
+development,80003,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,51,0,93,0,90,0,89,0.636033,0.320139,1844,469.66,0.254696,17,6,576.0
+development,80003,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,57,0,121,1,90,0,78,0.612373,0.266493,1535,384.84,0.25071,30,6,576.0
+development,80003,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,89,0,86,0.557844,0.38316,2207,560.415,0.253926,3,6,576.0
+development,80003,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,89,0.621907,0.315799,1819,474.94,0.2611,13,6,576.0
+development,80000,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,32,0,33,0.279694,0.168403,970,281.025,0.289716,2,6,288.0
+development,80000,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,49,0,29,0,31,0.375934,0.163715,943,280.8,0.297773,3,6,288.0
+development,80000,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,69,0,27,0,25,0.410467,0.155382,895,267.385,0.298754,7,6,288.0
+development,80000,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,28,0,31,0.282273,0.167014,962,281.465,0.292583,2,6,288.0
+development,80000,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,49,0,32,0,35,0.372898,0.164583,948,276.895,0.292083,3,6,288.0
+development,80001,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,10,0,49,0,26,0,28,0.277204,0.142187,819,281.55,0.343773,2,6,288.0
+development,80001,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,13,0,62,0,26,0,27,0.370592,0.136111,784,279.655,0.356703,4,6,288.0
+development,80001,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,23,0,69,0,22,0,18,0.401156,0.126562,729,266.6,0.365706,10,6,288.0
+development,80001,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),10,0,49,0,26,0,28,0.278792,0.138889,800,281.55,0.351937,2,6,288.0
+development,80001,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),12,0,49,0,26,0,26,0.354021,0.133854,771,273.99,0.35537,3,6,288.0
+development,80002,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,28,0,27,0.283975,0.157118,905,281.165,0.31068,3,6,288.0
+development,80002,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,49,0,29,0,30,0.363751,0.15816,911,277.06,0.304127,4,6,288.0
+development,80002,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,18,0,66,0,15,0,28,0.395236,0.149479,861,259.415,0.301295,10,6,288.0
+development,80002,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,28,0,30,0.27904,0.157986,910,280.07,0.307769,4,6,288.0
+development,80002,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,49,0,34,0,35,0.361604,0.156944,904,273.88,0.302965,4,6,288.0
+development,80003,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,8,0,49,0,33,0,34,0.275095,0.134896,777,280.4,0.360875,3,6,288.0
+development,80003,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,11,0,49,0,11,0,22,0.370173,0.140451,809,277.38,0.342868,3,6,288.0
+development,80003,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,11,0,69,0,11,0,17,0.412017,0.136806,788,265.585,0.337037,10,6,288.0
+development,80003,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),8,0,49,0,28,0,31,0.283683,0.137847,794,281.66,0.354736,2,6,288.0
+development,80003,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),11,0,49,0,11,0,24,0.355056,0.134722,776,273.18,0.352036,4,6,288.0
+development,80000,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,35,0,93,0,54,0,70,0.533702,0.335764,1934,561.605,0.290385,3,6,576.0
+development,80000,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,35,0,110,0,58,0,68,0.601245,0.28559,1645,488.775,0.297128,18,6,576.0
+development,80000,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,42,0,121,1,66,0,66,0.595357,0.246007,1417,417.105,0.294358,27,6,576.0
+development,80000,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,74,0,75,0.545992,0.337153,1942,556.4,0.286509,5,6,576.0
+development,80000,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),32,0,93,0,89,0,82,0.591235,0.28125,1620,475.75,0.293673,14,6,576.0
+development,80001,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,20,0,93,0,51,0,62,0.535334,0.283854,1635,563.12,0.344416,4,6,576.0
+development,80001,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,29,0,102,0,51,0,55,0.600267,0.240278,1384,492.56,0.355896,16,6,576.0
+development,80001,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,44,0,121,1,50,0,40,0.578957,0.208507,1201,410.965,0.342186,30,6,576.0
+development,80001,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),20,0,93,0,51,0,62,0.539253,0.280208,1614,563.66,0.349232,2,6,576.0
+development,80001,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),23,0,93,0,48,0,58,0.575527,0.2375,1368,492.22,0.35981,13,6,576.0
+development,80002,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,29,0,93,0,54,0,68,0.535093,0.327778,1888,557.17,0.295111,7,6,576.0
+development,80002,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,29,0,100,0,74,0,81,0.60061,0.286806,1652,484.69,0.293396,16,6,576.0
+development,80002,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,34,0,121,1,34,0,51,0.586833,0.246007,1417,392.46,0.276965,27,6,576.0
+development,80002,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),29,0,93,0,54,0,64,0.535855,0.327951,1889,558.955,0.2959,7,6,576.0
+development,80002,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),29,0,93,0,66,0,73,0.585893,0.285243,1643,483.405,0.294221,13,6,576.0
+development,80003,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,14,0,93,0,57,0,74,0.534407,0.289236,1666,561.47,0.337017,5,6,576.0
+development,80003,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,108,0,22,0,45,0.592467,0.242361,1396,475.615,0.340698,18,6,576.0
+development,80003,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,22,0,121,1,22,0,39,0.562786,0.216146,1245,374.74,0.300996,27,6,576.0
+development,80003,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),14,0,93,0,53,0,67,0.537329,0.288715,1663,562.46,0.33822,4,6,576.0
+development,80003,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,93,0,22,0,60,0.584546,0.246181,1418,489.92,0.345501,15,6,576.0
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,13,0,47,0,34,0,36,0.296513,0.186458,1074,273.69565,0.254838,5,6,282.38772
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,13,0,60,0,43,0,40,0.399162,0.184201,1061,275.629005,0.259782,3,6,282.38772
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,16,0,77,0,36,0,30,0.42197,0.169618,977,255.764092,0.261785,8,6,282.38772
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),13,0,47,0,38,0,39,0.302058,0.186458,1074,275.262188,0.256296,2,6,282.38772
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),13,0,51,0,38,0,39,0.384096,0.183681,1058,271.394815,0.256517,3,6,282.38772
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,13,0,45,0,33,0,32,0.298996,0.184201,1061,270.6936,0.255131,3,6,280.284545
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,25,0,54,0,35,0,33,0.388955,0.182292,1050,271.896774,0.258949,4,6,280.284545
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,70,0,29,0,27,0.420147,0.169792,978,254.575933,0.260303,9,6,280.284545
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),13,0,45,0,33,0,32,0.298996,0.184201,1061,270.6936,0.255131,3,6,280.284545
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,54,0,39,0,38,0.385474,0.182986,1054,273.609268,0.259591,2,6,280.284545
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,36,0,37,0.302915,0.191667,1104,280.692356,0.25425,3,6,290.246516
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,24,0,56,0,45,0,43,0.41445,0.190799,1099,283.00336,0.25751,1,6,290.246516
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,30,0,75,0,32,0,28,0.432838,0.177778,1024,263.433207,0.257259,9,6,290.246516
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,48,0,36,0,37,0.30228,0.191667,1104,280.692356,0.25425,3,6,290.246516
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,55,0,45,0,41,0.403258,0.186632,1075,279.994432,0.26046,2,6,290.246516
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,11,0,44,0,39,0,38,0.286217,0.176736,1018,267.311101,0.262585,3,6,276.71429
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,23,0,55,0,44,0,40,0.377992,0.176563,1017,267.980739,0.263501,2,6,276.71429
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,23,0,74,0,33,0,34,0.42251,0.169618,977,256.168905,0.262199,7,6,276.71429
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),11,0,44,0,39,0,38,0.283194,0.177083,1020,264.203261,0.259023,5,6,276.71429
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),16,0,50,0,35,0,38,0.377407,0.176563,1017,269.212773,0.264713,1,6,276.71429
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,26,0,88,0,73,0,74,0.587703,0.376215,2167,547.937917,0.252856,3,6,564.77544
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,28,0,113,0,86,0,84,0.630113,0.30816,1775,463.126268,0.260916,22,6,564.77544
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,40,0,121,1,70,0,62,0.599149,0.254514,1466,366.408867,0.249938,31,6,564.77544
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),28,0,87,0,76,0,77,0.585963,0.375174,2161,545.737917,0.25254,3,6,564.77544
+development,80000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),28,0,98,0,73,0,77,0.61513,0.30816,1775,462.748057,0.260703,17,6,564.77544
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,27,0,84,0,65,0,64,0.569512,0.365799,2107,541.586788,0.257042,4,6,560.56909
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,97,0,73,0,75,0.617918,0.302951,1745,457.994491,0.262461,16,6,560.56909
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,45,0,121,1,51,0,56,0.593547,0.257465,1483,375.788486,0.253397,28,6,560.56909
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),27,0,84,0,71,0,70,0.575997,0.368056,2120,542.466788,0.255881,4,6,560.56909
+development,80001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),36,0,106,0,72,0,70,0.613694,0.308507,1777,461.49329,0.259704,17,6,560.56909
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,34,0,95,0,68,0,67,0.590352,0.387674,2233,564.835093,0.252949,2,6,580.493032
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,47,0,109,0,74,0,77,0.636173,0.321528,1852,468.47451,0.252956,21,6,580.493032
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,57,0,62,0.606409,0.261111,1504,380.442613,0.252954,27,6,580.493032
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,95,0,68,0,70,0.589418,0.390451,2249,560.039711,0.249017,3,6,580.493032
+development,80002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,103,0,74,0,78,0.632203,0.324306,1868,476.055592,0.254848,16,6,580.493032
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,19,0,83,0,82,0,81,0.544595,0.360764,2078,531.147951,0.255605,5,6,553.428581
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,39,0,101,0,74,0,74,0.626239,0.309201,1781,462.972103,0.259951,18,6,553.428581
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,39,0,121,1,70,0,62,0.600051,0.259201,1493,376.133069,0.251931,26,6,553.428581
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),24,0,85,0,74,0,74,0.555158,0.364583,2100,533.551522,0.254072,5,6,553.428581
+development,80003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),28,0,99,0,73,0,73,0.610137,0.307465,1771,461.487031,0.26058,15,6,553.428581
+development,80000,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.320687,0.178241,1155,316.53,0.274052,3,6,324.0
+development,80000,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,49,0,45,0,42,0.451308,0.177623,1151,315.55,0.274153,3,6,324.0
+development,80000,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,75,0,29,0,31,0.480418,0.164043,1063,293.475,0.276082,10,6,324.0
+development,80000,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.322675,0.180093,1167,315.65,0.27048,3,6,324.0
+development,80000,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,49,0,45,0,43,0.436122,0.171142,1109,312.0,0.281335,2,6,324.0
+development,80001,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.322732,0.182407,1182,316.95,0.268147,3,6,324.0
+development,80001,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,50,0,45,0,43,0.454707,0.18287,1185,316.72,0.267274,3,6,324.0
+development,80001,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,24,0,89,0,45,0,32,0.480939,0.167438,1085,290.805,0.268023,10,6,324.0
+development,80001,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.321087,0.184568,1196,316.07,0.264273,3,6,324.0
+development,80001,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,49,0,45,0,44,0.436941,0.179321,1162,312.0,0.268503,2,6,324.0
+development,80002,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.32143,0.179321,1162,316.925,0.272741,3,6,324.0
+development,80002,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,21,0,63,0,45,0,40,0.451327,0.17716,1148,313.615,0.273184,5,6,324.0
+development,80002,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,32,0,69,0,45,0,34,0.476499,0.161728,1048,287.49,0.274323,10,6,324.0
+development,80002,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,45,0,44,0.330304,0.179475,1163,316.75,0.272356,3,6,324.0
+development,80002,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),21,0,49,0,45,0,43,0.436947,0.174074,1128,311.745,0.27637,3,6,324.0
+development,80003,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.318617,0.183488,1189,316.89,0.266518,2,6,324.0
+development,80003,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,21,0,49,0,45,0,42,0.453411,0.177623,1151,313.58,0.272441,4,6,324.0
+development,80003,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,78,0,44,0,36,0.49819,0.168519,1092,299.92,0.274652,10,6,324.0
+development,80003,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.319487,0.182253,1181,316.16,0.267705,3,6,324.0
+development,80003,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),21,0,49,0,45,0,44,0.43569,0.175309,1136,311.59,0.274287,3,6,324.0
+development,80000,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,90,0,89,0.612932,0.359877,2332,634.51,0.272088,3,6,648.0
+development,80000,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,44,0,93,0,90,0,88,0.706828,0.31358,2032,542.875,0.267163,21,6,648.0
+development,80000,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,55,0,121,1,77,0,72,0.688319,0.257562,1669,436.755,0.261687,35,6,648.0
+development,80000,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,88,0,87,0.61069,0.365123,2366,630.71,0.266572,5,6,648.0
+development,80000,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,89,0.680736,0.300617,1948,540.385,0.277405,15,6,648.0
+development,80001,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,90,0,89,0.613326,0.36821,2386,631.07,0.264489,4,6,648.0
+development,80001,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,106,0,90,0,86,0.711674,0.313272,2030,544.975,0.268461,21,6,648.0
+development,80001,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,48,0,121,1,62,0,64,0.675197,0.253241,1641,429.97,0.262017,35,6,648.0
+development,80001,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,90,0,89,0.616165,0.371451,2407,631.07,0.262181,4,6,648.0
+development,80001,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,87,0.684026,0.307407,1992,540.12,0.271145,15,6,648.0
+development,80002,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,35,0,93,0,88,0,87,0.608994,0.36929,2393,630.21,0.263356,4,6,648.0
+development,80002,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,106,0,90,0,85,0.7125,0.310957,2015,542.085,0.269025,24,6,648.0
+development,80002,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,59,0,121,1,90,0,72,0.675248,0.253704,1644,435.355,0.264814,29,6,648.0
+development,80002,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),35,0,93,0,88,0,87,0.616127,0.369136,2392,634.515,0.265265,2,6,648.0
+development,80002,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,90,0,88,0.684864,0.306944,1989,538.635,0.270807,14,6,648.0
+development,80003,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,90,0,89,0.61276,0.371605,2408,630.985,0.262037,3,6,648.0
+development,80003,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,38,0,97,0,90,0,89,0.705678,0.314043,2035,535.985,0.263383,22,6,648.0
+development,80003,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,57,0,121,1,90,0,76,0.685614,0.259877,1684,430.63,0.255719,32,6,648.0
+development,80003,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,90,0,89,0.619474,0.37284,2416,632.415,0.261761,3,6,648.0
+development,80003,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,89,0.68771,0.30787,1995,537.62,0.269484,14,6,648.0
+development,80000,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.319061,0.157716,1022,317.42,0.310587,2,6,324.0
+development,80000,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,53,0,30,0,30,0.413967,0.152623,989,317.685,0.321218,2,6,324.0
+development,80000,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,32,0,89,0,35,0,25,0.452725,0.149383,968,298.73,0.308605,11,6,324.0
+development,80000,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.313434,0.159259,1032,317.465,0.307621,2,6,324.0
+development,80000,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,49,0,30,0,32,0.414412,0.150617,976,310.215,0.317843,3,6,324.0
+development,80001,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,10,0,49,0,25,0,27,0.312716,0.13966,905,317.43,0.350751,3,6,324.0
+development,80001,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,12,0,58,0,26,0,23,0.416781,0.131636,853,314.68,0.36891,2,6,324.0
+development,80001,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,17,0,69,0,22,0,16,0.438357,0.123457,800,300.58,0.375725,9,6,324.0
+development,80001,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),10,0,49,0,30,0,30,0.310798,0.139043,901,317.55,0.352442,2,6,324.0
+development,80001,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),12,0,49,0,26,0,27,0.400019,0.133179,863,311.2,0.360603,3,6,324.0
+development,80002,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,35,0,37,0.311592,0.157099,1018,314.515,0.308954,5,6,324.0
+development,80002,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,63,0,38,0,37,0.424047,0.16034,1039,311.96,0.30025,5,6,324.0
+development,80002,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,23,0,69,0,31,0,23,0.453328,0.15108,979,291.545,0.297799,11,6,324.0
+development,80002,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,38,0,38,0.312125,0.155247,1006,316.29,0.314404,4,6,324.0
+development,80002,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,49,0,38,0,39,0.405824,0.156019,1011,308.23,0.304876,4,6,324.0
+development,80003,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,8,0,49,0,44,0,36,0.312983,0.136111,882,318.0,0.360544,1,6,324.0
+development,80003,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,11,0,50,0,33,0,34,0.410404,0.140432,910,314.97,0.346121,5,6,324.0
+development,80003,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,11,0,77,0,11,0,20,0.477655,0.138117,895,301.485,0.336855,9,6,324.0
+development,80003,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),8,0,49,0,36,0,34,0.316298,0.136728,886,317.77,0.358657,2,6,324.0
+development,80003,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),11,0,49,0,33,0,33,0.407095,0.134722,873,312.52,0.357984,4,6,324.0
+development,80000,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,74,0,78,0.58818,0.320216,2075,633.145,0.30513,3,6,648.0
+development,80000,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,32,0,102,0,86,0,74,0.655297,0.260494,1688,548.12,0.324716,18,6,648.0
+development,80000,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,58,0,121,1,62,0,52,0.660017,0.237654,1540,466.335,0.302815,34,6,648.0
+development,80000,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,74,0,79,0.602852,0.323611,2097,628.4,0.299666,5,6,648.0
+development,80000,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),32,0,93,0,89,0,78,0.652268,0.265586,1721,542.5,0.315224,14,6,648.0
+development,80001,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,17,0,93,0,57,0,71,0.599498,0.277778,1800,633.81,0.352117,5,6,648.0
+development,80001,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,25,0,97,0,57,0,59,0.664787,0.235957,1529,558.48,0.365258,18,6,648.0
+development,80001,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,32,0,121,1,30,0,40,0.635874,0.20216,1310,466.52,0.356122,29,6,648.0
+development,80001,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),20,0,93,0,56,0,71,0.600864,0.278241,1803,635.66,0.352557,2,6,648.0
+development,80001,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),23,0,93,0,52,0,62,0.632368,0.236111,1530,552.24,0.360941,15,6,648.0
+development,80002,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,29,0,93,0,86,0,81,0.601372,0.322685,2091,629.93,0.301258,6,6,648.0
+development,80002,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,29,0,104,0,90,0,83,0.670732,0.284105,1841,536.435,0.291382,21,6,648.0
+development,80002,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,42,0,121,1,45,0,51,0.645046,0.235494,1526,440.475,0.288647,30,6,648.0
+development,80002,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),29,0,93,0,86,0,83,0.598247,0.324074,2100,631.725,0.300821,7,6,648.0
+development,80002,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),29,0,93,0,90,0,82,0.640765,0.278241,1803,540.65,0.299861,14,6,648.0
+development,80003,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,14,0,93,0,73,0,75,0.597002,0.28287,1833,631.56,0.34455,7,6,648.0
+development,80003,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,106,0,76,0,70,0.657965,0.257562,1669,539.665,0.323346,21,6,648.0
+development,80003,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,22,0,121,1,22,0,43,0.630888,0.216204,1401,423.26,0.302113,31,6,648.0
+development,80003,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),14,0,93,0,78,0,78,0.597046,0.286111,1854,633.8,0.341855,4,6,648.0
+development,80003,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,93,0,90,0,72,0.651188,0.243981,1581,540.41,0.341815,16,6,648.0
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,13,0,46,0,43,0,42,0.333117,0.177623,1151,310.993002,0.270194,2,6,318.118533
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,13,0,57,0,38,0,37,0.436223,0.177469,1150,311.983002,0.27129,2,6,318.118533
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,21,0,81,0,23,0,26,0.484013,0.166358,1078,297.754982,0.276211,10,6,318.118533
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),13,0,46,0,43,0,42,0.335245,0.179938,1166,310.993002,0.266718,2,6,318.118533
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),13,0,53,0,43,0,41,0.433924,0.178241,1155,309.805629,0.26823,3,6,318.118533
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,13,0,45,0,38,0,38,0.32923,0.178241,1155,305.889405,0.264839,3,6,315.70035
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,14,0,54,0,37,0,36,0.448755,0.178241,1155,308.98229,0.267517,3,6,315.70035
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,20,0,74,0,34,0,28,0.460277,0.159105,1031,281.451532,0.272989,10,6,315.70035
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),13,0,45,0,37,0,38,0.333848,0.181327,1175,306.109405,0.260519,3,6,315.70035
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,53,0,37,0,39,0.430259,0.174691,1132,306.345073,0.270623,2,6,315.70035
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,18,0,45,0,38,0,38,0.328131,0.182099,1180,313.120934,0.265357,3,6,322.675095
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,57,0,48,0,40,0.453036,0.183333,1188,315.103011,0.265238,2,6,322.675095
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,30,0,72,0,37,0,27,0.472669,0.167438,1085,287.184723,0.264686,10,6,322.675095
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,48,0,44,0,43,0.332349,0.182562,1183,313.120934,0.264684,3,6,322.675095
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,54,0,38,0,41,0.445319,0.17963,1164,312.423011,0.268405,2,6,322.675095
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,11,0,44,0,44,0,42,0.313161,0.174228,1129,300.764051,0.266399,6,6,312.809408
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,16,0,51,0,35,0,37,0.431936,0.173765,1126,305.30789,0.271144,1,6,312.809408
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,23,0,71,0,33,0,27,0.472821,0.163426,1059,289.711436,0.273571,7,6,312.809408
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),11,0,44,0,44,0,41,0.316006,0.17284,1120,300.298378,0.268124,5,6,312.809408
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),16,0,50,0,35,0,37,0.422631,0.170833,1107,305.30789,0.275798,1,6,312.809408
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,28,0,86,0,84,0,81,0.642232,0.36034,2335,617.969544,0.264655,3,6,636.237067
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,30,0,113,0,85,0,83,0.695236,0.302469,1960,522.588286,0.266627,24,6,636.237067
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,42,0,121,1,67,0,58,0.671977,0.249846,1619,419.778017,0.259282,34,6,636.237067
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),28,0,87,0,86,0,83,0.646843,0.364198,2360,617.199544,0.261525,3,6,636.237067
+development,80000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),28,0,105,0,87,0,84,0.680977,0.300309,1946,527.368526,0.271001,19,6,636.237067
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,27,0,82,0,75,0,74,0.628824,0.358179,2321,612.313397,0.263814,4,6,631.4007
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,31,0,106,0,73,0,73,0.681479,0.29429,1907,513.847119,0.269453,23,6,631.4007
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,48,0,121,1,73,0,65,0.664907,0.251235,1628,423.829827,0.260338,33,6,631.4007
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),27,0,84,0,79,0,80,0.644747,0.359722,2331,613.298397,0.263105,4,6,631.4007
+development,80001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),36,0,103,0,74,0,73,0.679675,0.300617,1948,523.627981,0.268803,18,6,631.4007
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,34,0,87,0,86,0,83,0.643077,0.374691,2428,625.116868,0.257462,3,6,645.350189
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,109,0,88,0,84,0.708511,0.31034,2011,536.965267,0.267014,22,6,645.350189
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,63,0,57,0.656517,0.253086,1640,420.668143,0.256505,33,6,645.350189
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,90,0,84,0,82,0.647815,0.375617,2434,624.896868,0.256737,3,6,645.350189
+development,80002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,99,0,77,0,84,0.700534,0.316512,2051,536.041841,0.261356,17,6,645.350189
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,24,0,85,0,85,0,82,0.61962,0.355247,2302,608.405907,0.264294,3,6,625.618815
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,28,0,100,0,88,0,80,0.69112,0.30216,1958,526.874058,0.269088,20,6,625.618815
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,39,0,121,1,76,0,63,0.6707,0.251543,1630,426.320937,0.261547,32,6,625.618815
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),24,0,85,0,84,0,81,0.619995,0.355093,2301,605.741756,0.263252,5,6,625.618815
+development,80003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),28,0,99,0,87,0,81,0.677401,0.299537,1941,521.292281,0.268569,16,6,625.618815
+holdout,90000,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,14,0,49,0,35,0,38,0.294658,0.19375,1116,281.88,0.252581,2,6,288.0
+holdout,90000,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,53,0,45,0,43,0.409826,0.195486,1126,281.36,0.249876,2,6,288.0
+holdout,90000,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,69,0,45,0,36,0.441038,0.169097,974,260.8,0.267762,9,6,288.0
+holdout,90000,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,37,0,38,0.287043,0.194097,1118,279.63,0.250116,3,6,288.0
+holdout,90000,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,49,0,45,0,43,0.390904,0.186458,1074,276.0,0.256983,2,6,288.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.285658,0.184028,1060,279.985,0.264137,3,6,288.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,49,0,45,0,43,0.408714,0.182292,1050,277.47,0.264257,3,6,288.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,26,0,73,0,34,0,34,0.43233,0.170313,981,264.195,0.269312,9,6,288.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,37,0,40,0.287055,0.182986,1054,279.765,0.265432,3,6,288.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,45,0,43,0.394436,0.177778,1024,276.0,0.269531,2,6,288.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.293382,0.185764,1070,281.39,0.262981,3,6,288.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,63,0,45,0,43,0.414799,0.186632,1075,280.06,0.260521,3,6,288.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,69,0,32,0,32,0.426569,0.171875,990,259.945,0.262571,10,6,288.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,33,0,36,0.289355,0.185417,1068,280.62,0.262753,3,6,288.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,45,0,44,0.395744,0.181424,1045,276.0,0.264115,2,6,288.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,32,0,35,0.289425,0.186806,1076,280.44,0.260632,3,6,288.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,49,0,45,0,44,0.410817,0.184722,1064,278.68,0.261917,2,6,288.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,30,0,69,0,35,0,34,0.432787,0.171875,990,260.345,0.262975,8,6,288.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.294417,0.188542,1086,280.685,0.258458,3,6,288.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,49,0,45,0,44,0.389901,0.183333,1056,276.0,0.261364,2,6,288.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.290943,0.187326,1079,279.795,0.25931,4,6,288.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,55,0,44,0,43,0.412932,0.184201,1061,279.48,0.263412,5,6,288.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,31,0,69,0,33,0,32,0.425864,0.165104,951,255.745,0.268922,9,6,288.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,37,0,40,0.289355,0.188368,1085,279.32,0.257438,3,6,288.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,45,0,44,0.396087,0.181424,1045,276.0,0.264115,2,6,288.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.284597,0.187847,1082,279.885,0.258674,4,6,288.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,27,0,49,0,45,0,44,0.408435,0.184201,1061,280.72,0.264581,3,6,288.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,29,0,69,0,35,0,35,0.424454,0.174826,1007,257.175,0.255387,10,6,288.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,33,0,36,0.288288,0.188715,1087,280.025,0.257613,3,6,288.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,49,0,45,0,43,0.394195,0.181597,1046,276.0,0.263862,2,6,288.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.28797,0.186979,1077,281.235,0.261128,3,6,288.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,23,0,49,0,34,0,37,0.408232,0.180208,1038,275.14,0.265067,3,6,288.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,32,0,77,0,35,0,33,0.427871,0.174132,1003,260.03,0.259252,9,6,288.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,45,0,44,0.290885,0.188542,1086,281.235,0.258964,3,6,288.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),23,0,49,0,45,0,44,0.395605,0.181424,1045,276.0,0.264115,2,6,288.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.28811,0.185417,1068,281.15,0.263249,3,6,288.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,49,0,45,0,44,0.393318,0.184201,1061,278.435,0.262427,4,6,288.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,69,0,31,0,30,0.423647,0.167882,967,261.745,0.270677,11,6,288.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,35,0,36,0.287329,0.185069,1066,280.38,0.263021,3,6,288.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,49,0,45,0,44,0.39126,0.179514,1034,276.0,0.266925,2,6,288.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.287843,0.191319,1102,279.67,0.253784,3,6,288.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,49,0,45,0,44,0.405069,0.189236,1090,281.36,0.258128,2,6,288.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,85,0,35,0,34,0.426658,0.172049,991,256.35,0.258678,9,6,288.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,35,0,38,0.287074,0.190625,1098,279.385,0.254449,3,6,288.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,49,0,45,0,44,0.392683,0.186979,1077,276.0,0.256267,2,6,288.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.288567,0.187847,1082,280.29,0.259048,3,6,288.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,49,0,45,0,43,0.402052,0.186111,1072,278.04,0.259366,3,6,288.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,24,0,89,0,35,0,33,0.427909,0.174826,1007,257.6,0.255809,10,6,288.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,33,0,36,0.289888,0.18941,1091,280.07,0.256709,3,6,288.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,49,0,45,0,42,0.393318,0.18125,1044,276.0,0.264368,2,6,288.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,15,0,49,0,35,0,38,0.295516,0.182465,1051,281.99,0.268306,2,6,288.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,63,0,34,0,37,0.406745,0.183854,1059,280.72,0.26508,3,6,288.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,26,0,75,0,39,0,35,0.436617,0.167535,965,264.12,0.273699,8,6,288.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),20,0,49,0,45,0,44,0.296767,0.181944,1048,280.86,0.267996,3,6,288.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,45,0,43,0.392969,0.176215,1015,276.0,0.271921,2,6,288.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,33,0,36,0.288554,0.186111,1072,280.245,0.261423,3,6,288.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,57,0,45,0,43,0.403049,0.186111,1072,281.36,0.262463,2,6,288.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,69,0,38,0,35,0.440136,0.170833,984,262.165,0.266428,9,6,288.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,33,0,36,0.288554,0.186111,1072,280.245,0.261423,3,6,288.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,49,0,45,0,43,0.391851,0.180208,1038,276.0,0.265896,2,6,288.0
+holdout,90000,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,29,0,93,0,77,0,82,0.557419,0.382292,2202,563.375,0.255847,2,6,576.0
+holdout,90000,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,35,0,97,0,90,0,85,0.635493,0.309549,1783,475.135,0.266481,20,6,576.0
+holdout,90000,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,51,0,121,1,78,0,72,0.619271,0.261285,1505,385.855,0.256382,30,6,576.0
+holdout,90000,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,87,0,85,0.557133,0.380903,2194,561.835,0.256078,2,6,576.0
+holdout,90000,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),35,0,93,0,90,0,88,0.621246,0.313368,1805,474.165,0.262695,13,6,576.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,77,0,83,0.55195,0.373611,2152,559.27,0.259884,3,6,576.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,38,0,93,0,90,0,88,0.620185,0.309028,1780,469.895,0.263986,16,6,576.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,60,0,72,0.602718,0.262674,1513,379.82,0.251038,28,6,576.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,88,0,87,0.554726,0.375694,2164,559.49,0.258544,3,6,576.0
+holdout,90001,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,88,0.620706,0.311285,1793,475.515,0.265206,13,6,576.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,28,0,93,0,69,0,75,0.55766,0.384375,2214,561.215,0.253485,4,6,576.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,97,0,90,0,89,0.646367,0.321181,1850,480.29,0.259616,20,6,576.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,90,0,82,0.607038,0.26684,1537,385.085,0.250543,25,6,576.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),30,0,93,0,77,0,83,0.555189,0.386632,2227,559.64,0.251298,4,6,576.0
+holdout,90002,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,90,0,89,0.620706,0.316493,1823,476.335,0.261292,13,6,576.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,77,0,82,0.552954,0.385417,2220,557.99,0.251347,4,6,576.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,38,0,102,0,90,0,88,0.643089,0.319965,1843,473.785,0.257073,20,6,576.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,71,0,72,0.619061,0.266493,1535,383.045,0.249541,30,6,576.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,87,0,85,0.555856,0.385243,2219,559.42,0.252105,4,6,576.0
+holdout,90003,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,89,0.624886,0.318403,1834,477.085,0.260134,13,6,576.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,35,0,93,0,73,0,78,0.552674,0.374653,2158,559.075,0.259071,4,6,576.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,113,0,90,0,88,0.638821,0.313021,1803,479.49,0.26594,21,6,576.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,55,0,121,1,78,0,74,0.611103,0.256944,1480,381.335,0.257659,28,6,576.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),35,0,93,0,87,0,84,0.558632,0.37691,2171,559.82,0.257863,3,6,576.0
+holdout,90004,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,90,0,89,0.622885,0.313889,1808,476.39,0.26349,13,6,576.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,58,0,83,0.559,0.376389,2168,560.745,0.258646,3,6,576.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,45,0,93,0,90,0,88,0.634115,0.31684,1825,476.25,0.260959,20,6,576.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,53,0,113,0,62,0,62,0.592111,0.264062,1521,371.16,0.244024,24,6,576.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,75,0,80,0.56055,0.378299,2179,561.185,0.257542,3,6,576.0
+holdout,90005,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,89,0.622072,0.311111,1792,474.075,0.264551,13,6,576.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,74,0,80,0.555704,0.377083,2172,564.0,0.259669,1,6,576.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,42,0,102,0,90,0,89,0.637976,0.307292,1770,477.47,0.269757,18,6,576.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,57,0,121,1,70,0,70,0.614291,0.266667,1536,390.355,0.254137,29,6,576.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),35,0,93,0,88,0,85,0.554414,0.376389,2168,562.515,0.259463,2,6,576.0
+holdout,90006,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),42,0,93,0,90,0,89,0.621837,0.313368,1805,479.06,0.265407,15,6,576.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,58,0,81,0.551175,0.376736,2170,560.59,0.258336,3,6,576.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,44,0,113,0,90,0,89,0.638967,0.31875,1836,474.735,0.25857,20,6,576.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,55,0,121,1,73,0,71,0.615447,0.26441,1523,390.255,0.256241,28,6,576.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,77,0,81,0.55444,0.37934,2185,560.215,0.256391,3,6,576.0
+holdout,90007,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,89,0.615885,0.314583,1812,474.03,0.261606,13,6,576.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,74,0,79,0.556059,0.37934,2185,560.415,0.256483,3,6,576.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,44,0,113,0,90,0,88,0.631085,0.322396,1857,475.24,0.255918,17,6,576.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,52,0,121,1,58,0,67,0.610779,0.266667,1536,381.72,0.248516,30,6,576.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,87,0,84,0.556796,0.380382,2191,560.415,0.25578,3,6,576.0
+holdout,90008,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,88,0.618337,0.317708,1830,475.835,0.260019,12,6,576.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,75,0,81,0.556167,0.380903,2194,561.32,0.255843,4,6,576.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,42,0,97,0,90,0,89,0.636103,0.323611,1864,479.43,0.257205,19,6,576.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,53,0,121,1,58,0,79,0.613389,0.271701,1565,387.065,0.247326,29,6,576.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,88,0,85,0.55705,0.383681,2210,560.395,0.253572,3,6,576.0
+holdout,90009,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),35,0,93,0,90,0,89,0.619449,0.315799,1819,474.14,0.26066,13,6,576.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,29,0,93,0,77,0,83,0.55698,0.375521,2163,560.105,0.258948,3,6,576.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,45,0,113,0,90,0,88,0.644487,0.319618,1841,473.65,0.257279,21,6,576.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,57,0,66,0.6121,0.263194,1516,384.78,0.253813,30,6,576.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,88,0,85,0.558575,0.376736,2170,559.49,0.257829,3,6,576.0
+holdout,90010,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,89,0.622605,0.312326,1799,473.92,0.263435,13,6,576.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,77,0,82,0.557514,0.375347,2162,560.875,0.259424,3,6,576.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,101,0,90,0,87,0.627744,0.311285,1793,472.905,0.263751,20,6,576.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,52,0,121,1,70,0,73,0.612671,0.265799,1531,381.445,0.249148,30,6,576.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,87,0,84,0.558397,0.375868,2165,560.81,0.259035,3,6,576.0
+holdout,90011,48,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,88,0.622656,0.308507,1777,474.525,0.267037,14,6,576.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,28,0,30,0.283524,0.156944,904,279.96,0.30969,3,6,288.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,49,0,35,0,33,0.397034,0.170833,984,282.0,0.286585,1,6,288.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,20,0,69,0,45,0,37,0.431618,0.150868,869,256.66,0.295351,9,6,288.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,28,0,30,0.284254,0.156944,904,280.29,0.310055,3,6,288.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,49,0,28,0,28,0.390581,0.16684,961,278.56,0.289865,4,6,288.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,14,0,49,0,30,0,33,0.289075,0.156944,904,282.0,0.311947,1,6,288.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,15,0,55,0,17,0,32,0.372402,0.156597,902,278.015,0.308221,4,6,288.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,17,0,87,0,17,0,17,0.415771,0.14809,853,261.89,0.307022,11,6,288.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),14,0,49,0,30,0,33,0.288135,0.157812,909,281.905,0.310127,2,6,288.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),15,0,49,0,17,0,27,0.359527,0.153125,882,280.105,0.317579,4,6,288.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,30,0,33,0.287887,0.177431,1022,281.575,0.275514,2,6,288.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,63,0,35,0,38,0.406885,0.179688,1035,281.69,0.272164,2,6,288.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,69,0,28,0,25,0.420992,0.165625,954,255.725,0.268056,9,6,288.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,32,0,35,0.288402,0.177431,1022,281.025,0.274976,2,6,288.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,45,0,42,0.398361,0.176389,1016,276.0,0.271654,2,6,288.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,12,0,49,0,32,0,32,0.284013,0.144444,832,279.7,0.336178,4,6,288.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,12,0,55,0,29,0,27,0.348158,0.139236,802,275.57,0.343603,4,6,288.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,25,0,78,0,25,0,19,0.412519,0.136632,787,256.49,0.325909,11,6,288.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),12,0,49,0,27,0,28,0.290155,0.144271,831,280.115,0.337082,3,6,288.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),12,0,49,0,31,0,28,0.355805,0.138889,800,273.82,0.342275,3,6,288.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,15,0,49,0,28,0,26,0.278201,0.142708,822,280.08,0.34073,4,6,288.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,53,0,34,0,32,0.35893,0.139931,806,276.99,0.34366,4,6,288.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,71,0,29,0,23,0.39288,0.12691,731,264.86,0.362326,10,6,288.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,49,0,29,0,29,0.281441,0.140451,809,277.33,0.342806,5,6,288.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,49,0,34,0,34,0.35545,0.141493,815,274.15,0.33638,3,6,288.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,15,0,49,0,27,0,28,0.284299,0.155729,897,281.55,0.31388,2,6,288.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,49,0,37,0,38,0.390885,0.154688,891,279.64,0.31385,4,6,288.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,72,0,32,0,26,0.425387,0.140799,811,263.59,0.325018,9,6,288.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,49,0,32,0,34,0.290943,0.15625,900,281.15,0.312389,3,6,288.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,49,0,32,0,31,0.368953,0.150174,865,276.5,0.319653,3,6,288.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,19,0,49,0,28,0,29,0.278881,0.159549,919,282.0,0.306855,1,6,288.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,49,0,32,0,33,0.379408,0.162674,937,279.29,0.298068,3,6,288.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,35,0,69,0,15,0,33,0.425,0.153993,887,267.09,0.301116,8,6,288.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),19,0,49,0,28,0,29,0.278881,0.159549,919,282.0,0.306855,1,6,288.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,49,0,37,0,38,0.377725,0.158507,913,277.49,0.303932,3,6,288.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,28,0,28,0.277591,0.143924,829,279.78,0.337491,3,6,288.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,13,0,53,0,31,0,33,0.354541,0.143576,827,277.37,0.335393,4,6,288.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,18,0,69,0,4,0,21,0.399276,0.133333,768,264.735,0.344707,9,6,288.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),12,0,49,0,28,0,29,0.268686,0.142708,822,280.125,0.340785,4,6,288.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),12,0,49,0,16,0,23,0.352534,0.139931,806,277.31,0.344057,3,6,288.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,15,0,49,0,26,0,28,0.267835,0.146875,846,278.66,0.329385,4,6,288.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,63,0,23,0,25,0.352833,0.144097,830,279.435,0.336669,4,6,288.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,22,0,83,0,25,0,22,0.39932,0.145486,838,264.435,0.315555,10,6,288.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),13,0,49,0,26,0,28,0.273692,0.148958,858,278.265,0.324318,5,6,288.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),15,0,63,0,26,0,25,0.362024,0.143229,825,277.845,0.336782,3,6,288.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,10,0,49,0,30,0,33,0.29025,0.155035,893,278.5,0.31187,5,6,288.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,49,0,27,0,29,0.39065,0.154167,888,280.72,0.316126,3,6,288.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,85,0,27,0,20,0.423838,0.152083,876,260.2,0.297032,9,6,288.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),8,0,49,0,45,0,44,0.292816,0.156944,904,281.35,0.311228,3,6,288.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),13,0,49,0,35,0,33,0.387182,0.15434,889,278.68,0.313476,2,6,288.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,10,0,49,0,27,0,29,0.281898,0.144097,830,278.595,0.335657,4,6,288.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,12,0,58,0,30,0,29,0.371195,0.147743,851,280.72,0.329871,3,6,288.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,13,0,72,0,12,0,16,0.411045,0.14566,839,267.33,0.318629,7,6,288.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),12,0,49,0,32,0,32,0.290676,0.143056,824,279.885,0.339666,3,6,288.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),12,0,49,0,17,0,30,0.365415,0.143056,824,280.635,0.340576,3,6,288.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,28,0,29,0.284286,0.141319,814,280.75,0.344902,4,6,288.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,23,0,55,0,30,0,29,0.373444,0.145486,838,281.36,0.335752,2,6,288.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,24,0,86,0,6,0,17,0.41229,0.136111,784,264.415,0.337264,10,6,288.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,28,0,29,0.281371,0.140799,811,280.75,0.346178,4,6,288.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),25,0,53,0,27,0,27,0.372536,0.139063,801,280.72,0.350462,3,6,288.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,54,0,77,0.544722,0.316493,1823,562.955,0.308807,4,6,576.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,32,0,105,0,45,0,61,0.588561,0.269444,1552,462.12,0.297758,18,6,576.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,50,0,121,1,40,0,64,0.575451,0.232118,1337,365.325,0.273242,25,6,576.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,54,0,76,0.546875,0.317361,1828,564.0,0.308534,1,6,576.0
+holdout,90000,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),32,0,93,0,54,0,69,0.58475,0.282639,1628,464.455,0.285292,17,6,576.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,25,0,93,0,52,0,73,0.543991,0.314236,1810,561.66,0.310309,3,6,576.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,31,0,102,0,31,0,61,0.614628,0.269271,1551,499.425,0.322002,17,6,576.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,32,0,121,1,31,0,44,0.592041,0.24184,1393,396.425,0.284584,29,6,576.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),25,0,93,0,55,0,74,0.539094,0.313194,1804,557.655,0.309121,5,6,576.0
+holdout,90001,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),29,0,93,0,31,0,60,0.595573,0.267361,1540,495.285,0.321614,14,6,576.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,30,0,93,0,55,0,79,0.544576,0.370139,2132,559.47,0.262416,6,6,576.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,111,0,90,0,88,0.643788,0.311979,1797,484.875,0.269825,21,6,576.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,63,0,68,0.600279,0.252604,1455,388.71,0.267155,25,6,576.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),30,0,93,0,55,0,80,0.548558,0.370312,2133,558.03,0.261617,6,6,576.0
+holdout,90002,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,88,0,87,0.611357,0.303646,1749,464.285,0.265457,14,6,576.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,23,0,93,0,51,0,64,0.550127,0.29809,1717,560.755,0.32659,4,6,576.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,23,0,99,0,63,0,64,0.595744,0.263542,1518,493.445,0.325063,18,6,576.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,40,0,121,1,49,0,55,0.599174,0.232813,1341,400.89,0.298949,27,6,576.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),23,0,89,0,53,0,71,0.54859,0.295139,1700,562.225,0.330721,4,6,576.0
+holdout,90003,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),23,0,93,0,81,0,74,0.591775,0.25816,1487,496.525,0.333911,14,6,576.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,31,0,93,0,57,0,63,0.542873,0.286632,1651,562.46,0.340678,3,6,576.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,104,0,65,0,64,0.594893,0.256424,1477,489.07,0.331124,17,6,576.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,55,0,118,0,54,0,57,0.599949,0.228993,1319,425.395,0.322513,24,6,576.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),28,0,93,0,57,0,60,0.539018,0.280208,1614,559.965,0.346942,4,6,576.0
+holdout,90004,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,75,0,69,0.5871,0.249306,1436,489.275,0.340721,13,6,576.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,27,0,93,0,55,0,69,0.548495,0.311632,1795,563.555,0.313958,3,6,576.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,35,0,97,0,69,0,71,0.625337,0.262153,1510,490.115,0.324579,21,6,576.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,52,0,121,1,61,0,56,0.588783,0.233681,1346,382.885,0.284461,28,6,576.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),27,0,93,0,55,0,66,0.550673,0.311806,1796,561.375,0.31257,3,6,576.0
+holdout,90005,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,73,0,72,0.600495,0.259375,1494,487.96,0.326613,12,6,576.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,37,0,93,0,53,0,60,0.535569,0.311632,1795,563.46,0.313905,2,6,576.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,98,0,71,0,69,0.595649,0.262326,1511,463.41,0.306691,18,6,576.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,61,0,121,1,15,0,60,0.583803,0.23941,1379,375.815,0.272527,28,6,576.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),37,0,93,0,53,0,60,0.528944,0.3125,1800,563.35,0.312972,2,6,576.0
+holdout,90006,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,74,0,76,0.586287,0.269097,1550,476.13,0.307181,14,6,576.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,31,0,93,0,52,0,63,0.525445,0.294792,1698,559.23,0.329346,5,6,576.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,25,0,106,0,66,0,61,0.582355,0.247222,1424,491.945,0.345467,17,6,576.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,34,0,121,1,4,0,45,0.57049,0.227431,1310,403.65,0.30813,27,6,576.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),22,0,93,0,55,0,63,0.518623,0.29566,1703,557.915,0.327607,7,6,576.0
+holdout,90007,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,93,0,32,0,52,0.565771,0.247569,1426,482.605,0.338433,17,6,576.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,29,0,93,0,51,0,66,0.523533,0.299653,1726,561.05,0.325058,3,6,576.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,34,0,102,0,56,0,61,0.565314,0.247917,1428,490.44,0.343445,18,6,576.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,37,0,117,0,56,0,56,0.572593,0.224132,1291,398.845,0.308943,24,6,576.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),25,0,93,0,51,0,71,0.53952,0.298785,1721,563.945,0.327684,2,6,576.0
+holdout,90008,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),30,0,94,0,49,0,58,0.581396,0.251215,1447,489.04,0.337968,16,6,576.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,20,0,93,0,81,0,78,0.551575,0.312674,1801,557.525,0.309564,6,6,576.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,30,0,93,0,74,0,75,0.618883,0.26875,1548,487.06,0.314638,17,6,576.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,49,0,121,1,27,0,45,0.568102,0.221354,1275,378.08,0.296533,28,6,576.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,93,0,84,0,83,0.552547,0.316146,1821,558.285,0.306582,5,6,576.0
+holdout,90009,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),25,0,93,0,90,0,83,0.605971,0.266146,1533,484.71,0.316184,15,6,576.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,20,0,93,0,51,0,61,0.53952,0.294965,1699,553.33,0.32568,6,6,576.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,23,0,106,0,49,0,61,0.604287,0.267014,1538,490.075,0.318644,21,6,576.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,27,0,121,1,26,0,42,0.591019,0.234722,1352,399.825,0.295729,33,6,576.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),22,0,93,0,77,0,80,0.547694,0.3,1728,559.885,0.324008,5,6,576.0
+holdout,90010,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),23,0,93,0,28,0,66,0.595687,0.260764,1502,498.88,0.332144,13,6,576.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,57,0,62,0.542556,0.28559,1645,560.29,0.340602,4,6,576.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,103,0,57,0,59,0.601359,0.252778,1456,494.83,0.339856,17,6,576.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,47,0,121,1,6,0,41,0.585772,0.21875,1260,397.665,0.315607,27,6,576.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,55,0,58,0.539285,0.285417,1644,558.785,0.339894,6,6,576.0
+holdout,90011,48,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),47,0,97,0,52,0,60,0.593299,0.248958,1434,491.275,0.342591,16,6,576.0
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,11,0,47,0,36,0,36,0.290936,0.191493,1103,275.407322,0.249689,4,6,284.519653
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,56,0,37,0,38,0.401588,0.188194,1084,277.258396,0.255773,2,6,284.519653
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,24,0,77,0,33,0,30,0.423469,0.169618,977,262.051941,0.268221,6,6,284.519653
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,47,0,35,0,35,0.290454,0.19184,1105,271.130995,0.245367,5,6,284.519653
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,55,0,37,0,37,0.386916,0.1875,1080,275.69528,0.255273,2,6,284.519653
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,16,0,47,0,35,0,37,0.305958,0.190972,1100,283.17809,0.257435,2,6,292.252219
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,16,0,57,0,48,0,43,0.40578,0.188715,1087,284.559157,0.261784,1,6,292.252219
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,21,0,78,0,34,0,33,0.428284,0.175868,1013,260.266603,0.256927,9,6,292.252219
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),16,0,47,0,35,0,37,0.307927,0.190278,1096,283.72809,0.258876,2,6,292.252219
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),16,0,57,0,47,0,41,0.399422,0.187326,1079,282.773357,0.26207,3,6,292.252219
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,15,0,49,0,30,0,33,0.304668,0.194097,1118,280.131619,0.250565,2,6,285.556352
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,21,0,58,0,35,0,37,0.417067,0.193056,1112,277.502119,0.249552,5,6,285.556352
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,26,0,76,0,34,0,34,0.421684,0.177257,1021,264.171825,0.258738,9,6,285.556352
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,49,0,35,0,37,0.3043,0.193924,1117,281.011619,0.251577,2,6,285.556352
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),21,0,53,0,34,0,35,0.400191,0.192188,1107,279.24456,0.252253,4,6,285.556352
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,14,0,46,0,34,0,35,0.28905,0.189931,1094,279.244325,0.255251,2,6,285.421737
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,54,0,33,0,33,0.402388,0.189931,1094,275.915022,0.252208,2,6,285.421737
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,33,0,74,0,35,0,31,0.432501,0.184028,1060,266.046297,0.250987,10,6,285.421737
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),14,0,46,0,43,0,40,0.289907,0.191319,1102,279.165521,0.253326,3,6,285.421737
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,51,0,33,0,33,0.385137,0.190104,1095,275.915022,0.251977,2,6,285.421737
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,17,0,47,0,36,0,38,0.293852,0.188021,1083,273.141886,0.252209,5,6,287.615957
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,59,0,37,0,40,0.405088,0.18559,1069,280.677966,0.262561,4,6,287.615957
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,23,0,77,0,24,0,23,0.43623,0.177083,1020,267.312078,0.262071,9,6,287.615957
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,47,0,37,0,39,0.29443,0.189236,1090,275.456886,0.252713,5,6,287.615957
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,55,0,37,0,38,0.394792,0.1875,1080,280.045181,0.259301,2,6,287.615957
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,17,0,48,0,35,0,37,0.297548,0.191667,1104,279.93608,0.253565,2,6,288.76364
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,53,0,44,0,40,0.396697,0.191667,1104,281.518306,0.254998,1,6,288.76364
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,30,0,75,0,29,0,30,0.428112,0.175694,1012,263.177485,0.260057,9,6,288.76364
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),13,0,48,0,35,0,36,0.300629,0.192708,1110,279.47608,0.25178,2,6,288.76364
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,54,0,38,0,41,0.398545,0.186458,1074,277.848612,0.258704,2,6,288.76364
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,20,0,47,0,35,0,35,0.305342,0.192535,1109,292.558885,0.263804,4,6,299.746046
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,56,0,35,0,35,0.410086,0.188715,1087,289.29905,0.266144,3,6,299.746046
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,34,0,81,0,36,0,32,0.440695,0.173264,998,269.693367,0.270234,12,6,299.746046
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),23,0,47,0,38,0,38,0.307933,0.193924,1117,292.448885,0.261816,4,6,299.746046
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),30,0,56,0,35,0,34,0.409407,0.186111,1072,287.994653,0.268652,4,6,299.746046
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,15,0,46,0,44,0,40,0.292486,0.182639,1052,277.488516,0.263772,1,6,282.82307
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,21,0,57,0,30,0,30,0.378424,0.18125,1044,275.396334,0.26379,3,6,282.82307
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,29,0,70,0,31,0,27,0.420751,0.171875,990,265.024648,0.267702,7,6,282.82307
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,46,0,35,0,35,0.285131,0.181771,1047,273.305378,0.261037,5,6,282.82307
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),21,0,53,0,37,0,39,0.383645,0.182118,1049,275.683217,0.262806,3,6,282.82307
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,14,0,45,0,37,0,39,0.301734,0.187847,1082,279.473656,0.258294,3,6,287.588395
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,14,0,59,0,37,0,40,0.404897,0.189236,1090,282.624516,0.259289,1,6,287.588395
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,23,0,78,0,37,0,34,0.440333,0.178299,1027,265.576168,0.258594,7,6,287.588395
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),14,0,46,0,37,0,39,0.301308,0.188715,1087,279.473656,0.257105,3,6,287.588395
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),14,0,56,0,45,0,43,0.401207,0.191667,1104,282.624516,0.256,1,6,287.588395
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,15,0,48,0,33,0,35,0.295592,0.191493,1103,283.756787,0.257259,3,6,294.273506
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,58,0,33,0,38,0.405539,0.188889,1088,281.947317,0.259143,3,6,294.273506
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,19,0,84,0,23,0,23,0.425203,0.173785,1001,260.05217,0.259792,10,6,294.273506
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,48,0,31,0,33,0.297459,0.192188,1107,283.646787,0.25623,3,6,294.273506
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,52,0,33,0,37,0.393382,0.186806,1076,279.597317,0.259849,3,6,294.273506
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,17,0,51,0,44,0,43,0.314895,0.196007,1129,294.696815,0.261025,4,6,301.240866
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,59,0,47,0,42,0.425718,0.196181,1130,294.839518,0.26092,4,6,301.240866
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,26,0,75,0,38,0,34,0.451905,0.18316,1055,275.223915,0.260876,10,6,301.240866
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),19,0,50,0,44,0,43,0.31525,0.195139,1124,294.084595,0.261641,4,6,301.240866
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,54,0,47,0,41,0.419576,0.19566,1127,294.541483,0.26135,3,6,301.240866
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,17,0,47,0,36,0,38,0.303265,0.193229,1113,281.334363,0.252771,3,6,290.33254
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,63,0,41,0,39,0.404637,0.190451,1097,278.705212,0.254061,3,6,290.33254
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,22,0,81,0,34,0,32,0.434947,0.180382,1039,264.313503,0.254392,8,6,290.33254
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,47,0,36,0,38,0.30484,0.193403,1114,281.819363,0.25298,3,6,290.33254
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,53,0,35,0,36,0.401848,0.186806,1076,277.644178,0.258034,2,6,290.33254
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,23,0,87,0,74,0,73,0.560372,0.377083,2172,550.426989,0.253419,5,6,569.039306
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,34,0,110,0,82,0,79,0.628335,0.312153,1798,473.955016,0.263601,21,6,569.039306
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,50,0,121,1,68,0,58,0.605558,0.255729,1473,374.270864,0.254087,30,6,569.039306
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),27,0,85,0,76,0,75,0.568483,0.378472,2180,551.664422,0.253057,3,6,569.039306
+holdout,90000,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),34,0,104,0,74,0,78,0.628951,0.317361,1828,479.148363,0.262116,17,6,569.039306
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,29,0,88,0,73,0,77,0.601893,0.386285,2225,566.635999,0.254668,3,6,584.504437
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,29,0,117,0,73,0,79,0.646329,0.327083,1884,485.641637,0.257772,22,6,584.504437
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,43,0,121,1,60,0,72,0.598768,0.264931,1526,372.797317,0.244297,28,6,584.504437
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),29,0,89,0,73,0,77,0.605062,0.386111,2224,567.220999,0.255045,3,6,584.504437
+holdout,90001,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),29,0,108,0,91,0,84,0.639768,0.321007,1849,481.3831,0.260348,17,6,584.504437
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,27,0,91,0,69,0,69,0.574682,0.390104,2247,555.925574,0.247408,4,6,571.112704
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,36,0,112,0,67,0,67,0.618096,0.305729,1761,450.10802,0.255598,22,6,571.112704
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,49,0,121,1,55,0,59,0.605469,0.267535,1541,394.551327,0.256036,30,6,571.112704
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),26,0,91,0,72,0,72,0.586414,0.391493,2255,560.932065,0.24875,3,6,571.112704
+holdout,90002,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),36,0,100,0,68,0,69,0.624397,0.316493,1823,467.259276,0.256313,16,6,571.112704
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,28,0,86,0,78,0,77,0.567365,0.390625,2250,555.747576,0.246999,4,6,570.843475
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,44,0,105,0,78,0,77,0.615606,0.312326,1799,460.860294,0.256176,19,6,570.843475
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,60,0,121,1,75,0,68,0.596615,0.259896,1497,373.571761,0.249547,30,6,570.843475
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),28,0,86,0,78,0,77,0.56753,0.390104,2247,556.187576,0.247525,4,6,570.843475
+holdout,90003,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),44,0,101,0,78,0,78,0.608753,0.313021,1803,468.207785,0.259683,16,6,570.843475
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,32,0,88,0,74,0,75,0.575718,0.371528,2140,547.752916,0.255959,5,6,575.231914
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,32,0,118,0,90,0,87,0.651607,0.3125,1800,483.561173,0.268645,21,6,575.231914
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,43,0,121,1,46,0,53,0.600362,0.256597,1478,379.174514,0.256546,28,6,575.231914
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,89,0,77,0,81,0.578836,0.375694,2164,547.830126,0.253156,7,6,575.231914
+holdout,90004,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),32,0,108,0,86,0,82,0.632311,0.319271,1839,483.369078,0.262843,18,6,575.231914
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,33,0,91,0,73,0,79,0.58529,0.378472,2180,561.377159,0.257512,2,6,577.52728
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,111,0,89,0,85,0.65155,0.323437,1863,474.630001,0.254767,19,6,577.52728
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,46,0,121,1,56,0,59,0.616616,0.269097,1550,380.711645,0.24562,31,6,577.52728
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),26,0,91,0,69,0,75,0.591806,0.380035,2189,560.79833,0.256189,3,6,577.52728
+holdout,90005,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,105,0,89,0,85,0.628582,0.311458,1794,464.991638,0.259193,16,6,577.52728
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,40,0,92,0,72,0,77,0.590485,0.386979,2229,584.193476,0.262088,5,6,599.492092
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,47,0,115,0,76,0,81,0.644163,0.318576,1835,494.202695,0.26932,23,6,599.492092
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,70,0,121,1,70,0,66,0.617829,0.265972,1532,386.862772,0.252521,32,6,599.492092
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),43,0,92,0,70,0,75,0.59784,0.388889,2240,583.032161,0.260282,6,6,599.492092
+holdout,90006,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),53,0,107,0,76,0,78,0.638396,0.313715,1807,494.33775,0.273568,17,6,599.492092
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,29,0,88,0,77,0,77,0.566222,0.36684,2113,553.996067,0.262185,4,6,565.646139
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,45,0,114,0,52,0,74,0.634508,0.318403,1834,471.171529,0.256909,22,6,565.646139
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,58,0,121,1,73,0,67,0.610639,0.26875,1548,388.036785,0.25067,26,6,565.646139
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),29,0,88,0,77,0,77,0.565403,0.36875,2124,553.285756,0.260492,5,6,565.646139
+holdout,90007,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),41,0,101,0,89,0,87,0.632101,0.321007,1849,480.826745,0.260047,18,6,565.646139
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,28,0,88,0,78,0,78,0.582616,0.377604,2175,557.951774,0.25653,5,6,575.17679
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,32,0,114,0,73,0,76,0.643928,0.321875,1854,477.204863,0.257392,21,6,575.17679
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,38,0,121,1,64,0,62,0.608537,0.265451,1529,389.809463,0.254944,27,6,575.17679
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),28,0,88,0,78,0,78,0.584877,0.378125,2178,558.611774,0.256479,5,6,575.17679
+holdout,90008,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),28,0,107,0,85,0,82,0.636515,0.319097,1838,478.517514,0.260347,19,6,575.17679
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,27,0,92,0,78,0,81,0.578176,0.38559,2221,569.023574,0.256202,3,6,588.547012
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,47,0,112,0,78,0,86,0.637519,0.329167,1896,478.62262,0.252438,20,6,588.547012
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,41,0,121,1,58,0,56,0.5914,0.267014,1538,374.691687,0.243623,31,6,588.547012
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),27,0,92,0,74,0,77,0.585379,0.387326,2231,565.676773,0.253553,5,6,588.547012
+holdout,90009,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,101,0,91,0,87,0.636604,0.319271,1839,482.853899,0.262563,19,6,588.547012
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,33,0,99,0,85,0,82,0.616546,0.399826,2303,591.494107,0.256836,2,6,602.481733
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,41,0,112,0,97,0,94,0.652382,0.334549,1927,479.873552,0.249026,21,6,602.481733
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,50,0,121,1,72,0,80,0.625635,0.279687,1611,391.010357,0.242713,29,6,602.481733
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),36,0,97,0,82,0,81,0.620243,0.403819,2326,590.304107,0.253785,2,6,602.481733
+holdout,90010,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),36,0,105,0,97,0,93,0.645065,0.331076,1907,489.846609,0.256868,15,6,602.481733
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,30,0,89,0,85,0,82,0.581853,0.387674,2233,560.638826,0.25107,4,6,580.665081
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,30,0,113,0,77,0,78,0.635067,0.31684,1825,474.087255,0.259774,19,6,580.665081
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,44,0,121,1,73,0,68,0.60484,0.267014,1538,379.915317,0.247019,32,6,580.665081
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),30,0,89,0,85,0,82,0.585067,0.386458,2226,562.333935,0.252621,3,6,580.665081
+holdout,90011,48,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),30,0,100,0,70,0,72,0.627395,0.311806,1796,465.48144,0.259177,14,6,580.665081
+holdout,90000,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.31795,0.182562,1183,315.45,0.266653,3,6,324.0
+holdout,90000,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,50,0,45,0,43,0.460156,0.181173,1174,317.31,0.270281,3,6,324.0
+holdout,90000,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,73,0,45,0,36,0.478779,0.164506,1066,288.38,0.270525,10,6,324.0
+holdout,90000,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.321392,0.188735,1223,315.63,0.258078,3,6,324.0
+holdout,90000,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,49,0,45,0,42,0.438288,0.180093,1167,312.0,0.267352,2,6,324.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.318445,0.181173,1174,315.18,0.268467,4,6,324.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,55,0,45,0,40,0.459604,0.181481,1176,314.3,0.267262,4,6,324.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,26,0,89,0,39,0,35,0.487856,0.16929,1097,293.185,0.267261,11,6,324.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,45,0,44,0.32002,0.179938,1166,315.765,0.27081,3,6,324.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,45,0,43,0.438186,0.172222,1116,311.81,0.2794,3,6,324.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,13,0,49,0,45,0,44,0.316692,0.185185,1200,316.11,0.263425,3,6,324.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,50,0,45,0,43,0.447275,0.178704,1158,314.52,0.271606,3,6,324.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,89,0,45,0,39,0.487538,0.168364,1091,294.51,0.269945,10,6,324.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.323704,0.18179,1178,316.62,0.268778,3,6,324.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,45,0,43,0.440333,0.17608,1141,312.0,0.273444,2,6,324.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.315536,0.179167,1161,315.95,0.272136,4,6,324.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,63,0,45,0,42,0.461833,0.181019,1173,316.72,0.270009,3,6,324.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,76,0,43,0,30,0.490257,0.163735,1061,286.185,0.269731,10,6,324.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.327382,0.181173,1174,316.685,0.269749,3,6,324.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,49,0,45,0,43,0.437894,0.174691,1132,312.0,0.275618,2,6,324.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,19,0,49,0,45,0,44,0.322428,0.18071,1171,316.22,0.270043,3,6,324.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,49,0,44,0,42,0.455837,0.183642,1190,316.67,0.266109,4,6,324.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,31,0,69,0,43,0,34,0.491108,0.166049,1076,290.245,0.269744,10,6,324.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,45,0,44,0.323844,0.184568,1196,315.32,0.263645,3,6,324.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,44,0,43,0.442556,0.176698,1145,312.0,0.272489,2,6,324.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.318693,0.180864,1172,316.025,0.269646,3,6,324.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,49,0,45,0,44,0.450559,0.182716,1184,317.36,0.268041,2,6,324.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,83,0,45,0,34,0.49448,0.173765,1126,302.17,0.268357,12,6,324.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.322637,0.18287,1185,316.025,0.266688,3,6,324.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,49,0,45,0,43,0.44018,0.175154,1135,312.0,0.27489,2,6,324.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.321786,0.181481,1176,316.61,0.269226,4,6,324.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,23,0,49,0,45,0,44,0.466413,0.18179,1178,313.99,0.266545,4,6,324.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,32,0,85,0,44,0,36,0.478779,0.165123,1070,290.22,0.271234,12,6,324.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,45,0,44,0.325375,0.184568,1196,317.235,0.265247,3,6,324.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),23,0,49,0,45,0,44,0.440193,0.176389,1143,312.0,0.272966,2,6,324.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.321106,0.178395,1156,317.15,0.274351,3,6,324.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,53,0,45,0,44,0.466336,0.177932,1153,317.36,0.275247,2,6,324.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,69,0,30,0,32,0.476327,0.158025,1024,292.155,0.285308,9,6,324.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.321818,0.17963,1164,316.38,0.271804,3,6,324.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,49,0,45,0,44,0.438643,0.172068,1115,312.0,0.279821,2,6,324.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.315511,0.183642,1190,315.715,0.265307,3,6,324.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,49,0,45,0,44,0.450083,0.18642,1208,318.0,0.263245,1,6,324.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,69,0,44,0,38,0.478767,0.169907,1101,289.26,0.262725,10,6,324.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,45,0,44,0.321424,0.185494,1202,315.385,0.262384,3,6,324.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,49,0,45,0,44,0.438974,0.179167,1161,312.0,0.268734,2,6,324.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.315111,0.183025,1186,316.695,0.267028,3,6,324.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,53,0,45,0,42,0.430901,0.181019,1173,316.72,0.270009,3,6,324.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,26,0,69,0,31,0,37,0.48172,0.163426,1059,288.135,0.272082,8,6,324.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.324378,0.184105,1193,316.07,0.264937,3,6,324.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,49,0,45,0,43,0.440701,0.177315,1149,312.0,0.27154,2,6,324.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,20,0,49,0,45,0,44,0.328214,0.176543,1144,316.86,0.276976,3,6,324.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,53,0,45,0,42,0.451715,0.175772,1139,316.55,0.277919,3,6,324.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,26,0,87,0,34,0,34,0.47923,0.165895,1075,296.425,0.275744,12,6,324.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),20,0,49,0,45,0,44,0.331117,0.176235,1142,316.86,0.277461,3,6,324.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,45,0,42,0.438472,0.169599,1099,311.855,0.283763,3,6,324.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,6.0,reactive_aco,Reactive ACO,18,0,49,0,45,0,44,0.323488,0.180093,1167,317.345,0.271932,3,6,324.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,49,0,45,0,44,0.440415,0.178086,1154,314.68,0.272686,2,6,324.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,69,0,45,0,34,0.482603,0.161728,1048,294.245,0.280768,10,6,324.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),18,0,49,0,45,0,44,0.321799,0.183333,1188,316.245,0.266199,3,6,324.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,49,0,45,0,43,0.439386,0.174846,1133,312.0,0.275375,2,6,324.0
+holdout,90000,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,88,0,87,0.615396,0.367593,2382,633.045,0.265762,5,6,648.0
+holdout,90000,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,35,0,95,0,90,0,88,0.707444,0.313426,2031,540.535,0.266142,18,6,648.0
+holdout,90000,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,51,0,121,1,89,0,65,0.677236,0.250154,1621,430.645,0.265666,32,6,648.0
+holdout,90000,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,88,0,87,0.618413,0.369136,2392,633.835,0.264981,2,6,648.0
+holdout,90000,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),35,0,93,0,90,0,89,0.685677,0.30679,1988,536.845,0.270043,14,6,648.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,30,0,93,0,89,0,88,0.612862,0.363426,2355,632.105,0.26841,3,6,648.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,38,0,102,0,90,0,87,0.718877,0.315123,2042,546.07,0.267419,22,6,648.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,90,0,74,0.674276,0.259722,1683,428.3,0.254486,31,6,648.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,90,0,89,0.616286,0.366358,2374,631.49,0.266003,3,6,648.0
+holdout,90001,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,87,0.686814,0.303241,1965,538.195,0.273891,14,6,648.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,29,0,93,0,88,0,87,0.6133,0.374383,2426,633.425,0.261099,4,6,648.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,111,0,90,0,88,0.717759,0.315586,2045,551.135,0.269504,23,6,648.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,90,0,78,0.670763,0.259877,1684,424.13,0.251859,31,6,648.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),30,0,93,0,90,0,89,0.61755,0.375926,2436,631.64,0.259294,4,6,648.0
+holdout,90002,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,90,0,88,0.684654,0.309414,2005,539.015,0.268835,14,6,648.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,88,0,87,0.6117,0.370525,2401,631.31,0.262936,4,6,648.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,44,0,102,0,90,0,88,0.714291,0.313889,2034,536.17,0.263604,20,6,648.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,88,0,67,0.678379,0.249537,1617,427.51,0.264385,33,6,648.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,90,0,89,0.617416,0.372222,2412,631.42,0.261783,4,6,648.0
+holdout,90003,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,87,0.688631,0.305556,1980,538.485,0.271962,15,6,648.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,37,0,93,0,87,0,86,0.615593,0.367284,2380,632.02,0.265555,3,6,648.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,93,0,90,0,86,0.702611,0.301389,1953,525.58,0.269114,19,6,648.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,55,0,121,1,90,0,69,0.677395,0.250463,1623,428.605,0.264082,35,6,648.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),35,0,93,0,90,0,89,0.620052,0.36929,2393,631.82,0.264028,3,6,648.0
+holdout,90004,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,90,0,89,0.687621,0.30463,1974,539.07,0.273085,14,6,648.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,30,0,93,0,90,0,89,0.627585,0.366667,2376,633.97,0.266822,4,6,648.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,113,0,90,0,89,0.706364,0.303704,1968,542.425,0.275622,22,6,648.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,55,0,121,1,68,0,64,0.670643,0.254475,1649,420.6,0.255064,33,6,648.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,90,0,89,0.62291,0.368364,2387,633.185,0.265264,3,6,648.0
+holdout,90005,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,88,0.686808,0.303086,1964,536.755,0.273297,14,6,648.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,35,0,93,0,88,0,87,0.608257,0.366821,2377,635.36,0.267295,3,6,648.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,42,0,95,0,90,0,88,0.706923,0.300617,1948,526.115,0.27008,22,6,648.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,57,0,121,1,70,0,70,0.680742,0.254012,1646,439.82,0.267205,33,6,648.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),35,0,93,0,88,0,87,0.615695,0.36821,2386,634.515,0.265933,2,6,648.0
+holdout,90006,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),42,0,93,0,90,0,89,0.68266,0.305093,1977,537.975,0.272117,16,6,648.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,30,0,93,0,87,0,86,0.617378,0.366358,2374,634.735,0.267369,2,6,648.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,113,0,90,0,89,0.704306,0.307562,1993,540.03,0.270963,21,6,648.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,55,0,121,1,72,0,66,0.676791,0.256636,1663,437.555,0.263112,32,6,648.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,90,0,89,0.61572,0.368673,2389,632.215,0.264636,3,6,648.0
+holdout,90007,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,89,0.680316,0.30679,1988,536.71,0.269975,14,6,648.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,88,0,87,0.611751,0.368827,2390,632.02,0.264444,3,6,648.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,94,0,90,0,89,0.709642,0.316049,2048,541.15,0.264233,20,6,648.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,52,0,121,1,84,0,78,0.665091,0.262346,1700,430.73,0.253371,29,6,648.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,90,0,89,0.619017,0.369753,2396,632.415,0.263946,3,6,648.0
+holdout,90008,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,88,0.681523,0.311574,2019,538.515,0.266724,13,6,648.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,90,0,89,0.612659,0.372377,2413,631.845,0.26185,3,6,648.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,35,0,111,0,90,0,88,0.707336,0.311111,2016,540.435,0.268073,20,6,648.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,53,0,121,1,31,0,76,0.689901,0.267438,1733,439.05,0.253347,37,6,648.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,90,0,89,0.618331,0.37284,2416,632.395,0.261753,3,6,648.0
+holdout,90009,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),35,0,93,0,90,0,89,0.684642,0.308333,1998,536.82,0.268679,14,6,648.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,90,0,89,0.612951,0.361265,2341,631.285,0.269665,4,6,648.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,38,0,94,0,90,0,88,0.707057,0.309568,2006,545.64,0.272004,22,6,648.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,74,0,74,0.667607,0.252469,1636,426.44,0.26066,30,6,648.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,90,0,89,0.619855,0.366667,2376,631.49,0.265779,3,6,648.0
+holdout,90010,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),38,0,93,0,90,0,88,0.687036,0.304321,1972,536.6,0.27211,14,6,648.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,12.0,reactive_aco,Reactive ACO,34,0,93,0,87,0,86,0.617264,0.362037,2346,632.875,0.269768,3,6,648.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,106,0,90,0,85,0.701804,0.308025,1996,531.56,0.266313,19,6,648.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,52,0,121,1,74,0,71,0.664698,0.25108,1627,422.405,0.259622,30,6,648.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,90,0,89,0.619747,0.367438,2381,632.81,0.265775,3,6,648.0
+holdout,90011,54,nominal,original_pdr,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,90,0,87,0.688612,0.302469,1960,537.205,0.274084,15,6,648.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,32,0,33,0.314539,0.155401,1007,316.29,0.314091,3,6,324.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,53,0,37,0,37,0.446462,0.158951,1030,314.78,0.305612,4,6,324.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,18,0,69,0,18,0,29,0.483435,0.156173,1012,308.025,0.304373,13,6,324.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,32,0,33,0.314202,0.154167,999,316.29,0.316607,3,6,324.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,49,0,32,0,33,0.429237,0.155864,1010,313.9,0.310792,5,6,324.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,14,0,49,0,33,0,36,0.322504,0.156019,1011,318.0,0.31454,1,6,324.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,15,0,51,0,37,0,36,0.431117,0.154784,1003,314.945,0.314003,6,6,324.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,17,0,73,0,23,0,22,0.467886,0.155556,1008,297.16,0.294802,10,6,324.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),14,0,49,0,45,0,40,0.322955,0.156173,1012,317.905,0.314135,2,6,324.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),15,0,49,0,36,0,33,0.410353,0.149228,967,315.465,0.326231,5,6,324.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,45,0,44,0.317785,0.170216,1103,316.685,0.287112,3,6,324.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,63,0,45,0,41,0.441463,0.171296,1110,313.96,0.282847,5,6,324.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,82,0,36,0,33,0.480494,0.16358,1060,295.925,0.279175,11,6,324.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.318845,0.171605,1112,317.025,0.285094,2,6,324.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,49,0,45,0,41,0.444582,0.16929,1097,311.97,0.284385,3,6,324.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,15,0,49,0,29,0,31,0.311839,0.139198,902,316.41,0.350787,2,6,324.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,49,0,29,0,27,0.409807,0.141358,916,312.505,0.341163,5,6,324.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,17,0,75,0,10,0,20,0.464869,0.140741,912,300.64,0.329649,9,6,324.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),12,0,49,0,28,0,29,0.319188,0.139506,904,316.115,0.349685,3,6,324.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),12,0,49,0,35,0,34,0.395008,0.135031,875,309.38,0.353577,3,6,324.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,19,0,49,0,27,0,27,0.316482,0.139969,907,314.54,0.346792,4,6,324.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,49,0,35,0,32,0.413764,0.141358,916,311.42,0.339978,4,6,324.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,70,0,25,0,21,0.453487,0.12716,824,297.95,0.36159,7,6,324.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,49,0,31,0,31,0.315498,0.140278,909,312.67,0.343971,5,6,324.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),15,0,49,0,35,0,34,0.398266,0.138272,896,310.85,0.346931,3,6,324.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,15,0,49,0,35,0,36,0.318528,0.153704,996,316.705,0.317977,3,6,324.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,49,0,44,0,36,0.430774,0.15216,986,313.61,0.318063,5,6,324.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,27,0,89,0,31,0,23,0.463745,0.140895,913,289.685,0.317289,10,6,324.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,49,0,35,0,37,0.322377,0.154321,1000,317.15,0.31715,3,6,324.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,49,0,35,0,34,0.410252,0.148302,961,309.18,0.321727,4,6,324.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,19,0,49,0,28,0,30,0.313993,0.160648,1041,318.0,0.305476,1,6,324.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,49,0,36,0,35,0.428392,0.154938,1004,317.05,0.315787,3,6,324.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,20,0,69,0,35,0,32,0.461719,0.153704,996,299.56,0.300763,10,6,324.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),19,0,49,0,28,0,30,0.31337,0.158796,1029,318.0,0.309038,1,6,324.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,49,0,36,0,38,0.414361,0.152469,988,310.81,0.314585,3,6,324.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,12,0,49,0,29,0,29,0.297777,0.138272,896,316.34,0.353058,2,6,324.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,12,0,58,0,31,0,27,0.410321,0.141049,914,316.69,0.346488,3,6,324.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,18,0,69,0,4,0,21,0.46532,0.13179,854,305.095,0.357254,11,6,324.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),12,0,49,0,29,0,29,0.295846,0.137191,889,315.905,0.355349,4,6,324.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),12,0,49,0,30,0,27,0.405348,0.135031,875,313.97,0.358823,3,6,324.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,15,0,49,0,28,0,30,0.303265,0.145988,946,314.22,0.332156,4,6,324.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,15,0,55,0,32,0,28,0.426531,0.149383,968,313.99,0.32437,4,6,324.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,22,0,72,0,26,0,22,0.440708,0.142284,922,297.205,0.322348,12,6,324.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),13,0,49,0,26,0,28,0.30961,0.146759,951,314.265,0.330457,5,6,324.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),15,0,55,0,26,0,23,0.402985,0.139969,907,314.63,0.346891,3,6,324.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,10,0,49,0,45,0,42,0.327617,0.149228,967,316.845,0.327658,3,6,324.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,49,0,36,0,34,0.435937,0.150617,976,317.36,0.325164,2,6,324.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,17,0,69,0,27,0,24,0.477166,0.142901,926,295.26,0.318855,11,6,324.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),8,0,49,0,45,0,44,0.326416,0.15108,979,317.35,0.324157,3,6,324.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),13,0,49,0,36,0,34,0.430526,0.15216,986,314.52,0.318986,3,6,324.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,10,0,49,0,34,0,33,0.32507,0.137191,889,317.85,0.357537,2,6,324.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,11,0,58,0,27,0,29,0.407552,0.141975,920,314.785,0.342158,3,6,324.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,13,0,78,0,15,0,19,0.456129,0.136883,887,293.65,0.33106,12,6,324.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),12,0,49,0,27,0,31,0.32554,0.137654,892,315.885,0.354131,3,6,324.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),12,0,49,0,15,0,30,0.40604,0.137191,889,316.635,0.35617,3,6,324.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,6.0,reactive_aco,Reactive ACO,17,0,49,0,28,0,29,0.312938,0.138272,896,316.43,0.353158,4,6,324.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,58,0,29,0,28,0.425724,0.138117,895,317.24,0.354458,4,6,324.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,6.0,efficiency_aco,Causal Efficiency ACO,19,0,69,0,5,0,15,0.452655,0.132562,859,298.795,0.347841,11,6,324.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,30,0,32,0.314012,0.137654,892,316.75,0.355101,4,6,324.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,49,0,27,0,27,0.413078,0.134568,872,316.72,0.363211,3,6,324.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,57,0,78,0.603036,0.306173,1984,634.62,0.319869,4,6,648.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,32,0,106,0,77,0,73,0.672199,0.269753,1748,534.05,0.305521,24,6,648.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,37,0,121,1,69,0,55,0.640384,0.231019,1497,429.84,0.287134,28,6,648.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,93,0,57,0,80,0.60658,0.309568,2006,636.0,0.317049,1,6,648.0
+holdout,90000,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),32,0,93,0,57,0,74,0.641203,0.273457,1772,529.185,0.298637,17,6,648.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,25,0,93,0,90,0,85,0.609782,0.308951,2002,633.645,0.316506,3,6,648.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,29,0,108,0,90,0,77,0.691273,0.272377,1765,551.425,0.312422,20,6,648.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,37,0,121,1,42,0,48,0.640561,0.233488,1513,436.47,0.28848,34,6,648.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),25,0,93,0,88,0,85,0.603119,0.310648,2013,629.655,0.312794,5,6,648.0
+holdout,90001,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),29,0,93,0,84,0,69,0.657628,0.260031,1685,556.255,0.330122,16,6,648.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,30,0,93,0,90,0,89,0.605799,0.351852,2280,634.82,0.27843,3,6,648.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,106,0,90,0,87,0.69154,0.30108,1951,545.955,0.279833,19,6,648.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,54,0,121,1,74,0,67,0.660531,0.248302,1609,432.3,0.268676,31,6,648.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),30,0,93,0,90,0,89,0.607768,0.356327,2309,630.03,0.272858,6,6,648.0
+holdout,90002,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,90,0,88,0.67378,0.296759,1923,526.965,0.274033,15,6,648.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,29,0,93,0,78,0,72,0.602439,0.286728,1858,631.865,0.340078,6,6,648.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,30,0,106,0,83,0,71,0.680132,0.261574,1695,559.08,0.329841,21,6,648.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,34,0,121,1,10,0,51,0.662456,0.228858,1483,452.13,0.304875,31,6,648.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),23,0,89,0,78,0,75,0.607959,0.288426,1869,634.225,0.339339,4,6,648.0
+holdout,90003,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),23,0,93,0,81,0,72,0.652896,0.249228,1615,555.585,0.344015,14,6,648.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,32,0,93,0,68,0,65,0.597332,0.279321,1810,633.065,0.34976,4,6,648.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,102,0,68,0,62,0.678589,0.256327,1661,556.28,0.334907,21,6,648.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,51,0,121,1,54,0,53,0.652877,0.227932,1477,455.445,0.308358,30,6,648.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),28,0,93,0,68,0,66,0.600749,0.280093,1815,631.965,0.34819,4,6,648.0
+holdout,90004,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),28,0,93,0,69,0,60,0.647326,0.239352,1551,552.15,0.355996,14,6,648.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,27,0,93,0,58,0,79,0.611585,0.308642,2000,635.745,0.317873,2,6,648.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,35,0,100,0,90,0,77,0.684127,0.271296,1758,544.365,0.30965,16,6,648.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,42,0,121,1,37,0,48,0.649466,0.227006,1471,429.905,0.292254,32,6,648.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),27,0,93,0,89,0,83,0.610671,0.307253,1991,633.375,0.318119,3,6,648.0
+holdout,90005,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,93,0,73,0,73,0.662805,0.258796,1677,547.235,0.326318,14,6,648.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,37,0,93,0,69,0,72,0.595535,0.312809,2027,635.9,0.313715,2,6,648.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,93,0,90,0,76,0.656206,0.269599,1747,538.23,0.308088,16,6,648.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,49,0,121,1,47,0,64,0.649911,0.232716,1508,428.48,0.284138,31,6,648.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),37,0,93,0,55,0,70,0.590796,0.31142,2018,635.35,0.314841,2,6,648.0
+holdout,90006,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,93,0,88,0,80,0.642867,0.263735,1709,532.685,0.311694,14,6,648.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,22,0,93,0,57,0,68,0.579643,0.28179,1826,632.96,0.346637,4,6,648.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,22,0,108,0,77,0,64,0.651035,0.242438,1571,553.725,0.352467,21,6,648.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,34,0,121,1,4,0,39,0.636795,0.20679,1340,445.365,0.332362,29,6,648.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),22,0,93,0,57,0,65,0.581142,0.286883,1859,631.605,0.339755,7,6,648.0
+holdout,90007,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,93,0,54,0,57,0.628716,0.236883,1535,543.28,0.353928,20,6,648.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,29,0,88,0,52,0,69,0.583498,0.29213,1893,628.19,0.331849,6,6,648.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,30,0,106,0,67,0,62,0.657292,0.250617,1624,551.87,0.339821,22,6,648.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,37,0,121,1,55,0,50,0.645147,0.22608,1465,442.42,0.301993,29,6,648.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),25,0,93,0,52,0,72,0.602611,0.294753,1910,635.945,0.332955,2,6,648.0
+holdout,90008,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),30,0,94,0,49,0,61,0.644506,0.24784,1606,553.55,0.344676,18,6,648.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,20,0,93,0,81,0,80,0.601067,0.300309,1946,629.845,0.323661,5,6,648.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,31,0,97,0,50,0,75,0.679834,0.261883,1697,558.305,0.328995,20,6,648.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,32,0,121,1,27,0,41,0.654586,0.217593,1410,433.015,0.307103,32,6,648.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,93,0,89,0,87,0.610156,0.303241,1965,630.285,0.320756,5,6,648.0
+holdout,90009,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),25,0,93,0,90,0,82,0.671545,0.261883,1697,548.005,0.322926,16,6,648.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,20,0,93,0,55,0,70,0.602179,0.28287,1833,629.33,0.343333,6,6,648.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,23,0,106,0,78,0,76,0.655666,0.261265,1693,544.075,0.321367,21,6,648.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,27,0,121,1,15,0,42,0.641711,0.218981,1419,448.605,0.316142,31,6,648.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),22,0,93,0,76,0,76,0.607133,0.289198,1874,631.355,0.336902,7,6,648.0
+holdout,90010,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),23,0,93,0,74,0,68,0.658187,0.252469,1636,565.78,0.345831,13,6,648.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,12.0,reactive_aco,Reactive ACO,35,0,93,0,57,0,60,0.598977,0.275617,1786,631.94,0.35383,7,6,648.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,102,0,55,0,60,0.672904,0.245062,1588,562.89,0.354465,18,6,648.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,12.0,efficiency_aco,Causal Efficiency ACO,42,0,121,1,5,0,44,0.646869,0.220525,1429,442.51,0.309664,31,6,648.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),34,0,93,0,56,0,60,0.599035,0.278086,1802,630.785,0.350047,6,6,648.0
+holdout,90011,54,link_stress,link_degradation,uniform_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,95,0,55,0,59,0.654256,0.241667,1566,557.115,0.355757,16,6,648.0
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,15,0,47,0,36,0,37,0.318553,0.180401,1169,307.081889,0.262688,5,6,319.700547
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,58,0,45,0,41,0.452172,0.181636,1177,313.612319,0.266451,1,6,319.700547
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,24,0,81,0,37,0,31,0.468147,0.166667,1080,287.331569,0.266048,10,6,319.700547
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,47,0,46,0,43,0.324047,0.186574,1209,306.311889,0.25336,5,6,319.700547
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,55,0,45,0,40,0.433276,0.179938,1166,310.876174,0.266618,2,6,319.700547
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,16,0,46,0,45,0,42,0.33978,0.189352,1227,321.056768,0.26166,1,6,328.749829
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,16,0,59,0,50,0,46,0.450749,0.18534,1201,319.913792,0.266373,2,6,328.749829
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,21,0,77,0,34,0,34,0.481593,0.17284,1120,303.116268,0.27064,10,6,328.749829
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),16,0,49,0,46,0,43,0.342511,0.187346,1214,320.225701,0.263777,2,6,328.749829
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),16,0,56,0,50,0,43,0.450051,0.181636,1177,319.270967,0.271258,3,6,328.749829
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,12,0,47,0,36,0,39,0.329668,0.188889,1224,312.618421,0.255407,3,6,317.496963
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,21,0,58,0,35,0,35,0.437538,0.182562,1183,310.491789,0.262461,3,6,317.496963
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,29,0,80,0,33,0,34,0.493756,0.181944,1179,301.104156,0.255389,9,6,317.496963
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,49,0,37,0,39,0.335798,0.187346,1214,312.95223,0.257786,2,6,317.496963
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),21,0,51,0,35,0,35,0.441463,0.183333,1188,311.193681,0.261948,3,6,317.496963
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,14,0,46,0,43,0,42,0.316152,0.182253,1181,314.208077,0.266053,3,6,320.509294
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,58,0,46,0,39,0.444836,0.182099,1180,311.563498,0.264037,3,6,320.509294
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,32,0,82,0,33,0,25,0.481796,0.169599,1099,290.103885,0.263971,12,6,320.509294
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),14,0,46,0,43,0,42,0.32023,0.18287,1185,314.253077,0.265192,3,6,320.509294
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),22,0,51,0,42,0,37,0.427312,0.17716,1148,308.322579,0.268574,2,6,320.509294
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,13,0,46,0,46,0,44,0.330932,0.183488,1189,312.222281,0.262592,3,6,322.852034
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,60,0,38,0,41,0.451092,0.1875,1215,314.832182,0.259121,3,6,322.852034
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,23,0,78,0,30,0,27,0.488224,0.172222,1116,301.850019,0.270475,8,6,322.852034
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,48,0,46,0,44,0.332406,0.185648,1203,310.692963,0.258265,5,6,322.852034
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,55,0,38,0,41,0.440111,0.18179,1178,314.681744,0.267132,3,6,322.852034
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,13,0,47,0,44,0,41,0.328195,0.183025,1186,313.027571,0.263936,2,6,322.095131
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,18,0,56,0,42,0,43,0.444277,0.182099,1180,313.732717,0.265875,2,6,322.095131
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,18,0,69,0,47,0,33,0.47669,0.166667,1080,295.075513,0.273218,10,6,322.095131
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),13,0,48,0,44,0,41,0.33374,0.184568,1196,312.807571,0.261545,2,6,322.095131
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),18,0,53,0,42,0,41,0.436966,0.180247,1168,311.180103,0.266421,2,6,322.095131
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,20,0,47,0,42,0,41,0.335855,0.186111,1206,329.28088,0.273036,4,6,335.918041
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,30,0,62,0,36,0,36,0.474384,0.1875,1215,330.355854,0.271898,2,6,335.918041
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,33,0,75,0,35,0,32,0.484426,0.171451,1111,298.97634,0.269106,10,6,335.918041
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),23,0,47,0,42,0,41,0.346259,0.189969,1231,328.62088,0.266954,4,6,335.918041
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),30,0,56,0,37,0,36,0.451747,0.180864,1172,324.166648,0.276593,4,6,335.918041
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,15,0,46,0,44,0,41,0.326474,0.176698,1145,312.153575,0.272623,1,6,317.488129
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,21,0,55,0,48,0,43,0.442753,0.176543,1144,311.704075,0.272469,2,6,317.488129
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,30,0,75,0,30,0,29,0.468185,0.164969,1069,292.927974,0.274021,8,6,317.488129
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,46,0,44,0,40,0.320427,0.176852,1146,307.970437,0.268735,5,6,317.488129
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),21,0,53,0,46,0,42,0.427261,0.175309,1136,310.348276,0.273194,3,6,317.488129
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,14,0,45,0,42,0,40,0.338929,0.18179,1178,318.884799,0.2707,2,6,325.292861
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,14,0,57,0,45,0,42,0.447021,0.188117,1219,319.98308,0.262496,3,6,325.292861
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,23,0,85,0,37,0,32,0.47735,0.17392,1127,294.302401,0.261138,11,6,325.292861
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),14,0,46,0,44,0,43,0.338961,0.184568,1196,317.178122,0.265199,3,6,325.292861
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),14,0,56,0,45,0,42,0.446068,0.180864,1172,315.659524,0.269334,2,6,325.292861
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,15,0,47,0,44,0,42,0.323399,0.185185,1200,317.066847,0.264222,2,6,326.677479
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,20,0,58,0,47,0,39,0.432171,0.182562,1183,314.583846,0.26592,3,6,326.677479
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,28,0,86,0,31,0,33,0.467397,0.16821,1090,286.791837,0.263112,11,6,326.677479
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),15,0,48,0,44,0,43,0.326778,0.185494,1202,316.05076,0.262937,3,6,326.677479
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),20,0,52,0,37,0,39,0.436109,0.182099,1180,312.00129,0.264408,3,6,326.677479
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,19,0,49,0,44,0,43,0.34288,0.187963,1218,329.286779,0.27035,4,6,336.44305
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,19,0,59,0,43,0,43,0.457381,0.183179,1187,329.404452,0.27751,3,6,336.44305
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,26,0,79,0,39,0,33,0.486268,0.171142,1109,306.64766,0.276508,11,6,336.44305
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),19,0,49,0,44,0,43,0.34704,0.188426,1221,329.286779,0.269686,4,6,336.44305
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),19,0,54,0,44,0,40,0.461897,0.185494,1202,329.743667,0.274329,3,6,336.44305
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reactive_aco,Reactive ACO,17,0,47,0,45,0,44,0.339748,0.190586,1235,323.156161,0.261665,3,6,331.669338
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,reserve_joint_aco,Causal Reserve Joint ACO,17,0,58,0,42,0,41,0.436852,0.185031,1199,318.049802,0.265263,3,6,331.669338
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,efficiency_aco,Causal Efficiency ACO,22,0,83,0,34,0,28,0.481549,0.169599,1099,295.66571,0.269032,8,6,331.669338
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,dijkstra_all,Dijkstra All-On (non-ACO),17,0,49,0,45,0,44,0.342721,0.192593,1248,323.156161,0.258939,3,6,331.669338
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,6.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),17,0,53,0,44,0,39,0.451918,0.183025,1186,318.980976,0.268955,2,6,331.669338
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,27,0,89,0,88,0,85,0.623457,0.364352,2361,620.063778,0.262628,5,6,639.401095
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,34,0,113,0,96,0,87,0.707577,0.310494,2012,540.861827,0.268818,23,6,639.401095
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,50,0,121,1,78,0,61,0.662544,0.24784,1606,422.536389,0.263099,32,6,639.401095
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),27,0,85,0,82,0,79,0.631193,0.366667,2376,622.02621,0.261796,3,6,639.401095
+holdout,90000,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),34,0,104,0,91,0,84,0.703601,0.314815,2040,544.092537,0.266712,20,6,639.401095
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,29,0,88,0,86,0,84,0.665828,0.374383,2426,638.135329,0.26304,4,6,657.499658
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,29,0,117,0,91,0,95,0.720859,0.323302,2095,543.942057,0.259638,24,6,657.499658
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,43,0,121,1,85,0,75,0.672809,0.266821,1729,429.200542,0.248236,34,6,657.499658
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),29,0,89,0,86,0,85,0.671773,0.376389,2439,640.21622,0.262491,3,6,657.499658
+holdout,90001,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),29,0,107,0,105,0,97,0.716127,0.319136,2068,544.601314,0.263347,18,6,657.499658
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,20,0,85,0,77,0,77,0.637976,0.377778,2448,626.033276,0.255733,1,6,634.993925
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,36,0,110,0,66,0,70,0.687824,0.300772,1949,519.590094,0.266593,21,6,634.993925
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,49,0,121,1,64,0,61,0.663313,0.260494,1688,422.409809,0.250243,33,6,634.993925
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),26,0,85,0,82,0,81,0.645687,0.376235,2438,624.813287,0.256281,3,6,634.993925
+holdout,90002,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),36,0,99,0,66,0,71,0.686782,0.306944,1989,520.881409,0.261881,17,6,634.993925
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,28,0,85,0,79,0,78,0.623209,0.373302,2419,627.132689,0.259253,4,6,641.018588
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,47,0,107,0,81,0,83,0.705469,0.3125,2025,539.509343,0.266424,24,6,641.018588
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,61,0,121,1,73,0,69,0.673723,0.254784,1651,430.806274,0.260937,37,6,641.018588
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),28,0,86,0,79,0,80,0.626766,0.374537,2427,626.362689,0.258081,4,6,641.018588
+holdout,90003,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),44,0,101,0,85,0,82,0.680431,0.304167,1971,528.724622,0.268252,17,6,641.018588
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,32,0,88,0,86,0,84,0.650241,0.370062,2398,622.15228,0.259446,7,6,645.704068
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,32,0,112,0,78,0,84,0.717867,0.30463,1974,533.965032,0.270499,22,6,645.704068
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,43,0,121,1,65,0,64,0.682209,0.256481,1662,433.860003,0.261047,35,6,645.704068
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),32,0,89,0,87,0,85,0.64974,0.368673,2389,618.30228,0.258812,7,6,645.704068
+holdout,90004,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),32,0,106,0,88,0,82,0.701175,0.309259,2004,543.90562,0.27141,18,6,645.704068
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,26,0,90,0,76,0,81,0.639634,0.363426,2355,628.516312,0.266886,3,6,644.190262
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,37,0,105,0,88,0,79,0.691514,0.297068,1925,526.547627,0.273531,21,6,644.190262
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,48,0,121,1,71,0,65,0.670554,0.258179,1673,418.559455,0.250185,32,6,644.190262
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),26,0,91,0,88,0,84,0.650451,0.367438,2381,627.461312,0.263528,3,6,644.190262
+holdout,90005,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),37,0,105,0,89,0,80,0.696189,0.307407,1992,532.218045,0.267178,18,6,644.190262
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,40,0,92,0,76,0,83,0.653557,0.372068,2411,655.001151,0.271672,6,6,671.836081
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,53,0,115,0,90,0,84,0.720325,0.307562,1993,549.803243,0.275867,24,6,671.836081
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,68,0,121,1,76,0,65,0.676886,0.254321,1648,443.000511,0.268811,35,6,671.836081
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),43,0,92,0,90,0,86,0.66727,0.379938,2462,655.171049,0.266113,7,6,671.836081
+holdout,90006,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),53,0,107,0,90,0,82,0.709991,0.309722,2007,562.676037,0.280357,19,6,671.836081
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,26,0,86,0,77,0,78,0.632266,0.354321,2296,622.180186,0.270984,3,6,634.976257
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,41,0,109,0,89,0,83,0.707793,0.307716,1994,535.812201,0.268712,22,6,634.976257
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,50,0,121,1,69,0,62,0.674111,0.259568,1682,440.282099,0.261761,33,6,634.976257
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),29,0,88,0,84,0,79,0.631079,0.357407,2316,622.615874,0.268832,5,6,634.976257
+holdout,90007,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),41,0,103,0,89,0,84,0.699473,0.312191,2023,545.454986,0.269627,19,6,634.976257
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,28,0,88,0,83,0,82,0.646792,0.36821,2386,632.654952,0.265153,6,6,650.585723
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,28,0,109,0,84,0,86,0.712043,0.3125,2025,537.67371,0.265518,24,6,650.585723
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,38,0,121,1,68,0,68,0.678246,0.261574,1695,439.525181,0.259307,35,6,650.585723
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),28,0,88,0,83,0,82,0.654065,0.369753,2396,633.974952,0.264597,6,6,650.585723
+holdout,90008,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),28,0,107,0,85,0,83,0.708003,0.313117,2029,547.26865,0.269723,20,6,650.585723
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,27,0,90,0,78,0,81,0.629014,0.371914,2410,634.116521,0.263119,3,6,653.354959
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,40,0,110,0,90,0,85,0.705208,0.311265,2017,536.825392,0.26615,22,6,653.354959
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,55,0,121,1,31,0,70,0.657362,0.254938,1652,420.264177,0.254397,30,6,653.354959
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),27,0,90,0,78,0,82,0.640498,0.37284,2416,630.48472,0.260962,5,6,653.354959
+holdout,90009,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),40,0,101,0,90,0,87,0.702992,0.311728,2020,543.910499,0.269263,21,6,653.354959
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,36,0,92,0,86,0,85,0.677541,0.385802,2500,660.708474,0.264283,2,6,672.8861
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,36,0,115,0,92,0,90,0.708753,0.318364,2063,543.412822,0.263409,26,6,672.8861
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,50,0,121,1,74,0,80,0.686439,0.265432,1720,444.344694,0.25834,33,6,672.8861
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),36,0,92,0,86,0,84,0.680151,0.389352,2523,660.708474,0.261874,2,6,672.8861
+holdout,90010,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),36,0,106,0,97,0,92,0.717683,0.325,2106,559.0148,0.265439,19,6,672.8861
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reactive_aco,Reactive ACO,30,0,88,0,83,0,82,0.651937,0.376852,2442,647.657292,0.265216,2,6,663.338677
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,reserve_joint_aco,Causal Reserve Joint ACO,30,0,111,0,85,0,88,0.709661,0.312654,2026,538.155543,0.265625,22,6,663.338677
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,efficiency_aco,Causal Efficiency ACO,44,0,121,1,74,0,72,0.671888,0.258025,1672,424.644182,0.253974,34,6,663.338677
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,dijkstra_all,Dijkstra All-On (non-ACO),30,0,90,0,85,0,84,0.658689,0.380401,2465,645.007531,0.261666,3,6,663.338677
+holdout,90011,54,battery_heterogeneity,original_pdr,heterogeneous_battery,12.0,greedy_dijkstra,Greedy Coverage + Dijkstra (non-ACO),30,0,103,0,78,0,83,0.693699,0.305247,1978,529.391837,0.26764,17,6,663.338677

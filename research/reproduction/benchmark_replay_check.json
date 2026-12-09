@@ -1,0 +1,866 @@
+[
+  {
+    "dataset": "intel48",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 204.97825,
+      "Coverage_pct": 78.049,
+      "Demand_delivery_pct": 58.832499999999996
+    },
+    "expected": {
+      "Energy_mJ": 204.98,
+      "Coverage_pct": 78.05,
+      "Demand_delivery_pct": 58.83
+    },
+    "max_difference": 0.0024999999999977263,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 205.36075,
+      "Coverage_pct": 78.049,
+      "Demand_delivery_pct": 58.8975
+    },
+    "expected": {
+      "Energy_mJ": 205.36,
+      "Coverage_pct": 78.05,
+      "Demand_delivery_pct": 58.9
+    },
+    "max_difference": 0.0024999999999977263,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 205.937,
+      "Coverage_pct": 78.049,
+      "Demand_delivery_pct": 58.96275
+    },
+    "expected": {
+      "Energy_mJ": 205.94,
+      "Coverage_pct": 78.05,
+      "Demand_delivery_pct": 58.96
+    },
+    "max_difference": 0.002999999999985903,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 200.90725,
+      "Coverage_pct": 78.049,
+      "Demand_delivery_pct": 57.18299999999999
+    },
+    "expected": {
+      "Energy_mJ": 200.91,
+      "Coverage_pct": 78.05,
+      "Demand_delivery_pct": 57.18
+    },
+    "max_difference": 0.0029999999999930083,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 201.28975,
+      "Coverage_pct": 78.049,
+      "Demand_delivery_pct": 57.248
+    },
+    "expected": {
+      "Energy_mJ": 201.29,
+      "Coverage_pct": 78.05,
+      "Demand_delivery_pct": 57.25
+    },
+    "max_difference": 0.0020000000000024443,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 201.866,
+      "Coverage_pct": 78.049,
+      "Demand_delivery_pct": 57.313250000000004
+    },
+    "expected": {
+      "Energy_mJ": 201.87,
+      "Coverage_pct": 78.05,
+      "Demand_delivery_pct": 57.31
+    },
+    "max_difference": 0.003999999999990678,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 139.41275000000002,
+      "Coverage_pct": 75.2475,
+      "Demand_delivery_pct": 40.49475
+    },
+    "expected": {
+      "Energy_mJ": 139.41,
+      "Coverage_pct": 75.25,
+      "Demand_delivery_pct": 40.49
+    },
+    "max_difference": 0.004750000000001364,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 142.287,
+      "Coverage_pct": 75.34275,
+      "Demand_delivery_pct": 40.994
+    },
+    "expected": {
+      "Energy_mJ": 142.29,
+      "Coverage_pct": 75.34,
+      "Demand_delivery_pct": 40.99
+    },
+    "max_difference": 0.003999999999997783,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 106.15899999999999,
+      "Coverage_pct": 68.6545,
+      "Demand_delivery_pct": 31.770500000000002
+    },
+    "expected": {
+      "Energy_mJ": 106.16,
+      "Coverage_pct": 68.65,
+      "Demand_delivery_pct": 31.77
+    },
+    "max_difference": 0.004499999999993065,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 134.57825,
+      "Coverage_pct": 75.324,
+      "Demand_delivery_pct": 40.104
+    },
+    "expected": {
+      "Energy_mJ": 134.58,
+      "Coverage_pct": 75.32,
+      "Demand_delivery_pct": 40.1
+    },
+    "max_difference": 0.0040000000000048885,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 136.792,
+      "Coverage_pct": 75.34275,
+      "Demand_delivery_pct": 40.8855
+    },
+    "expected": {
+      "Energy_mJ": 136.79,
+      "Coverage_pct": 75.34,
+      "Demand_delivery_pct": 40.89
+    },
+    "max_difference": 0.0045000000000001705,
+    "match": true
+  },
+  {
+    "dataset": "intel48",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 102.9455,
+      "Coverage_pct": 68.6545,
+      "Demand_delivery_pct": 31.09825
+    },
+    "expected": {
+      "Energy_mJ": 102.95,
+      "Coverage_pct": 68.65,
+      "Demand_delivery_pct": 31.1
+    },
+    "max_difference": 0.004500000000007276,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 229.553,
+      "Coverage_pct": 85.899,
+      "Demand_delivery_pct": 57.426750000000006
+    },
+    "expected": {
+      "Energy_mJ": 229.55,
+      "Coverage_pct": 85.9,
+      "Demand_delivery_pct": 57.43
+    },
+    "max_difference": 0.003249999999994202,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 233.453,
+      "Coverage_pct": 85.899,
+      "Demand_delivery_pct": 57.735
+    },
+    "expected": {
+      "Energy_mJ": 233.45,
+      "Coverage_pct": 85.9,
+      "Demand_delivery_pct": 57.73
+    },
+    "max_difference": 0.005000000000002558,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 232.39425,
+      "Coverage_pct": 85.899,
+      "Demand_delivery_pct": 57.58125
+    },
+    "expected": {
+      "Energy_mJ": 232.39,
+      "Coverage_pct": 85.9,
+      "Demand_delivery_pct": 57.58
+    },
+    "max_difference": 0.004250000000013188,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 221.64724999999999,
+      "Coverage_pct": 85.899,
+      "Demand_delivery_pct": 54.899750000000004
+    },
+    "expected": {
+      "Energy_mJ": 221.65,
+      "Coverage_pct": 85.9,
+      "Demand_delivery_pct": 54.9
+    },
+    "max_difference": 0.0027500000000202363,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 225.54725,
+      "Coverage_pct": 85.899,
+      "Demand_delivery_pct": 55.208499999999994
+    },
+    "expected": {
+      "Energy_mJ": 225.55,
+      "Coverage_pct": 85.9,
+      "Demand_delivery_pct": 55.21
+    },
+    "max_difference": 0.0027500000000202363,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 224.4885,
+      "Coverage_pct": 85.899,
+      "Demand_delivery_pct": 55.05375
+    },
+    "expected": {
+      "Energy_mJ": 224.49,
+      "Coverage_pct": 85.9,
+      "Demand_delivery_pct": 55.05
+    },
+    "max_difference": 0.003750000000003695,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 162.938,
+      "Coverage_pct": 82.77449999999999,
+      "Demand_delivery_pct": 39.54475
+    },
+    "expected": {
+      "Energy_mJ": 162.94,
+      "Coverage_pct": 82.77,
+      "Demand_delivery_pct": 39.54
+    },
+    "max_difference": 0.004750000000001364,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 161.4925,
+      "Coverage_pct": 82.62225,
+      "Demand_delivery_pct": 39.757
+    },
+    "expected": {
+      "Energy_mJ": 161.49,
+      "Coverage_pct": 82.62,
+      "Demand_delivery_pct": 39.76
+    },
+    "max_difference": 0.0030000000000001137,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 117.57325,
+      "Coverage_pct": 75.32425,
+      "Demand_delivery_pct": 31.2695
+    },
+    "expected": {
+      "Energy_mJ": 117.57,
+      "Coverage_pct": 75.32,
+      "Demand_delivery_pct": 31.27
+    },
+    "max_difference": 0.004250000000013188,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 153.174,
+      "Coverage_pct": 82.85074999999999,
+      "Demand_delivery_pct": 39.19775
+    },
+    "expected": {
+      "Energy_mJ": 153.17,
+      "Coverage_pct": 82.85,
+      "Demand_delivery_pct": 39.2
+    },
+    "max_difference": 0.004000000000019099,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 152.784,
+      "Coverage_pct": 82.67925000000001,
+      "Demand_delivery_pct": 40.12325
+    },
+    "expected": {
+      "Energy_mJ": 152.78,
+      "Coverage_pct": 82.68,
+      "Demand_delivery_pct": 40.12
+    },
+    "max_difference": 0.003999999999990678,
+    "match": true
+  },
+  {
+    "dataset": "intel54",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 114.26975,
+      "Coverage_pct": 75.34325,
+      "Demand_delivery_pct": 30.51675
+    },
+    "expected": {
+      "Energy_mJ": 114.27,
+      "Coverage_pct": 75.34,
+      "Demand_delivery_pct": 30.52
+    },
+    "max_difference": 0.0032500000000013074,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 70.968539,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.55384
+    },
+    "expected": {
+      "Energy_mJ": 70.97,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.55
+    },
+    "max_difference": 0.003839999999996735,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 70.799761,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.54789
+    },
+    "expected": {
+      "Energy_mJ": 70.8,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.55
+    },
+    "max_difference": 0.0021100000000018326,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 70.964539,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.55384
+    },
+    "expected": {
+      "Energy_mJ": 70.96,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.55
+    },
+    "max_difference": 0.004539000000008286,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 71.199618,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.24647999999999
+    },
+    "expected": {
+      "Energy_mJ": 71.2,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.25
+    },
+    "max_difference": 0.0035200000000088494,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 71.105773,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.30994
+    },
+    "expected": {
+      "Energy_mJ": 71.11,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.31
+    },
+    "max_difference": 0.004227000000000203,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 71.195618,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.24647999999999
+    },
+    "expected": {
+      "Energy_mJ": 71.2,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.25
+    },
+    "max_difference": 0.004382000000006769,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 70.968539,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.55384
+    },
+    "expected": {
+      "Energy_mJ": 70.97,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.55
+    },
+    "max_difference": 0.003839999999996735,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 70.799761,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.54789
+    },
+    "expected": {
+      "Energy_mJ": 70.8,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.55
+    },
+    "max_difference": 0.0021100000000018326,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 70.964539,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.55384
+    },
+    "expected": {
+      "Energy_mJ": 70.96,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.55
+    },
+    "max_difference": 0.004539000000008286,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 71.199618,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.24647999999999
+    },
+    "expected": {
+      "Energy_mJ": 71.2,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.25
+    },
+    "max_difference": 0.0035200000000088494,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 71.105773,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.30994
+    },
+    "expected": {
+      "Energy_mJ": 71.11,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.31
+    },
+    "max_difference": 0.004227000000000203,
+    "match": true
+  },
+  {
+    "dataset": "syn5",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 71.195618,
+      "Packets_received": 388,
+      "Post_event_coverage_pct": 79.24647999999999
+    },
+    "expected": {
+      "Energy_mJ": 71.2,
+      "Packets_received": 388.0,
+      "Post_event_coverage_pct": 79.25
+    },
+    "max_difference": 0.004382000000006769,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 75.77828,
+      "Packets_received": 482,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 75.78,
+      "Packets_received": 482.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.001720000000005939,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 74.291214,
+      "Packets_received": 472,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 74.29,
+      "Packets_received": 472.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.0012139999999902784,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": false,
+    "hc": false,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 75.77828,
+      "Packets_received": 482,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 75.78,
+      "Packets_received": 482.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.001720000000005939,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 75.579254,
+      "Packets_received": 482,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 75.58,
+      "Packets_received": 482.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.0007459999999923639,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 74.133861,
+      "Packets_received": 472,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 74.13,
+      "Packets_received": 472.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.0038610000000005584,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": false,
+    "hc": true,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 75.579254,
+      "Packets_received": 482,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 75.58,
+      "Packets_received": 482.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.0007459999999923639,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 68.910779,
+      "Packets_received": 450,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 68.91,
+      "Packets_received": 450.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.0007790000000085229,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 68.814759,
+      "Packets_received": 449,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 68.81,
+      "Packets_received": 449.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.004758999999992852,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": true,
+    "hc": false,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 68.910779,
+      "Packets_received": 450,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 68.91,
+      "Packets_received": 450.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.0007790000000085229,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Reactive ACO",
+    "actual": {
+      "Energy_mJ": 68.575436,
+      "Packets_received": 449,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 68.58,
+      "Packets_received": 449.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.004564000000002011,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Causal Reserve Joint ACO",
+    "actual": {
+      "Energy_mJ": 68.479416,
+      "Packets_received": 448,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 68.48,
+      "Packets_received": 448.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.0005840000000034706,
+    "match": true
+  },
+  {
+    "dataset": "syn7",
+    "greedy": true,
+    "hc": true,
+    "algorithm": "Causal Efficiency ACO",
+    "actual": {
+      "Energy_mJ": 68.575436,
+      "Packets_received": 449,
+      "Post_event_coverage_pct": 100.0
+    },
+    "expected": {
+      "Energy_mJ": 68.58,
+      "Packets_received": 449.0,
+      "Post_event_coverage_pct": 100.0
+    },
+    "max_difference": 0.004564000000002011,
+    "match": true
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "version": "V90",
+  "calibration_topologies": 24,
+  "fault_topologies": 18,
+  "harm_topologies": 3,
+  "observed_harm_rate": 0.1666667,
+  "wilson_upper": 0.3058476,
+  "risk_scale": 0.877661,
+  "method": "Synthetic topology-level harm Wilson heuristic only",
+  "caveat": "NOT an out-of-sample probability guarantee or hardware certification"
+}

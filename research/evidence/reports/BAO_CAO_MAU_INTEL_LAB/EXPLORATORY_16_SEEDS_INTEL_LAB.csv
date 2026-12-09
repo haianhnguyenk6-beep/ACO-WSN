@@ -1,0 +1,97 @@
+﻿mote_count,seed,algorithm,connected_coverage_model,sensing_coverage_model,packet_delivery_model,delivered_packets_model,potential_packets,energy_mj_model,pdr_dataset,pdr_sha256
+48,44053,Reactive ACO,0.78049,0.78049,0.59896,690,1152,205.762,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44053,Causal Reserve Joint ACO,0.75381,0.75381,0.42014,484,1152,140.607,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44053,Causal Efficiency ACO,0.67912,0.67912,0.30295,349,1152,102.643,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44054,Reactive ACO,0.78049,0.78049,0.57899,667,1152,207.517,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44054,Causal Reserve Joint ACO,0.75457,0.75457,0.40365,465,1152,143.472,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44054,Causal Efficiency ACO,0.68979,0.68979,0.3151,363,1152,107.109,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44055,Reactive ACO,0.78049,0.78049,0.58594,675,1152,201.522,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44055,Causal Reserve Joint ACO,0.75076,0.75076,0.41059,473,1152,141.352,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44055,Causal Efficiency ACO,0.68293,0.68293,0.3151,363,1152,104.784,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44056,Reactive ACO,0.78049,0.78049,0.58941,679,1152,205.112,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44056,Causal Reserve Joint ACO,0.75457,0.75457,0.40538,467,1152,143.717,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44056,Causal Efficiency ACO,0.68369,0.68369,0.31597,364,1152,104.829,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44057,Reactive ACO,0.78049,0.78049,0.57118,658,1152,205.407,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44057,Causal Reserve Joint ACO,0.75534,0.75534,0.38628,445,1152,141.797,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44057,Causal Efficiency ACO,0.68293,0.68293,0.30556,352,1152,105.529,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44058,Reactive ACO,0.78049,0.78049,0.56944,656,1152,201.287,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44058,Causal Reserve Joint ACO,0.75457,0.75457,0.38976,449,1152,143.372,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44058,Causal Efficiency ACO,0.68598,0.68598,0.29774,343,1152,103.109,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44059,Reactive ACO,0.78049,0.78049,0.58941,679,1152,204.647,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44059,Causal Reserve Joint ACO,0.75457,0.75457,0.39149,451,1152,143.927,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44059,Causal Efficiency ACO,0.68216,0.68216,0.29514,340,1152,98.673,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44060,Reactive ACO,0.78049,0.78049,0.5842,673,1152,202.827,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44060,Causal Reserve Joint ACO,0.75534,0.75534,0.40972,472,1152,142.082,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44060,Causal Efficiency ACO,0.68826,0.68826,0.31076,358,1152,105.799,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44061,Reactive ACO,0.78049,0.78049,0.59896,690,1152,202.197,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44061,Causal Reserve Joint ACO,0.75152,0.75152,0.40451,466,1152,139.166,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44061,Causal Efficiency ACO,0.68293,0.68293,0.3316,382,1152,106.104,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44062,Reactive ACO,0.78049,0.78049,0.57118,658,1152,205.252,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44062,Causal Reserve Joint ACO,0.75381,0.75381,0.40017,461,1152,137.247,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44062,Causal Efficiency ACO,0.68979,0.68979,0.30903,356,1152,105.244,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44063,Reactive ACO,0.78049,0.78049,0.60156,693,1152,209.772,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44063,Causal Reserve Joint ACO,0.75457,0.75457,0.42188,486,1152,144.882,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44063,Causal Efficiency ACO,0.68598,0.68598,0.32899,379,1152,107.209,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44064,Reactive ACO,0.78049,0.78049,0.59635,687,1152,204.697,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44064,Causal Reserve Joint ACO,0.75381,0.75381,0.40885,471,1152,142.502,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44064,Causal Efficiency ACO,0.68216,0.68216,0.3125,360,1152,105.723,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44065,Reactive ACO,0.78049,0.78049,0.57292,660,1152,202.397,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44065,Causal Reserve Joint ACO,0.75,0.75,0.3776,435,1152,138.906,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44065,Causal Efficiency ACO,0.69055,0.69055,0.31858,367,1152,107.405,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44066,Reactive ACO,0.78049,0.78049,0.56858,655,1152,202.017,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44066,Causal Reserve Joint ACO,0.75457,0.75457,0.3967,457,1152,141.562,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44066,Causal Efficiency ACO,0.6875,0.6875,0.30469,351,1152,103.314,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44067,Reactive ACO,0.78049,0.78049,0.57986,668,1152,202.447,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44067,Causal Reserve Joint ACO,0.75076,0.75076,0.40885,471,1152,142.812,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44067,Causal Efficiency ACO,0.68445,0.68445,0.32205,371,1152,106.539,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44068,Reactive ACO,0.78049,0.78049,0.61632,710,1152,209.917,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44068,Causal Reserve Joint ACO,0.75457,0.75457,0.43403,500,1152,146.857,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+48,44068,Causal Efficiency ACO,0.68293,0.68293,0.3125,360,1152,102.208,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44053,Reactive ACO,0.85899,0.85899,0.58256,755,1296,230.153,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44053,Causal Reserve Joint ACO,0.82546,0.82546,0.41281,535,1296,160.261,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44053,Causal Efficiency ACO,0.74924,0.74924,0.31713,411,1296,119.227,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44054,Reactive ACO,0.85899,0.85899,0.56559,733,1296,231.798,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44054,Causal Reserve Joint ACO,0.82622,0.82622,0.39429,511,1296,164.894,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44054,Causal Efficiency ACO,0.75686,0.75686,0.30787,399,1296,118.067,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44055,Reactive ACO,0.85899,0.85899,0.57099,740,1296,227.153,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44055,Causal Reserve Joint ACO,0.82851,0.82851,0.40432,524,1296,166.06,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44055,Causal Efficiency ACO,0.75305,0.75305,0.31867,413,1296,120.081,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44056,Reactive ACO,0.85899,0.85899,0.57793,749,1296,229.108,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44056,Causal Reserve Joint ACO,0.82927,0.82927,0.39352,510,1296,159.911,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44056,Causal Efficiency ACO,0.75305,0.75305,0.3071,398,1296,115.387,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44057,Reactive ACO,0.85899,0.85899,0.55401,718,1296,228.643,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44057,Causal Reserve Joint ACO,0.82774,0.82774,0.38966,505,1296,160.45,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44057,Causal Efficiency ACO,0.74771,0.74771,0.30401,394,1296,114.897,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44058,Reactive ACO,0.85899,0.85899,0.5571,722,1296,226.808,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44058,Causal Reserve Joint ACO,0.82927,0.82927,0.37809,490,1296,157.771,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44058,Causal Efficiency ACO,0.75229,0.75229,0.30015,389,1296,113.277,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44059,Reactive ACO,0.85899,0.85899,0.56559,733,1296,231.488,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44059,Causal Reserve Joint ACO,0.8247,0.8247,0.40586,526,1296,158.162,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44059,Causal Efficiency ACO,0.75381,0.75381,0.30864,400,1296,116.717,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44060,Reactive ACO,0.85899,0.85899,0.56481,732,1296,224.933,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44060,Causal Reserve Joint ACO,0.8247,0.8247,0.38272,496,1296,152.81,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44060,Causal Efficiency ACO,0.75457,0.75457,0.31481,408,1296,117.697,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44061,Reactive ACO,0.85899,0.85899,0.57407,744,1296,230.433,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44061,Causal Reserve Joint ACO,0.82622,0.82622,0.39352,510,1296,158.97,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44061,Causal Efficiency ACO,0.7561,0.7561,0.30633,397,1296,116.427,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44062,Reactive ACO,0.85899,0.85899,0.55633,721,1296,228.313,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44062,Causal Reserve Joint ACO,0.82622,0.82622,0.37731,489,1296,158.191,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44062,Causal Efficiency ACO,0.75686,0.75686,0.29321,380,1296,115.042,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44063,Reactive ACO,0.85899,0.85899,0.57253,742,1296,228.638,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44063,Causal Reserve Joint ACO,0.82774,0.82774,0.39892,517,1296,162.23,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44063,Causal Efficiency ACO,0.75686,0.75686,0.3125,405,1296,118.027,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44064,Reactive ACO,0.85899,0.85899,0.57793,749,1296,232.673,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44064,Causal Reserve Joint ACO,0.82622,0.82622,0.39738,515,1296,162.749,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44064,Causal Efficiency ACO,0.76067,0.76067,0.30401,394,1296,115.517,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44065,Reactive ACO,0.85899,0.85899,0.55324,717,1296,227.358,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44065,Causal Reserve Joint ACO,0.83003,0.83003,0.38889,504,1296,155.766,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44065,Causal Efficiency ACO,0.75686,0.75686,0.29398,381,1296,119.416,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44066,Reactive ACO,0.85899,0.85899,0.5517,715,1296,226.958,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44066,Causal Reserve Joint ACO,0.82698,0.82698,0.3858,500,1296,164.543,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44066,Causal Efficiency ACO,0.75838,0.75838,0.30787,399,1296,121.427,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44067,Reactive ACO,0.85899,0.85899,0.5625,729,1296,227.433,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44067,Causal Reserve Joint ACO,0.82774,0.82774,0.40046,519,1296,160.499,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44067,Causal Efficiency ACO,0.75076,0.75076,0.31096,403,1296,116.852,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44068,Reactive ACO,0.85899,0.85899,0.59182,767,1296,234.568,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44068,Causal Reserve Joint ACO,0.82774,0.82774,0.40818,529,1296,162.615,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e
+54,44068,Causal Efficiency ACO,0.75686,0.75686,0.31404,407,1296,117.187,Intel Lab time-averaged measured PDR; offline 16-bit quantized,25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e

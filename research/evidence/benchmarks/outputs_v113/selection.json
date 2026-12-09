@@ -1,0 +1,25 @@
+{
+  "approved": true,
+  "checks": {
+    "real_joint_route_updates": true,
+    "observed_feedback_wakes": true,
+    "early_reactivation": true,
+    "nontrivial_activation": true,
+    "paired_delivery": true,
+    "paired_joint_service": true,
+    "paired_connected_coverage": true,
+    "coverage_each_cell": true,
+    "mean_connected_coverage": true,
+    "mean_delivered": true,
+    "joint_service": true,
+    "mean_service75": true,
+    "energy_per_packet": true,
+    "total_energy": true,
+    "offered_suppression": true
+  },
+  "selected_policy": "v113_connected_spare_aco",
+  "stage": "Locked before holdout",
+  "note": "Gate unchanged from V105. Holdout never affects selected policy. Synthetic only.",
+  "evaluated_version": "V113",
+  "candidate_metric_prefix": "v110 (legacy compatibility only)"
+}

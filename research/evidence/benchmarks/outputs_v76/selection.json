@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "selected_policy": "v69_reactive_fallback",
+  "checks": {
+    "actual_route_changes": true,
+    "paired_service_guard": false,
+    "paired_delivery_guard": false,
+    "measured_service_improvement": false,
+    "longest_service_streak_guard": true,
+    "service_survival_guard": true,
+    "delivery_guard": true,
+    "energy_vs_v69": true,
+    "energy_vs_v75": true,
+    "connected_guard": false,
+    "sink_guard": true
+  },
+  "stage": "Validation only; SHA-256 sealed before holdout",
+  "warning": "Simulation decision gate, not a field reliability certificate"
+}

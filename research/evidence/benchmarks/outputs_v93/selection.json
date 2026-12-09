@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "checks": {
+    "nontrivial": true,
+    "paired_service": true,
+    "paired_delivery": true,
+    "paired_coverage": true,
+    "coverage_each_cell": true,
+    "joint_service_gain": false,
+    "mean_coverage_gain": true,
+    "mean_delivery": false,
+    "mean_energy": false,
+    "mean_service": true,
+    "connectivity": true
+  },
+  "selected_policy": "v90_previous_in_domain_only",
+  "stage": "Frozen before independent holdout",
+  "explanation": "V90 historical 5x5 selection cannot establish coverage-aware, fixed-area multi-density validation."
+}

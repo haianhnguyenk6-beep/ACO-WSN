@@ -1,0 +1,16 @@
+criterion,passed,rule_source
+real_joint_route_updates,1,V105/V110 unchanged
+observed_feedback_wakes,1,V105/V110 unchanged
+early_reactivation,1,V105/V110 unchanged
+nontrivial_activation,1,V105/V110 unchanged
+paired_delivery,1,V105/V110 unchanged
+paired_joint_service,1,V105/V110 unchanged
+paired_connected_coverage,1,V105/V110 unchanged
+coverage_each_cell,1,V105/V110 unchanged
+mean_connected_coverage,1,V105/V110 unchanged
+mean_delivered,1,V105/V110 unchanged
+joint_service,1,V105/V110 unchanged
+mean_service75,1,V105/V110 unchanged
+energy_per_packet,1,V105/V110 unchanged
+total_energy,1,V105/V110 unchanged
+offered_suppression,1,V105/V110 unchanged

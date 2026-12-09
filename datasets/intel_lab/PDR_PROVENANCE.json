@@ -1,0 +1,14 @@
+{
+  "dataset": "Intel Berkeley Research Lab (2004)",
+  "source_official": "https://db.csail.mit.edu/labdata/connectivity.txt",
+  "source_mirror": "https://github.com/AadishJ/IOT/blob/73706d86ec2abaed141f6773191bcef917f04922/data/real/connectivity.txt",
+  "source_git_blob_sha1": "c27df202b68448db39f06a833efb2ff304b33934",
+  "source_known_irregularity": "Original 2971-line file has one non-data line \"0 31\"; 2970 directed measurement pairs retained, including zero-PDR self links.",
+  "bundled_format": "2970 sender receiver PDR lines, quantized to 16-bit integer/65534, displayed at 10 decimal places",
+  "bundled_pdr_precision": "max absolute error ~0.00000763 from original probability",
+  "source_packed_bytes_sha256": "c91118f796956385a5ff936a6f1ceac9e9e9399a9cdd54f447538b5b39df667c",
+  "bundled_connectivity_sha256": "25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e",
+  "location_source": "https://db.csail.mit.edu/labdata/mote_locs.txt",
+  "readings_34MB": "Bundled separately at data/intel_lab/data.txt.gz; measured voltage records submitted by user and format checked.",
+  "research_warning": "Only positions and time-averaged PDR are measured; coverage, delivery, energy, relay allocation are simulation/model outputs."
+}

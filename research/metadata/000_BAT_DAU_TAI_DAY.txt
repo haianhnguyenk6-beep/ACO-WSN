@@ -1,0 +1,12 @@
+ACO–WSN · BÀI TẬP LỚN · HƯỚNG DẪN MỞ
+==================================
+
+Đây là thư mục mã nguồn CORE/ENGINE, không phải nơi khởi chạy.
+Trở về thư mục gốc ACO_WSN_BAI_TAP_LON_ONE_START và nháy đúp
+START_FOR_ALL.bat. Chương trình sẽ dùng .venv offline và mở dashboard.
+
+Điện áp gốc data/intel_lab/data.txt.gz đã tích hợp vào ZIP. API xem
+điện áp không cần tải Internet. Bộ kết quả được lưu duy nhất trong OUTPUT.
+
+Các script và tài liệu mang tên NCKH là hồ sơ kỹ thuật lịch sử,
+không phải tên báo cáo bài tập lớn hiện tại.

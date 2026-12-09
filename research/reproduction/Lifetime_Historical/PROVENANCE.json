@@ -1,0 +1,8 @@
+{
+  "protocol_sha256": "c18db31f72d4b32557b2c91289f8c5b3f65b7a55a0f9c9669a35f62dff487fdb",
+  "pdr_sha256": "25d51e64a3d4f554e84b282826c95724ca864521697d08d15e2b20a8b49ba16e",
+  "script_sha256": "3bf9f1c3e60642933e4c3217eb698f4260dc7a9187b638c9c4fb74d45625aca9",
+  "measurement_class": "measured location and averaged PDR; all lifetime, coverage and energy outcomes are simulated",
+  "run_mode": "full",
+  "rows": 960
+}

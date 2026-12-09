@@ -1,0 +1,25 @@
+{
+  "study_protocol": "intel_lab_v1_frozen",
+  "title": "Coverage-connectivity-energy tradeoffs of ACO heuristics using Intel Berkeley Lab measured links",
+  "dataset": "Intel Berkeley Research Lab (2004), 54 measured mote locations + directed time-aggregated PDR, bundled 16-bit quantized",
+  "mote_counts": [48, 54],
+  "scenarios": [
+    {"id": "base", "min_pdr": 0.12, "radius_m": 4.0, "rounds": 24},
+    {"id": "link_stress", "min_pdr": 0.22, "radius_m": 4.0, "rounds": 24},
+    {"id": "small_radius", "min_pdr": 0.12, "radius_m": 3.0, "rounds": 24}
+  ],
+  "splits": {
+    "calibration": {"start": 50000, "count": 16, "role": "descriptive diagnostics only"},
+    "validation": {"start": 60000, "count": 32, "role": "pre-specified comparisons, no parameter retuning"},
+    "holdout": {"start": 70000, "count": 48, "role": "final out-of-sample Monte Carlo seeds, not independent field datasets"}
+  },
+  "algorithms": ["reactive_aco", "reserve_joint_aco", "efficiency_aco", "dijkstra_all", "greedy_dijkstra"],
+  "primary_metrics": ["connected_coverage", "delivery_per_potential", "energy_mj"],
+  "secondary_metrics": ["sensing_coverage", "delivery_per_offered", "energy_per_delivery_mj", "active_sensors", "relay_awake"],
+  "comparison_reference": "reactive_aco",
+  "paired_ci": "2500 nonparametric bootstrap replicates over corresponding Monte Carlo seeds; percentile 95%, per scenario and mote count",
+  "classification": "Measured positions and aggregate directed PDR; all outcomes modeled, zero real battery lifetime claims",
+  "energy_model_mj": {"tx_attempt": 0.11, "rx_success": 0.045, "sensing_node_round": 0.018, "relay_awake_round": 0.006},
+  "coverage_model": "41 x 32 m grid, unobstructed discs of assumed sensing radius",
+  "remarks": ["No parameters adapted to validation or holdout outcomes", "Monte Carlo seed splits only: measured links are reused across splits", "48 selected motes 1-48 not a 7x7 physical layout"]
+}

@@ -1,0 +1,182 @@
+{
+  "scope": "Final-package validation and holdout replay on Linux; no retuning; compare frozen seed cases using tolerance 1e-9. Historical Intel voltage omitted explicitly; current voltage input tested separately.",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "platform": "linux"
+  },
+  "synthetic": {
+    "V105_validation": {
+      "replayed": 24,
+      "matching": 24
+    },
+    "V105_holdout": {
+      "replayed": 36,
+      "matching": 36
+    },
+    "V113_validation": {
+      "replayed": 24,
+      "matching": 24
+    },
+    "V113_holdout": {
+      "replayed": 36,
+      "matching": 36
+    }
+  },
+  "intel": {
+    "intel_validation": {
+      "algorithm_rows": 960,
+      "matching_historical": 736,
+      "different": 224
+    },
+    "intel_holdout": {
+      "algorithm_rows": 1440,
+      "matching_historical": 1143,
+      "different": 297
+    },
+    "intel_novoltage_validation": {
+      "algorithm_rows": 960,
+      "matching_historical": 960,
+      "different": 0
+    },
+    "intel_novoltage_holdout": {
+      "algorithm_rows": 1440,
+      "matching_historical": 1440,
+      "different": 0
+    }
+  },
+  "factorial_intel": {
+    "rows": 96,
+    "matching": 96
+  },
+  "windows_powerpoint": "NOT_RUN",
+  "embedded_content_addin_inserted": false,
+  "intel_base48_holdout_means": {
+    "intel": {
+      "reactive_aco": {
+        "connected_coverage": 0.78049,
+        "delivery_per_potential": 0.5814706310416666,
+        "energy_mj": 204.4873125,
+        "active_sensors": 47,
+        "energy_per_delivery_mj": 0.30540326104166665
+      },
+      "reserve_joint_aco": {
+        "connected_coverage": 0.7529995833333333,
+        "delivery_per_potential": 0.4017469610416667,
+        "energy_mj": 141.2845625,
+        "active_sensors": 32.875,
+        "energy_per_delivery_mj": 0.305622584375
+      },
+      "efficiency_aco": {
+        "connected_coverage": 0.6861022916666667,
+        "delivery_per_potential": 0.31226490166666665,
+        "energy_mj": 105.40916666666666,
+        "active_sensors": 24.979166666666668,
+        "energy_per_delivery_mj": 0.293230356875
+      }
+    },
+    "intel_novoltage": {
+      "reactive_aco": {
+        "connected_coverage": 0.78049,
+        "delivery_per_potential": 0.5814706310416666,
+        "energy_mj": 204.4873125,
+        "active_sensors": 47,
+        "energy_per_delivery_mj": 0.30540326104166665
+      },
+      "reserve_joint_aco": {
+        "connected_coverage": 0.75315875,
+        "delivery_per_potential": 0.4029586229166667,
+        "energy_mj": 141.0753125,
+        "active_sensors": 32.895833333333336,
+        "energy_per_delivery_mj": 0.3042422535416667
+      },
+      "efficiency_aco": {
+        "connected_coverage": 0.6847052083333334,
+        "delivery_per_potential": 0.30899160875,
+        "energy_mj": 104.54075,
+        "active_sensors": 24.833333333333332,
+        "energy_per_delivery_mj": 0.2939493691666667
+      }
+    }
+  },
+  "lifetime_historical_replay": {
+    "holdout_rows": 720,
+    "matching": 720
+  },
+  "lifetime": {
+    "corrected_rows": 960,
+    "development_rows": 240,
+    "holdout_rows": 720,
+    "changed_fields": {
+      "joint_service_end_round": 446,
+      "joint_service_rounds": 555,
+      "average_connected_coverage": 960
+    },
+    "protocol_unchanged": true,
+    "slide53": [
+      {
+        "split": "holdout",
+        "motes": 48,
+        "scenario": "nominal",
+        "battery_capacity_mj": 12.0,
+        "algorithm_key": "reactive_aco",
+        "algorithm": "Reactive ACO",
+        "n_seeds": 12,
+        "first_node_dead_round_mean": 32.25,
+        "half_nodes_dead_round_mean": 93.0,
+        "joint_service_end_round_mean": 72.16667,
+        "joint_service_rounds_mean": 80.75,
+        "average_connected_coverage_mean": 0.55544,
+        "average_delivery_per_potential_mean": 0.37847,
+        "delivered_packets_mean": 2180.0,
+        "total_sensor_energy_mj_model_mean": 560.74792,
+        "alive_end_mean": 3.08333,
+        "fnd_censored_count": 0,
+        "hnd_censored_count": 0,
+        "joint_censored_count": 0
+      },
+      {
+        "split": "holdout",
+        "motes": 48,
+        "scenario": "nominal",
+        "battery_capacity_mj": 12.0,
+        "algorithm_key": "reserve_joint_aco",
+        "algorithm": "Causal Reserve Joint ACO",
+        "n_seeds": 12,
+        "first_node_dead_round_mean": 40.83333,
+        "half_nodes_dead_round_mean": 102.83333,
+        "joint_service_end_round_mean": 90.0,
+        "joint_service_rounds_mean": 88.0,
+        "average_connected_coverage_mean": 0.6362,
+        "average_delivery_per_potential_mean": 0.31604,
+        "delivered_packets_mean": 1820.41667,
+        "total_sensor_energy_mj_model_mean": 475.68958,
+        "alive_end_mean": 19.33333,
+        "fnd_censored_count": 0,
+        "hnd_censored_count": 0,
+        "joint_censored_count": 0
+      },
+      {
+        "split": "holdout",
+        "motes": 48,
+        "scenario": "nominal",
+        "battery_capacity_mj": 12.0,
+        "algorithm_key": "efficiency_aco",
+        "algorithm": "Causal Efficiency ACO",
+        "n_seeds": 12,
+        "first_node_dead_round_mean": 53.66667,
+        "half_nodes_dead_round_mean": 120.33333,
+        "joint_service_end_round_mean": 68.75,
+        "joint_service_rounds_mean": 71.66667,
+        "average_connected_coverage_mean": 0.61083,
+        "average_delivery_per_potential_mean": 0.26473,
+        "delivered_packets_mean": 1524.83333,
+        "total_sensor_energy_mj_model_mean": 383.49333,
+        "alive_end_mean": 28.41667,
+        "fnd_censored_count": 0,
+        "hnd_censored_count": 11,
+        "joint_censored_count": 0
+      }
+    ]
+  }
+}
