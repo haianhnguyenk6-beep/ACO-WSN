@@ -21,6 +21,44 @@ REPLAY_REFERENCES = {
 }
 
 
+class BoundedHTTPServer(ThreadingHTTPServer):
+    request_queue_size = 16
+    daemon_threads = True
+
+    def __init__(self, address, handler, tls_context=None, max_workers=8, request_timeout=20):
+        self.tls_context = tls_context
+        self.worker_slots = BoundedSemaphore(max_workers)
+        self.request_timeout = request_timeout
+        super().__init__(address, handler)
+
+    def get_request(self):
+        conn, address = super().get_request()
+        try:
+            conn.settimeout(self.request_timeout)
+            if self.tls_context is not None:
+                conn = self.tls_context.wrap_socket(conn, server_side=True, do_handshake_on_connect=False)
+            return conn, address
+        except Exception:
+            conn.close()
+            raise
+
+    def process_request(self, request, client_address):
+        if not self.worker_slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.worker_slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.worker_slots.release()
+
+
 class ReplayMismatch(ValueError):
     pass
 
@@ -90,6 +128,9 @@ def allowed_api_request(headers, port, use_http):
 
 
 def create_cert():
+    import cryptography
+    if not 49 <= int(cryptography.__version__.split('.')[0]) < 52:
+        raise SystemExit('Embedded setup requires cryptography >=49,<52. Update the local dependency.')
     from cryptography import x509
     from cryptography.x509.oid import NameOID, ExtendedKeyUsageOID
     from cryptography.hazmat.primitives import hashes, serialization
@@ -199,12 +240,12 @@ def serve(lang, use_http=False):
             if use_http:
                 return super().do_GET()
             return self.send_json({'error': 'Not available in add-in'}, 404)
-    http = ThreadingHTTPServer(('127.0.0.1', port), ContentHandler)
+    ctx = None
     if not use_http:
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         ctx.load_cert_chain(CERT / 'localhost.crt', CERT / 'localhost.key')
-        http.socket = ctx.wrap_socket(http.socket, server_side=True)
+    http = BoundedHTTPServer(('127.0.0.1', port), ContentHandler, tls_context=ctx)
     print(f"LIVE {lang} {('http' if use_http else 'https')}://localhost:{port}/addin/", flush=True)
     try:
         http.serve_forever()
