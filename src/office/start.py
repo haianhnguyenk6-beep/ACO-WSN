@@ -125,6 +125,7 @@ def main():
     embedded = a.setup_embedded
     exe = sys.executable
     children = []
+    embedded_ready = False
     try:
         try:
             if embedded:
@@ -141,6 +142,7 @@ def main():
         if embedded:
             try:
                 if trust_local(exe) and start_server(exe, lang, True, children):
+                    embedded_ready = True
                     print('Embedded HTTPS ready. Content Add-in must already be inserted, or insert it once on slide 41.')
                     register_catalog(lang)
                 else:
@@ -153,16 +155,26 @@ def main():
                 if cert.is_file() and (HERE / 'Local_TLS' / 'localhost.crt').is_file() and (HERE / 'Local_TLS' / 'localhost.key').is_file():
                     digest = hashlib.sha256(cert.read_bytes()).hexdigest()
                     if any((hashlib.sha256(raw).hexdigest() == digest for raw, enc, _ in ssl.enum_certificates('ROOT') if enc == 'x509_asn')):
-                        start_server(exe, lang, True, children)
+                        embedded_ready = start_server(exe, lang, True, children)
             except (OSError, RuntimeError, ValueError) as e:
                 print('Embedded unavailable; use browser:', e)
         deck = ROOT / f'Presentation_{lang}.pptx'
+        saved = ROOT / f'Presentation_{lang}_Embedded.pptx'
+        if embedded_ready and saved.is_file():
+            try:
+                from verify_office import verify_pptx
+                if verify_pptx(saved, lang)['structure_verified']:
+                    deck = saved
+                else:
+                    print('Saved Embedded copy has no matching Add-in on slide 41; opening original.')
+            except Exception as e:
+                print('Saved Embedded copy could not be checked; opening original:', e)
         if not deck.exists():
             raise RuntimeError('Presentation missing')
         try:
             os.startfile(str(deck))
         except OSError:
-            os.startfile(str(deck.with_suffix('.pdf')))
+            os.startfile(str(ROOT / f'Presentation_{lang}.pdf'))
         if not http:
             print('Live browser unavailable; open saved results from the slide.')
             os.startfile(str(ROOT / 'Demo' / f'Interactive_{lang}.html'))
