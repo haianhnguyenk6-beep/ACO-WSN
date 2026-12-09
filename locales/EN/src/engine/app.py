@@ -281,7 +281,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({'error': 'Use POST to start the voltage import'}, 405)
             if path in ('/api/intel/experiment', '/api/intel/factorial'):
                 from intel_lab import trials, factorial
-                q = validated_query(url.query, {'seed', 'seeds', 'count', 'pdr', 'radius', 'rounds'} | (set() if path.endswith('/factorial') else {'hc', 'greedy'}))
+                q = validated_query(url.query, {'seed', 'seeds', 'count', 'pdr', 'radius', 'rounds'} | (set() if path.endswith('/factorial') else {'hc', 'greedy', 'voltage_mode'}))
 
                 def param(k, default):
                     return q.get(k, [default])[0]
@@ -291,7 +291,7 @@ class Handler(BaseHTTPRequestHandler):
                 g = param('greedy', 'legacy')
                 if g not in ('legacy', '0', '1'):
                     raise ValueError('Invalid Greedy mode')
-                return self.send_json(trials(**params, hill_climbing=param('hc', '0') == '1', greedy=None if g == 'legacy' else g == '1'))
+                return self.send_json(trials(**params, hill_climbing=param('hc', '0') == '1', greedy=None if g == 'legacy' else g == '1', voltage_mode=param('voltage_mode', 'auto')))
             if path == '/api/research/diagnostics':
                 from validation_diagnostics import get_diagnostics
                 return self.send_json(get_diagnostics())
