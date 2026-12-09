@@ -14,6 +14,12 @@ python tools/build.py --lang both --zip
 
 The last command verifies each edition before publishing its teaching ZIP in `dist/`. Only declared package files are archived; local certificates, virtual environments and build backups are excluded. Unzip a package and run its own `START_FOR_ALL.bat`. `python tools/build.py --lang VI` only materializes files. Close running demos before rebuilding the same edition. Previous builds are retained in `.build/<language>/.previous-*` for recovery; local TLS and the virtual environment are copied to the new build at the same path. A locally edited slide with an inserted Add-in is backed up, not silently carried over; recover it or reinsert the Add-in in the new slide if needed. Keep these backups private and remove them manually when no longer needed.
 
+## Benchmark replay / Tái lập bảng số liệu
+
+On slide 41, select Benchmark replay in the live panel. The server fixes Intel to 48/54 motes, four seeds 44053–44056, 24 rounds, PDR 0.12, radius 4 m and measured voltage. Synthetic uses seed 44053 (5×5) or 61000 (7×7), aggregate_matched / surge / single_relay. The server checks SHA-256 of bundled Intel inputs and the saved reference CSV, computes results from the engine, and compares nine displayed metrics for the selected configuration (within 0.005001 rounding tolerance). A changed input or mismatched result returns HTTP 409 instead of claiming a verified replay. Single run remains exploratory; the older historical Intel protocol without measured voltage is separate. CSV exports record the replay flag, voltage mode and reference SHA-256.
+
+The local Office/browser API rejects cross-origin requests and admits one non-health API operation at a time per server process. This is a local demo guard, not full authentication or a production security guarantee.
+
 ## Source layout / Cấu trúc mã nguồn
 
 | Path | Purpose |
