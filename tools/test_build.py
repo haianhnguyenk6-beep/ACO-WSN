@@ -18,6 +18,7 @@ class BuildLifecycleTests(unittest.TestCase):
             'path_map.json': json.dumps({'FINAL_SUBMISSION': 'OUTPUT/FINAL'}),
             'manifest.json': json.dumps({'sha256_files': {'input.txt': ''}}),
             'deck.pptx': 'original',
+            'catalog.xml': '<manifest />',
             'start.bat': 'echo demo',
         }
         for name, value in files.items():
@@ -27,6 +28,7 @@ class BuildLifecycleTests(unittest.TestCase):
             'Project/CORE/path_map.json': 'path_map.json',
             'Project/OUTPUT/FINAL/DELIVERY_MANIFEST.json': 'manifest.json',
             'Project/Presentation_EN.pptx': 'deck.pptx',
+            'Project/Office_Addin/Catalog/ACO_WSN_EN.xml': 'catalog.xml',
             'START_FOR_ALL.bat': 'start.bat',
         }
         (self.root / 'build_map.json').write_text(json.dumps({'EN': self.mapping}), encoding='utf-8')
@@ -67,6 +69,32 @@ class BuildLifecycleTests(unittest.TestCase):
         with zipfile.ZipFile(self.root / 'dist/ACO_WSN_EN.zip') as z:
             self.assertIsNone(z.testzip())
             self.assertEqual(set(z.namelist()), {f'ACO_WSN_EN/{n}' for n in self.mapping})
+
+    def test_embedded_copy_survives_compatible_code_update(self):
+        destination, _ = build.build('EN')
+        saved = destination / 'Project/Presentation_EN_Embedded.pptx'
+        saved.write_bytes(b'local saved deck fixture')
+        (self.root / 'input.txt').write_text('updated')
+        build.build('EN', ensure=True)
+        self.assertEqual(saved.read_bytes(), b'local saved deck fixture')
+        build.archive('EN', destination)
+        with zipfile.ZipFile(self.root / 'dist/ACO_WSN_EN.zip') as z:
+            self.assertFalse(any(n.endswith('_Embedded.pptx') for n in z.namelist()))
+
+    def test_embedded_copy_backed_up_if_source_or_catalog_changes(self):
+        for changed in ('deck.pptx', 'catalog.xml'):
+            with self.subTest(changed=changed):
+                destination, _ = build.build('EN')
+                saved = destination / 'Project/Presentation_EN_Embedded.pptx'
+                saved.write_bytes(changed.encode())
+                (self.root / changed).write_text('changed source')
+                build.build('EN', ensure=True)
+                self.assertFalse(saved.exists())
+                self.assertTrue(any(
+                    (p / 'Project/Presentation_EN_Embedded.pptx').is_file()
+                    and (p / 'Project/Presentation_EN_Embedded.pptx').read_bytes() == changed.encode()
+                    for p in destination.parent.glob('.previous-*')
+                ))
 
     def test_locked_source_rejected(self):
         destination, _ = build.build('EN')
