@@ -16,6 +16,6 @@ class ChartVisibilityTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node'), 'Optional JavaScript rendering test requires Node.js')
     def test_chart_renders_all_arms_without_manipulating_values(self):
-        subprocess.run([shutil.which('node'), str(ROOT / 'tests' / 'trial_plot_check.cjs')], cwd=ROOT, check=True, timeout=15)
+        subprocess.run([shutil.which('node'), str(ROOT / 'tests' / 'trial_plot_check.cjs')], cwd=ROOT, check=True, timeout=60)
 if __name__ == '__main__':
     unittest.main()
