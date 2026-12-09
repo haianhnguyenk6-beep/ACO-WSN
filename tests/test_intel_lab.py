@@ -133,5 +133,25 @@ class IntelLabTests(unittest.TestCase):
                     self.assertEqual(path[-1][1], 0)
                     self.assertTrue(all(p >= 0.12 for _, _, p in path))
 
+    def test_historical_voltage_mode_does_not_load_log(self):
+        with patch.object(intel_lab, 'day_voltage', side_effect=AssertionError('Unexpected voltage read')):
+            historical = intel_lab.trial(seed=60000, voltage_mode='historical')
+        self.assertFalse(historical['dataset']['voltage_loaded'])
+        self.assertEqual(historical['dataset']['voltage_mode'], 'historical')
+        expected = (202.167, 147.18, 101.804)
+        for key, energy in zip(intel_lab.ALGORITHMS, expected):
+            self.assertAlmostEqual(historical['algorithms'][key]['summary']['total_energy_mj_model'], energy, places=3)
+
+    def test_measured_mode_rejects_missing_voltage_and_invalid_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ('mote_locs.txt', 'connectivity.txt'):
+                (root / name).write_bytes((intel_lab.DATA / name).read_bytes())
+            with patch.object(intel_lab, 'DATA', root):
+                with self.assertRaisesRegex(ValueError, 'Measured voltage unavailable'):
+                    intel_lab.trial(voltage_mode='measured')
+        with self.assertRaisesRegex(ValueError, 'Invalid voltage mode'):
+            intel_lab.trial(voltage_mode='bad')
+
 if __name__ == '__main__':
     unittest.main()
