@@ -57,3 +57,24 @@ The readable source names are mapped back to the existing runtime module names o
 4. Run a real demo with `START_FOR_ALL.bat`, and verify the optional Embedded view on Windows PowerPoint if needed.
 
 GitHub Actions checks both languages on Ubuntu and Windows, including build-lifecycle regression tests. Windows CI does not exercise Microsoft PowerPoint Slide Show. `.build/`, `dist/`, virtual environments and local TLS keys are excluded from Git. This repository is published on GitHub. Review data redistribution rights, paper references, student names in presentations/reports and ownership/licensing of the code. Historical reports are preserved for provenance; the current 57-slide CORRECTED presentation is authoritative for the corrected Lifetime metrics.
+
+## PowerPoint 2016 on Windows
+
+For interactive content on slide 41, select **Slide Show > Set Up Slide Show >
+Browsed by an individual (window)**. Clear **Use Presenter View** and **Loop
+continuously**. On slide 41 only, clear both advance options. Save the separate
+Embedded copy. On the tested Office 2016 MSI installation, full screen could
+display a static preview. Use the browser button if controls do not respond.
+
+Keep both catalog paths registered. If Shared Folder disappears, show only
+the catalog needed for insertion in the menu and restart PowerPoint. The
+saved deck still needs its catalog share and matching HTTPS backend. Never
+distribute Local_TLS. A new extraction needs its own local setup. Place the
+matching Embedded copy next to the original presentation.
+
+Extract the entire ZIP into a writable local NTFS folder. Run START_FOR_ALL.bat
+as the normal user. The engine creates directory junctions inside the extracted
+tree. A restricted sandbox can deny this even when ordinary Windows execution
+works. Check the extraction location and permissions before considering elevation.
+Install the dependencies in requirements-embedded.txt for the Python interpreter
+used by the launcher. Verify Synthetic availability as well as the health endpoint.

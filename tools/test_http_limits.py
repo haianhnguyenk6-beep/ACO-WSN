@@ -75,6 +75,10 @@ class LocalHTTPTests(unittest.TestCase):
             with patch.object(server, 'CERT', cert):
                 server.create_cert()
                 original = (cert / 'localhost.crt').read_bytes()
+                from cryptography import x509
+                from datetime import timedelta
+                leaf = x509.load_pem_x509_certificate(original)
+                self.assertEqual(leaf.not_valid_after_utc - leaf.not_valid_before_utc, timedelta(days=90))
                 server.create_cert()
                 self.assertEqual((cert / 'localhost.crt').read_bytes(), original)
             tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)

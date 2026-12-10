@@ -15,7 +15,16 @@ def ask(text, default=False):
 
 def probe(lang, port, tls=False):
     try:
-        context = ssl.create_default_context() if tls else None
+        context = None
+        if tls:
+            # Both editions use CN=localhost. OpenSSL can choose the other
+            # self-signed leaf when the Windows roots are loaded together.
+            der = (HERE / 'Local_TLS' / 'localhost.cer').read_bytes()
+            if not any(raw == der and enc == 'x509_asn' and
+                       (trust is True or ssl.Purpose.SERVER_AUTH.oid in trust)
+                       for raw, enc, trust in ssl.enum_certificates('ROOT')):
+                return False
+            context = ssl.create_default_context(cadata=der)
         with urlopen(f"{('https' if tls else 'http')}://localhost:{port}/addin/identity.json", context=context, timeout=2) as r:
             d = json.load(r)
         return d.get('application') == 'ACO-WSN-content' and d.get('language') == lang and (d.get('package') == hashlib.sha256(str(ROOT).encode()).hexdigest()) and (d.get('ready') is True)
