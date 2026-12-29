@@ -86,31 +86,27 @@ jobs:
           '@ | Set-Content -Encoding utf8 probe.py
           python probe.py locales/EN/presentations
       - name: Install signed Microsoft Office Deployment Tool and PowerPoint for viewing
-        shell: pwsh
         timeout-minutes: 12
-        shell: powershell
+        shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
           $ProgressPreference='SilentlyContinue'
-          Get-WindowsFeature Server-Media-Foundation | Format-Table
-          if ((Get-WindowsFeature Server-Media-Foundation).InstallState -eq 'Available') {
-            Install-WindowsFeature Server-Media-Foundation | Format-Table
-          }
+          powershell.exe -NoProfile -Command "Get-WindowsFeature Server-Media-Foundation | Format-Table; if ((Get-WindowsFeature Server-Media-Foundation).InstallState -eq 'Available') { Install-WindowsFeature Server-Media-Foundation | Format-Table }"
           Get-ChildItem C:\Windows\System32\mf*.dll | Select-Object Name
           $url=$null
           try {
-            $body=(Invoke-WebRequest -UseBasicParsing 'https://www.microsoft.com/en-us/download/details.aspx?id=49117' -TimeoutSec 45).Content
+            $body=(Invoke-WebRequest 'https://www.microsoft.com/en-us/download/details.aspx?id=49117' -TimeoutSec 45).Content
             $url=[regex]::Match($body,'https://download\.microsoft\.com/download/[^"''<> ]*?officedeploymenttool_[\d\-]+\.exe','IgnoreCase').Value
           } catch {Write-Host 'Download page not available'}
           if(!$url){
             $base='https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/m/Microsoft/OfficeDeploymentTool'
             $entry=Invoke-RestMethod $base | ForEach-Object {$_} | Where-Object type -eq dir | Sort-Object {[version]$_.name} -Descending | Select-Object -First 1
             $manifest=Invoke-RestMethod $entry.url | ForEach-Object {$_} | Where-Object name -like '*.installer.yaml' | Select-Object -First 1
-            $url=[regex]::Match((Invoke-WebRequest -UseBasicParsing $manifest.download_url).Content,'https://download\.microsoft\.com/download/\S+\.exe','IgnoreCase').Value
+            $url=[regex]::Match((Invoke-WebRequest $manifest.download_url).Content,'https://download\.microsoft\.com/download/\S+\.exe','IgnoreCase').Value
           }
           if(!$url -or ([uri]$url).Host -ne 'download.microsoft.com'){throw 'No Microsoft download URL'}
           Write-Host $url
-          Invoke-WebRequest -UseBasicParsing $url -OutFile odt.exe
+          Invoke-WebRequest $url -OutFile odt.exe
           function Verify-Signer($file) {
             $sig=Get-AuthenticodeSignature $file
             if($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Microsoft Corporation'){throw 'Unexpected signature'}
