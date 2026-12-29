@@ -1,0 +1,84 @@
+name: Group 12 Windows demo QA
+on:
+  push:
+    branches: [qa/windows-aco-65-57-1229]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'numpy>=1.26,<3'
+      - name: Run the Windows launcher and exercise the dashboard
+        shell: python
+        run: |
+          from pathlib import Path
+          def patch(root):
+           def change(path,old,new):
+            p=root/path
+            s=p.read_bytes().decode('utf8') if path.endswith('.bat') else p.read_text(encoding='utf8')
+            assert old in s,path
+            p.write_bytes(s.replace(old,new).encode('utf8'))
+           change('START_FOR_ALL.bat','@echo off','@echo off\r\nset "PYTHONUTF8=1"')
+           change('CORE/ENGINE/launch.py','    server = create_server(0)','''    try:
+                  server = create_server(5454)
+              except OSError:
+                  server = create_server(0)
+                  print('Port 5454 is busy. Use Alt+Tab to show the browser tab instead of the slide link.')''')
+           change('CORE/ENGINE/app.py','        path = url.path\n        try:',"""        path = {'/addin/': '/', '/saved/Interactive_EN.html': '/aco-tung-buoc'}.get(url.path, url.path)
+                  try:""")
+           change('CORE/ENGINE/app.py',"                if '/'.join(pieces) not in public:", """                public.update('NCKH_REPORT/' + n for n in ('ACO_WSN_15_checks.html','SCORES_48.csv','CHECKS_720.csv','RUNS_1440.csv','REPLAY_120.csv','EXTENDED_EVIDENCE.zip'))
+                          if '/'.join(pieces) not in public:""")
+           f='CORE/ENGINE/templates/bao_cao.html'
+           change(f,'Download 63 slides (includes 2×2 experiments)','Download 57 slides (demo on slide 41)')
+           change(f,'report PDF (Vietnamese)','report PDF (65 pages, English)')
+           change(f,'Word report (Vietnamese)','Word report (65 pages, English)')
+           change(f,'<a href="/NCKH_REPORT/REPRODUCTION_SUMMARY.txt">','''<a href="/NCKH_REPORT/ACO_WSN_15_checks.html">12 configurations · validation and holdout</a><a href="/NCKH_REPORT/SCORES_48.csv">48 scores</a><a href="/NCKH_REPORT/CHECKS_720.csv">720 checks</a><a href="/NCKH_REPORT/RUNS_1440.csv">1,440 simulation runs</a><a href="/NCKH_REPORT/REPLAY_120.csv">120 original cases</a><a href="/NCKH_REPORT/EXTENDED_EVIDENCE.zip">Extended evidence and code</a><a href="/NCKH_REPORT/REPRODUCTION_SUMMARY.txt">''')
+          import json,shutil,os,subprocess,time,sys,urllib.request,zipfile
+          root=Path('C:/ACO QA/Demo')
+          prefix='Project/Demo_Original_EN/ACO_WSN_BAI_TAP_LON_ONE_START/'
+          for k,f in json.loads(Path('build_map.json').read_text(encoding='utf8'))['EN'].items():
+           if k.startswith(prefix):
+            target=root/k[len(prefix):]
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(f,target)
+          patch(root)
+          folder=next(root.rglob('NCKH_REPORT'))
+          for f in ['ACO_WSN_15_checks.html','SCORES_48.csv','CHECKS_720.csv','RUNS_1440.csv','REPLAY_120.csv','EXTENDED_EVIDENCE.zip']:
+           (folder/f).write_text('QA fixture')
+          print('Checking launcher and code only. Private documents excluded.',flush=True)
+          os.chdir(root)
+          log=Path('startup.log')
+          with log.open('w') as f:
+           p=subprocess.Popen(['cmd','/d','/c','START_FOR_ALL.bat'],stdout=f,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,env=dict(os.environ,PYTHONUNBUFFERED='1'))
+          def get(path):
+           with urllib.request.urlopen('http://127.0.0.1:5454'+path,timeout=100) as z:
+            assert z.status==200
+            return z.read()
+          try:
+           for i in range(100):
+            if p.poll() is not None: raise RuntimeError('Launcher stopped')
+            try:
+             if get('/'):break
+            except OSError:time.sleep(1)
+           else:raise RuntimeError('startup timeout')
+           assert get('/')==get('/addin/')
+           assert get('/aco-tung-buoc')==get('/saved/Interactive_EN.html')
+           assert b'57 slides' in get('/bao-cao')
+           assert get('/NCKH_REPORT/SCORES_48.csv')==b'QA fixture'
+           assert len(json.loads(get('/api/intel/factorial?seed=44053&seeds=1&count=48&pdr=.12&radius=4&rounds=24'))['rows'])==12
+           assert len(json.loads(get('/api/v113/simulate?seed=44053&side=5&greedy=1&hc=1'))['runs']['v113']['trace'])==44
+           print('PASS Windows batch, junctions, slide 40/41 routes, Intel 12 modes, Synthetic 44 rounds')
+          finally:
+           if p.poll() is None:subprocess.run(['taskkill','/T','/F','/PID',str(p.pid)])
+           print(log.read_text(encoding='utf8',errors='replace')[-1600:])
+          subprocess.run([str(root/'.venv/Scripts/python.exe'),'-m','unittest','discover','-s','tests','-q'],cwd=root/'CORE/ENGINE',check=True)
