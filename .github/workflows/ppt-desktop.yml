@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install pywin32 lxml numpy pillow
+      - run: python -m pip install pywin32 lxml numpy pillow pywinauto
       - name: Prepare public test fixture
         shell: pwsh
         run: |
@@ -93,6 +93,14 @@ jobs:
           $dir=New-Item -Type Directory -Path "$env:RUNNER_TEMP\OfficeInstall" -Force
           $proc=Start-Process .\odt.exe -ArgumentList "/quiet /extract:$dir" -Wait -PassThru
           Verify-Signer "$dir\setup.exe"
+          $privacy='HKCU:\Software\Policies\Microsoft\office\16.0\common\privacy'
+          New-Item $privacy -Force | Out-Null
+          foreach($v in 'UserContentDisabled','DownloadContentDisabled','ControllerConnectedServicesEnabled','DisconnectedState'){
+            New-ItemProperty -Path $privacy -Name $v -PropertyType DWord -Value 2 -Force | Out-Null
+          }
+          $telemetry='HKCU:\Software\Policies\Microsoft\office\common\clienttelemetry'
+          New-Item $telemetry -Force | Out-Null
+          New-ItemProperty -Path $telemetry -Name SendTelemetry -PropertyType DWord -Value 3 -Force | Out-Null
           $key='HKLM:\SOFTWARE\Policies\Microsoft\Office\16.0\Common\Licensing'
           New-Item $key -Force | Out-Null
           New-ItemProperty -Path $key -Name ViewerMode -PropertyType DWord -Value 1 -Force | Out-Null
@@ -239,7 +247,31 @@ jobs:
           try:
            deck=app.Presentations.Open(str(Path('QA.pptx').resolve()),-1,0,-1)
           except Exception:traceback.print_exc()
+          def privacy():
+           for i in range(6):
+            w=win32gui.GetForegroundWindow()
+            if not w or win32gui.GetClassName(w)!='NUIDialog':return
+            title=win32gui.GetWindowText(w)
+            if not any(t in title.lower() for t in ('privacy','diagnostic data','optional data','connected experiences','power your experience')):return
+            try:
+             from pywinauto import Desktop
+             wnd=Desktop(backend='uia').window(handle=w)
+             buttons=wnd.descendants(control_type='Button')
+             names=[q.window_text().strip().replace('&','').lower() for q in buttons]
+             print('Privacy options',names[:20])
+             choice=next((names.index(s) for s in ("no, don't send optional data","no, don't send optional data.","don't send optional data","no, don’t send optional data","no thanks","decline optional data","got it","done","next","close") if s in names),None)
+             if choice is not None:buttons[choice].invoke()
+             elif title=='Microsoft respects your privacy':key(w,13)
+             else:return
+            except Exception as exc:
+             print('Privacy notification',repr(exc))
+             if title=='Microsoft respects your privacy':key(w,13)
+             else:return
+            time.sleep(2)
+          
           time.sleep(4)
+          state()
+          privacy()
           state()
           try:print('Read',read(),'slides')
           except Exception as e:print('Viewer COM restriction',repr(e))
@@ -264,7 +296,7 @@ jobs:
            try:return view().Slide.SlideIndex
            except:return -1
           jump(w,39)
-          print('Slide 39 index',index());last=snapshot(w)
+          print('Slide 39 index',index());last=snapshot(w);print('Initial pixel stats',ImageStat.Stat(last).mean if last else [])
           for i in range(4):
            key(w,39);time.sleep(1.6);cur=snapshot(w)
            print('Animation',i+1,'change',diff(last,cur),'index',index());last=cur
@@ -283,6 +315,7 @@ jobs:
             except:pass
           print('Slide 40 elapsed',round(time.monotonic()-start,2),'deltas',samples,'media time',progress,'slide',index())
           state();jump(w,41);print('Slide 41 index',index());hit.clear()
+          print('Button color',snapshot(w,(105,627,130,645)).getpixel((2,2)))
           print('Button click',tap(w,251,637))
           print('Browser requested dashboard',hit.wait(12))
           state()
