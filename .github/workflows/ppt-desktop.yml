@@ -63,26 +63,6 @@ jobs:
               if rel.get('Type','').endswith('/hyperlink'):rel.set('Target','http://127.0.0.1:5454/')
              b=et.tostring(x)
             out.writestr(f,b)
-          # Additional controls for a second playback behavior, plus a text hyperlink.
-          from io import BytesIO
-          z=ZipFile(BytesIO(Path('QA.pptx').read_bytes()))
-          extra={}
-          for i in (40,41):
-           key=f'ppt/slides/slide{i}.xml'
-           rel=f'ppt/slides/_rels/slide{i}.xml.rels'
-           x=et.fromstring(z.read(key))
-           if i==40:
-            x.find('.//{*}hlinkClick').set('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id','')
-            for node in x.findall('.//{*}cond'):node.set('delay','0')
-           else:
-            shape=next(t for t in x.findall('.//{*}sp') if t.find('.//{*}cNvPr').get('id')=='16')
-            from copy import deepcopy
-            for r in shape.findall('.//{*}rPr'):
-             r.append(deepcopy(shape.find('.//{*}hlinkClick')))
-           extra[key.replace(str(i),str(i+2))]=et.tostring(x)
-           extra[rel.replace(str(i),str(i+2))]=z.read(rel)
-          with ZipFile('QA.pptx','w',ZIP_DEFLATED) as o:
-           for f in z.namelist():o.writestr(f,extra.get(f,z.read(f)))
           '@ | Set-Content -Encoding utf8 probe.py
           python probe.py locales/EN/presentations
       - name: Install signed Microsoft Office Deployment Tool and PowerPoint for viewing
@@ -327,7 +307,12 @@ jobs:
            subprocess.Popen([r'C:\Program Files\Microsoft Office\root\Office16\POWERPNT.EXE','/s',str(Path('QA.pptx').resolve())])
            waitfor(lambda:window('screenClass'),10);state()
           w=window('screenClass')
-          if not w:raise RuntimeError('No slideshow desktop detected')
+          if not w:
+           from pywinauto import Desktop
+           for w1,c,t,r in wins():
+            if c in ('NUIDialog','#32770') and 'PowerPoint' in t:
+             print('Dialog', [q.window_text()[:160] for q in Desktop(backend='uia').window(handle=w1).descendants()][:10])
+           raise RuntimeError('No slideshow desktop detected')
           print('PowerPoint slideshow window detected',frame(w))
           def view():return app.SlideShowWindows(1).View
           def index():
@@ -381,9 +366,9 @@ jobs:
            print('Link requested',i,hit.is_set())
            return hit.is_set()
           v=video(40,False)
-          if not v:v=video(42,True)
+          if not v:v=video(40,False)
           linkok=linktest(41)
-          if not linkok and win32gui.GetForegroundWindow()==w:linkok=linktest(43)
+          if not linkok and win32gui.GetForegroundWindow()==w:linkok=linktest(41)
           if not linkok:
            print('Separate OS default-browser control')
            try:os.startfile('http://127.0.0.1:5454/')
