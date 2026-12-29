@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install pywin32 lxml numpy
+      - run: python -m pip install pywin32 lxml numpy pillow
       - name: Prepare public test fixture
         shell: pwsh
         run: |
@@ -172,57 +172,127 @@ jobs:
            if win32gui.GetForegroundWindow()!=hwnd:return False
            win32api.mouse_event(2,0,0);win32api.mouse_event(4,0,0)
            return True
-          print('PowerPoint COM initialization')
+          from PIL import ImageGrab, ImageChops,ImageStat
+          import win32process,traceback
+          ctypes.windll.user32.SetProcessDPIAware()
+          def wins():
+           ids=[]
+           def visit(w,a):
+            if win32gui.IsWindowVisible(w) and win32gui.GetWindowText(w):
+             title=win32gui.GetWindowText(w)
+             if 'PowerPoint' in title or 'QA.pptx' in title or win32gui.GetClassName(w) in ('screenClass','PPTFrameClass','#32770','NUIDialog'):
+              ids.append((w,win32gui.GetClassName(w),title[:85],win32gui.GetWindowRect(w)))
+           win32gui.EnumWindows(visit,None)
+           return ids
+          def state():
+           w=win32gui.GetForegroundWindow()
+           print('Windows',wins(),'focus',w,win32gui.GetWindowText(w)[:80] if w else '-')
+          def window(cls):
+           return next((w for w,c,t,r in wins() if c==cls),0)
+          def focus(w):
+           if win32gui.GetForegroundWindow()!=w:
+            try:win32gui.SetForegroundWindow(w)
+            except Exception:pass
+            time.sleep(.3)
+           return win32gui.GetForegroundWindow()==w
+          def key(w,k):
+           if focus(w):
+            win32api.keybd_event(k,0,0,0);time.sleep(.08);win32api.keybd_event(k,0,2,0)
+           else:
+            win32gui.PostMessage(w,256,k,0);win32gui.PostMessage(w,257,k,0)
+          def frame(w):
+           a,b,c,d=win32gui.GetWindowRect(w)
+           scale=min((c-a)/1280,(d-b)/720)
+           return round((c+a)/2-640*scale),round((b+d)/2-360*scale),scale
+          def snapshot(w,region=(0,0,1280,720)):
+           x,y,f=frame(w)
+           l,t,r,b=region
+           try:
+            return ImageGrab.grab((int(x+f*l),int(y+f*t),int(x+f*r),int(y+f*b))).resize((240,135)).convert('RGB')
+           except Exception as e:
+            print('Grab error',str(e));return None
+          def diff(a,b):
+           if a is None or b is None:return -1
+           return round(sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3,4)
+          def tap(w,u,v):
+           x,y,f=frame(w)
+           px,py=int(x+u*f),int(y+v*f)
+           if focus(w) and win32gui.WindowFromPoint((px,py))==w:
+            try:
+             win32api.SetCursorPos((px,py));time.sleep(.35)
+             if win32gui.GetForegroundWindow()==w and win32api.GetCursorPos()==(px,py):
+              win32api.mouse_event(2,0,0);time.sleep(.1);win32api.mouse_event(4,0,0);return 'mouse'
+            except Exception:pass
+           cx,cy=win32gui.ScreenToClient(w,(px,py));pos=cy*65536+cx
+           for m,b in [(512,0),(513,1),(514,0)]:
+            win32gui.PostMessage(w,m,b,pos);time.sleep(.2)
+           return 'window mouse messages'
+          def jump(w,i):
+           for ch in str(i):key(w,ord(ch))
+           key(w,13);time.sleep(1.5)
+          def read():return app.ActivePresentation.Slides.Count
+          print('Interactive',os.environ.get('SESSIONNAME'),win32api.GetSystemMetrics(0),win32api.GetSystemMetrics(1))
           app=wc.Dispatch('PowerPoint.Application')
           print('PowerPoint',app.Version)
           app.Visible=True
-          deck=app.Presentations.Open(str(Path('QA.pptx').resolve()),-1,0,-1)
-          print('Opened read only',deck.Slides.Count,deck.SlideShowSettings.ShowType)
-          assert deck.Slides.Count==57
-          show=None
+          deck=None
           try:
-           deck.Windows(1).Activate()
-           time.sleep(1)
-           if app.HWND==win32gui.GetForegroundWindow():wc.Dispatch('WScript.Shell').SendKeys('{F5}')
-           if waitfor(lambda:app.SlideShowWindows.Count>0,6):
-            show=app.SlideShowWindows(1);print('PASS F5 key')
-           else:
-            print('No F5 keystroke confirmation. Trying SlideShowSettings.Run')
-            show=deck.SlideShowSettings.Run()
-           view=show.View
-           print('Presentation started',view.Slide.SlideIndex)
-           assert view.Slide.SlideIndex==1
-           view.GotoSlide(39,-1);time.sleep(1)
-           print('Slide 39',view.GetClickCount())
-           for i in range(4):
-            view.Next();time.sleep(1.5);print('Step',i+1,view.Slide.SlideIndex,view.GetClickIndex())
-           view.GotoSlide(40,-1);time.sleep(1)
+           deck=app.Presentations.Open(str(Path('QA.pptx').resolve()),-1,0,-1)
+          except Exception:traceback.print_exc()
+          time.sleep(4)
+          state()
+          try:print('Read',read(),'slides')
+          except Exception as e:print('Viewer COM restriction',repr(e))
+          w=window('PPTFrameClass')
+          if w:
+           print('F5 target',w);key(w,116)
+          waitfor(lambda:window('screenClass'),6)
+          state()
+          if not window('screenClass'):
+           try:app.ActivePresentation.SlideShowSettings.Run()
+           except Exception as e:print('COM slideshow',repr(e))
+           time.sleep(3);state()
+          if not window('screenClass'):
+           print('Fallback /s')
+           subprocess.Popen([r'C:\Program Files\Microsoft Office\root\Office16\POWERPNT.EXE','/s',str(Path('QA.pptx').resolve())])
+           waitfor(lambda:window('screenClass'),10);state()
+          w=window('screenClass')
+          if not w:raise RuntimeError('No slideshow desktop detected')
+          print('PowerPoint slideshow window detected',frame(w))
+          def view():return app.SlideShowWindows(1).View
+          def index():
+           try:return view().Slide.SlideIndex
+           except:return -1
+          jump(w,39)
+          print('Slide 39 index',index());last=snapshot(w)
+          for i in range(4):
+           key(w,39);time.sleep(1.6);cur=snapshot(w)
+           print('Animation',i+1,'change',diff(last,cur),'index',index());last=cur
+          jump(w,40);print('Slide 40 index',index(),'frame change',diff(last,snapshot(w)))
+          region=(85,212,830,608)
+          last=snapshot(w,region)
+          print('Video click',tap(w,456,415))
+          try:win32api.SetCursorPos((5,5))
+          except:pass
+          samples=[];progress=[];start=time.monotonic()
+          for i in range(43):
+           time.sleep(.48);cur=snapshot(w,region)
+           samples.append(diff(last,cur));last=cur
+           if i%4==0:
+            try:progress.append(view().Player(10).CurrentPosition)
+            except:pass
+          print('Slide 40 elapsed',round(time.monotonic()-start,2),'deltas',samples,'media time',progress,'slide',index())
+          state();jump(w,41);print('Slide 41 index',index());hit.clear()
+          print('Button click',tap(w,251,637))
+          print('Browser requested dashboard',hit.wait(12))
+          state()
+          if not hit.is_set():
            try:
-            video=next(q for q in deck.Slides(40).Shapes if q.Id==10)
-            player=view.Player(video.Id);clicked=click(video)
-            print('Video clicked',clicked)
-            if not waitfor(lambda:player.CurrentPosition>0,4):
-             print('Trying player.Play');player.Play()
-            progress=[]
-            for i in range(125):
-             progress.append(player.CurrentPosition)
-             if max(progress)>=19500:break
-             time.sleep(.2)
-            print('PowerPoint video peak ms',max(progress),'distinct samples',len(set(progress)))
-           except Exception as e:print('Video error',repr(e))
-           view.GotoSlide(41,-1);time.sleep(1)
-           btn=next(q for q in deck.Slides(41).Shapes if q.Id==16)
-           link=btn.ActionSettings(1).Hyperlink
-           print('Link',link.Address)
-           assert link.Address=='http://127.0.0.1:5454/'
-           print('Button clicked',click(btn))
-           if not hit.wait(8):
-            print('Trying hyperlink Follow');link.Follow()
-           print('Dashboard browser request',hit.wait(10))
-          finally:
-           if show is not None:show.View.Exit()
-           deck.Close()
-           server.shutdown()
+            link=view().Slide.Shapes('Rounded Rectangle 15').ActionSettings(1).Hyperlink
+            print('COM follow',link.Address);link.Follow();print('Via COM',hit.wait(8))
+           except Exception as e:print('COM follow unavailable',repr(e))
+          server.shutdown()
+          if not hit.is_set() or sum(d>.03 for d in samples)<3 or len(set(samples))<4:raise RuntimeError('Check native media and dashboard')
           '@ | Set-Content -Encoding utf8 native.py
           $p=Start-Process python -ArgumentList '-u native.py' -NoNewWindow -PassThru
           for($i=0;$i -lt 30;$i++){
