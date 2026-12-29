@@ -1,0 +1,83 @@
+name: Check native PowerPoint test script
+on:
+  push:
+    branches: [qa/windows-aco-65-57-1229]
+permissions:
+  contents: read
+jobs:
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - name: Parse PowerPoint automation with Windows PowerShell
+        shell: powershell
+        run: |
+          $script = @'
+          param([Parameter(Mandatory=$true)][string]$Project,[Parameter(Mandatory=$true)][string]$Signals)
+          $ErrorActionPreference='Stop'
+          $path=Join-Path $Project 'OUTPUT\02_BAO_CAO_VA_BIEU_DO\NCKH_REPORT\SLIDE_3_ACO.pptx'
+          $deck=$null
+          $show=$null
+          if(-not [type]::GetTypeFromProgID('PowerPoint.Application')){throw 'Microsoft PowerPoint desktop is required.'}
+          try {
+              $app=New-Object -ComObject PowerPoint.Application
+              Write-Output "Microsoft PowerPoint $($app.Version)"
+              foreach($open in $app.Presentations){if($open.FullName -eq $path){throw 'Close the test presentation first.'}}
+              $deck=$app.Presentations.Open($path,-1,0,-1)
+              if($deck.Slides.Count -ne 57){throw 'Expected 57 slides.'}
+              if($deck.SlideShowSettings.ShowType -ne 1){throw 'Full screen mode not selected.'}
+              Write-Output 'Press F5 now in the test deck. Wait while the four steps run.'
+              $deadline=(Get-Date).AddSeconds(90)
+              do {
+                  Start-Sleep -Milliseconds 350
+                  foreach($win in $app.SlideShowWindows){if($win.Presentation.FullName -eq $path){$show=$win;break}}
+              } until ($show -or (Get-Date) -gt $deadline)
+              if(-not $show){throw 'No slide show detected.'}
+              $view=$show.View
+              if($view.Slide.SlideIndex -ne 1){throw 'Start from slide 1 with F5.'}
+              Write-Output 'PASS full-screen slideshow started on slide 1.'
+              $view.GotoSlide(39,-1)
+              Start-Sleep -Milliseconds 1000
+              if($view.GetClickCount() -ne 4){throw 'Slide 39 needs four click groups.'}
+              for($i=1;$i -le 4;$i++){
+                  $view.Next()
+                  Start-Sleep -Milliseconds 1700
+                  if($view.Slide.SlideIndex -ne 39 -or $view.GetClickIndex() -ne $i){throw "Animation step $i not confirmed."}
+                  Write-Output "PASS slide 39 animation step $i"
+              }
+              $view.GotoSlide(40,-1)
+              Start-Sleep -Milliseconds 800
+              $shape=$deck.Slides.Item(40).Shapes.Item('Illustration_EN.mp4')
+              if($shape.Type -ne 16){throw 'Video shape missing.'}
+              $player=$view.Player($shape.Id)
+              Write-Output 'Click the video on slide 40 once. Let it finish.'
+              $max=0
+              $samples=0
+              $deadline=(Get-Date).AddSeconds(90)
+              do {
+                  Start-Sleep -Milliseconds 180
+                  if($view.Slide.SlideIndex -ne 40){throw 'Left slide 40 before playback was confirmed.'}
+                  $ms=[int]$player.CurrentPosition
+                  if($ms -gt $max){$max=$ms;$samples++}
+              } until (($max -ge 19000 -and $samples -ge 40) -or (Get-Date) -gt $deadline)
+              if($max -lt 19000 -or $samples -lt 40){throw "Playback incomplete. Maximum position $max ms, samples $samples."}
+              Write-Output "PASS slide 40 playback advanced to $max ms in $samples samples."
+              Start-Sleep -Milliseconds 1400
+              $button=$deck.Slides.Item(41).Shapes.Item('Rounded Rectangle 15')
+              $url=$button.ActionSettings.Item(1).Hyperlink.Address
+              if($url -ne 'http://127.0.0.1:5454/'){throw "Unexpected Live demo address: $url"}
+              New-Item -ItemType File -Path (Join-Path $Signals 'armed') | Out-Null
+              $view.GotoSlide(41,-1)
+              Write-Output 'Click Live demo on slide 41. Switch back to the console after the dashboard opens.'
+              $deadline=(Get-Date).AddSeconds(90)
+              while(-not (Test-Path -LiteralPath (Join-Path $Signals 'hit'))){
+                  if((Get-Date) -gt $deadline){throw 'No dashboard request from a browser after slide 41.'}
+                  Start-Sleep -Milliseconds 300
+              }
+              Write-Output 'PASS slide 41 link address and browser dashboard request (HTTP 200).'
+          } finally {
+              if($show){try{$show.View.Exit()}catch{}}
+              if($deck){try{$deck.Close()}catch{}}
+          }
+          '@
+          [void][scriptblock]::Create($script)
+          Write-Host 'Passed Windows PowerShell parser. No private files supplied and no Office UI test performed.'
