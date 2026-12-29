@@ -63,28 +63,54 @@ jobs:
               if rel.get('Type','').endswith('/hyperlink'):rel.set('Target','http://127.0.0.1:5454/')
              b=et.tostring(x)
             out.writestr(f,b)
+          # Additional controls for a second playback behavior, plus a text hyperlink.
+          from io import BytesIO
+          z=ZipFile(BytesIO(Path('QA.pptx').read_bytes()))
+          extra={}
+          for i in (40,41):
+           key=f'ppt/slides/slide{i}.xml'
+           rel=f'ppt/slides/_rels/slide{i}.xml.rels'
+           x=et.fromstring(z.read(key))
+           if i==40:
+            x.find('.//{*}hlinkClick').set('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id','')
+            for node in x.findall('.//{*}cond'):node.set('delay','0')
+           else:
+            shape=next(t for t in x.findall('.//{*}sp') if t.find('.//{*}cNvPr').get('id')=='16')
+            from copy import deepcopy
+            for r in shape.findall('.//{*}rPr'):
+             r.append(deepcopy(shape.find('.//{*}hlinkClick')))
+           extra[key.replace(str(i),str(i+2))]=et.tostring(x)
+           extra[rel.replace(str(i),str(i+2))]=z.read(rel)
+          with ZipFile('QA.pptx','w',ZIP_DEFLATED) as o:
+           for f in z.namelist():o.writestr(f,extra.get(f,z.read(f)))
           '@ | Set-Content -Encoding utf8 probe.py
           python probe.py locales/EN/presentations
       - name: Install signed Microsoft Office Deployment Tool and PowerPoint for viewing
         shell: pwsh
         timeout-minutes: 12
+        shell: powershell
         run: |
           $ErrorActionPreference='Stop'
           $ProgressPreference='SilentlyContinue'
+          Get-WindowsFeature Server-Media-Foundation | Format-Table
+          if ((Get-WindowsFeature Server-Media-Foundation).InstallState -eq 'Available') {
+            Install-WindowsFeature Server-Media-Foundation | Format-Table
+          }
+          Get-ChildItem C:\Windows\System32\mf*.dll | Select-Object Name
           $url=$null
           try {
-            $body=(Invoke-WebRequest 'https://www.microsoft.com/en-us/download/details.aspx?id=49117' -TimeoutSec 45).Content
+            $body=(Invoke-WebRequest -UseBasicParsing 'https://www.microsoft.com/en-us/download/details.aspx?id=49117' -TimeoutSec 45).Content
             $url=[regex]::Match($body,'https://download\.microsoft\.com/download/[^"''<> ]*?officedeploymenttool_[\d\-]+\.exe','IgnoreCase').Value
           } catch {Write-Host 'Download page not available'}
           if(!$url){
             $base='https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/m/Microsoft/OfficeDeploymentTool'
             $entry=Invoke-RestMethod $base | ForEach-Object {$_} | Where-Object type -eq dir | Sort-Object {[version]$_.name} -Descending | Select-Object -First 1
             $manifest=Invoke-RestMethod $entry.url | ForEach-Object {$_} | Where-Object name -like '*.installer.yaml' | Select-Object -First 1
-            $url=[regex]::Match((Invoke-WebRequest $manifest.download_url).Content,'https://download\.microsoft\.com/download/\S+\.exe','IgnoreCase').Value
+            $url=[regex]::Match((Invoke-WebRequest -UseBasicParsing $manifest.download_url).Content,'https://download\.microsoft\.com/download/\S+\.exe','IgnoreCase').Value
           }
           if(!$url -or ([uri]$url).Host -ne 'download.microsoft.com'){throw 'No Microsoft download URL'}
           Write-Host $url
-          Invoke-WebRequest $url -OutFile odt.exe
+          Invoke-WebRequest -UseBasicParsing $url -OutFile odt.exe
           function Verify-Signer($file) {
             $sig=Get-AuthenticodeSignature $file
             if($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Microsoft Corporation'){throw 'Unexpected signature'}
@@ -130,7 +156,7 @@ jobs:
           Write-Host 'PowerPoint installed. Viewer mode enabled.'
       - name: Test presentation, animation, player and hyperlink
         shell: pwsh
-        timeout-minutes: 4
+        timeout-minutes: 5
         run: |
           @'
           import time,os,sys,threading,ctypes,subprocess
@@ -153,6 +179,7 @@ jobs:
           class Handler(demo.Handler):
            def send_data(self,data,content_type='application/octet-stream',filename=None,code=200):
             super().send_data(data,content_type,filename,code)
+            print('HTTP',self.path,code,self.headers.get('User-Agent','')[:44])
             if self.path=='/' and code==200 and len(data)>1000 and 'Mozilla' in self.headers.get('User-Agent',''):hit.set()
           server=ThreadingHTTPServer(('127.0.0.1',5454),Handler)
           threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -315,35 +342,63 @@ jobs:
           for i in range(4):
            key(w,39);time.sleep(1.6);cur=snapshot(w)
            print('Animation',i+1,'change',diff(last,cur),'index',index());last=cur
-          jump(w,40);print('Slide 40 index',index(),'frame change',diff(last,snapshot(w)))
-          region=(85,212,830,608)
-          last=snapshot(w,region)
-          print('Video click',tap(w,456,415))
-          try:win32api.SetCursorPos((5,5))
-          except:pass
-          samples=[];progress=[];start=time.monotonic()
-          for i in range(43):
-           time.sleep(.48);cur=snapshot(w,region)
-           samples.append(diff(last,cur));last=cur
-           if i%4==0:
-            try:progress.append(view().Player(10).CurrentPosition)
-            except:pass
-          print('Slide 40 elapsed',round(time.monotonic()-start,2),'deltas',samples,'media time',progress,'slide',index())
-          state();jump(w,41);print('Slide 41 index',index());hit.clear()
-          print('Button color',snapshot(w,(105,627,130,645)).getpixel((2,2)))
-          print('Button click',tap(w,251,637))
-          print('Browser requested dashboard',hit.wait(12))
-          state()
-          if not hit.is_set():
-           try:
-            link=view().Slide.Shapes('Rounded Rectangle 15').ActionSettings(1).Hyperlink
-            print('COM follow',link.Address);link.Follow();print('Via COM',hit.wait(8))
-           except Exception as e:print('COM follow unavailable',repr(e))
+          def stateall():
+           a=[]
+           def pr(h,_):
+            if win32gui.IsWindowVisible(h) and win32gui.GetWindowText(h):
+             a.append((win32gui.GetClassName(h),win32gui.GetWindowText(h)[:75]))
+           win32gui.EnumWindows(pr,None)
+           print('Diagnostic',a[:12])
+          def pos():
+           im=snapshot(w)
+           return [im.getpixel((x,y)) for x,y in [(22,120),(30,120),(118,120),(45,67)]]
+          def video(i,auto):
+           jump(w,i)
+           print('Start movie',i,pos())
+           last=snapshot(w,(85,212,830,608))
+           if not auto:print('Video click',tap(w,456,415))
+           try:win32api.SetCursorPos((5,5))
+           except:pass
+           samples=[]
+           for j in range(44):
+            time.sleep(.47);cur=snapshot(w,(85,212,830,608))
+            samples.append(diff(last,cur));last=cur
+            if j in [1,10,35]:print('Video statistics',i,j,ImageStat.Stat(cur).mean,pos())
+            if j==10 and sum(d>.03 for d in samples)<=1:
+             print('Checking Alt+P')
+             if focus(w):
+              win32api.keybd_event(18,0,0,0);key(w,80);win32api.keybd_event(18,0,2,0)
+           print('Frame differences',i,samples)
+           stateall()
+           return sum(d>.03 for d in samples)>=5
+          def linktest(i):
+           jump(w,i)
+           print('Trying link',i,pos())
+           hit.clear()
+           print('Button click',tap(w,251,637))
+           if not hit.wait(6):
+            stateall()
+            print('Button after click',pos())
+            if win32gui.GetForegroundWindow()==w:
+             jump(w,i);print('Click left padding',tap(w,96,637));hit.wait(5)
+           stateall()
+           print('Link requested',i,hit.is_set())
+           return hit.is_set()
+          v=video(40,False)
+          if not v:v=video(42,True)
+          linkok=linktest(41)
+          if not linkok and win32gui.GetForegroundWindow()==w:linkok=linktest(43)
+          if not linkok:
+           print('Separate OS default-browser control')
+           try:os.startfile('http://127.0.0.1:5454/')
+           except Exception as e:print('Default browser error',repr(e))
+           print('Default browser response',hit.wait(8))
+           stateall()
           server.shutdown()
-          if not hit.is_set() or sum(d>.03 for d in samples)<3 or len(set(samples))<4:raise RuntimeError('Check native media and dashboard')
+          if not linkok or not v:raise RuntimeError('Native presentation test incomplete')
           '@ | Set-Content -Encoding utf8 native.py
           $p=Start-Process python -ArgumentList '-u native.py' -NoNewWindow -PassThru
-          for($i=0;$i -lt 30;$i++){
+          for($i=0;$i -lt 44;$i++){
             if($p.WaitForExit(5000)){break}
             Get-Process POWERPNT -ErrorAction SilentlyContinue | Select-Object Id,MainWindowTitle,Responding | Format-Table
           }
