@@ -227,7 +227,7 @@ jobs:
            px,py=int(x+u*f),int(y+v*f)
            if focus(w) and win32gui.WindowFromPoint((px,py))==w:
             try:
-             win32api.SetCursorPos((px,py));time.sleep(.35)
+             win32api.SetCursorPos((px,py));time.sleep(.5)
              if win32gui.GetForegroundWindow()==w and win32api.GetCursorPos()==(px,py):
               win32api.mouse_event(2,0,0);time.sleep(.1);win32api.mouse_event(4,0,0);return 'mouse'
             except Exception:pass
@@ -248,18 +248,29 @@ jobs:
            deck=app.Presentations.Open(str(Path('QA.pptx').resolve()),-1,0,-1)
           except Exception:traceback.print_exc()
           def privacy():
-           for i in range(6):
+           from pywinauto import Desktop
+           for i in range(10):
             w=win32gui.GetForegroundWindow()
             if not w or win32gui.GetClassName(w)!='NUIDialog':return
             title=win32gui.GetWindowText(w)
-            if not any(t in title.lower() for t in ('privacy','diagnostic data','optional data','connected experiences','power your experience')):return
             try:
-             from pywinauto import Desktop
              wnd=Desktop(backend='uia').window(handle=w)
+             def label(q):return q.window_text().strip().replace('&','').lower().replace('’',"'").strip('. ')
              buttons=wnd.descendants(control_type='Button')
-             names=[q.window_text().strip().replace('&','').lower() for q in buttons]
-             print('Privacy options',names[:20])
-             choice=next((names.index(s) for s in ("no, don't send optional data","no, don't send optional data.","don't send optional data","no, don’t send optional data","no thanks","decline optional data","got it","done","next","close") if s in names),None)
+             names=[label(q) for q in buttons]
+             radios=wnd.descendants(control_type='RadioButton')
+             print('Privacy options',title,names[:24],[label(q) for q in radios])
+             def negative(v):return v in ['no','not now','no thanks','decline','skip','maybe later','continue without signing in'] or v.startswith(("no,","no -","do not send","don't send","don't share","decline optional","turn off optional"))
+             if any(negative(n) for n in names):
+              next(q for q in buttons if negative(label(q))).invoke();time.sleep(2);continue
+             if not any(t in title.lower() for t in ('privacy','diagnostic data','optional data','connected experience','your experience','getting better together','control','you decide','your data')):return
+             if radios:
+              r=next((q for q in radios if negative(label(q))),None)
+              if r is None:return
+              r.select();time.sleep(.5)
+             for q in wnd.descendants(control_type='CheckBox'):
+              if 'optional' in label(q) and q.get_toggle_state()==1:q.toggle()
+             choice=next((names.index(s) for s in ('got it','done','next','ok','close','continue','confirm') if s in names),None)
              if choice is not None:buttons[choice].invoke()
              elif title=='Microsoft respects your privacy':key(w,13)
              else:return
@@ -268,7 +279,6 @@ jobs:
              if title=='Microsoft respects your privacy':key(w,13)
              else:return
             time.sleep(2)
-          
           time.sleep(4)
           state()
           privacy()
@@ -277,9 +287,14 @@ jobs:
           except Exception as e:print('Viewer COM restriction',repr(e))
           w=window('PPTFrameClass')
           if w:
+           time.sleep(1)
            print('F5 target',w);key(w,116)
           waitfor(lambda:window('screenClass'),6)
           state()
+          if not window('screenClass'):
+           privacy()
+           if window('PPTFrameClass'):key(window('PPTFrameClass'),116)
+           time.sleep(2)
           if not window('screenClass'):
            try:app.ActivePresentation.SlideShowSettings.Run()
            except Exception as e:print('COM slideshow',repr(e))
