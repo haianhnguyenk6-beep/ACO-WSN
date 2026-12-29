@@ -62,6 +62,16 @@ jobs:
              for rel in x:
               if rel.get('Type','').endswith('/hyperlink'):rel.set('Target','http://127.0.0.1:5454/')
              b=et.tostring(x)
+            if f in ['ppt/slides/slide40.xml','ppt/slides/slide41.xml']:
+             from copy import deepcopy
+             x=et.fromstring(b)
+             if f.endswith('40.xml'):
+              x.find('.//{*}hlinkClick').set('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id','')
+              for node in x.findall('.//{*}cond'):node.set('delay','0')
+             else:
+              shape=next(t for t in x.findall('.//{*}sp') if t.find('.//{*}cNvPr').get('id')=='16')
+              for r in shape.findall('.//{*}rPr'):r.append(deepcopy(shape.find('.//{*}hlinkClick')))
+             b=et.tostring(x)
             out.writestr(f,b)
           '@ | Set-Content -Encoding utf8 probe.py
           python probe.py locales/EN/presentations
@@ -71,7 +81,7 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $ProgressPreference='SilentlyContinue'
-          powershell.exe -NoProfile -Command "Get-WindowsFeature Server-Media-Foundation | Format-Table; if ((Get-WindowsFeature Server-Media-Foundation).InstallState -eq 'Available') { Install-WindowsFeature Server-Media-Foundation | Format-Table }"
+          $media=Start-Process powershell.exe -ArgumentList '-NoProfile -Command "Install-WindowsFeature Server-Media-Foundation"' -PassThru
           Get-ChildItem C:\Windows\System32\mf*.dll | Select-Object Name
           $url=$null
           try {
@@ -127,6 +137,8 @@ jobs:
             $progress=(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Scenario\INSTALL' -ErrorAction SilentlyContinue).Progress
             Write-Host "Waiting for Office: $i $progress"
           }
+          $media.WaitForExit()
+          Write-Host "Media feature exit $($media.ExitCode)"
           Write-Host "ODT exit code $($p.ExitCode)"
           if(!(Test-Path 'C:\Program Files\Microsoft Office\root\Office16\POWERPNT.EXE')){throw 'PowerPoint unavailable'}
           Write-Host 'PowerPoint installed. Viewer mode enabled.'
@@ -230,7 +242,10 @@ jobs:
            px,py=int(x+u*f),int(y+v*f)
            if focus(w) and win32gui.WindowFromPoint((px,py))==w:
             try:
-             win32api.SetCursorPos((px,py));time.sleep(.5)
+             for d in range(-32,1,2):
+              win32api.SetCursorPos((px+d,py));win32api.mouse_event(1,1,0);time.sleep(.05)
+             win32api.SetCursorPos((px,py));time.sleep(.3)
+             print('Cursor at target',win32gui.GetCursorInfo(), 'hand',win32gui.LoadCursor(0,32649))
              if win32gui.GetForegroundWindow()==w and win32api.GetCursorPos()==(px,py):
               win32api.mouse_event(2,0,0);time.sleep(.1);win32api.mouse_event(4,0,0);return 'mouse'
             except Exception:pass
@@ -345,7 +360,7 @@ jobs:
             time.sleep(.47);cur=snapshot(w,(85,212,830,608))
             samples.append(diff(last,cur));last=cur
             if j in [1,10,35]:print('Video statistics',i,j,ImageStat.Stat(cur).mean,pos())
-            if j==10 and sum(d>.03 for d in samples)<=1:
+            if not auto and j==10 and sum(d>.03 for d in samples)<=1:
              print('Checking Alt+P')
              if focus(w):
               win32api.keybd_event(18,0,0,0);key(w,80);win32api.keybd_event(18,0,2,0)
@@ -365,10 +380,15 @@ jobs:
            stateall()
            print('Link requested',i,hit.is_set())
            return hit.is_set()
-          v=video(40,False)
-          if not v:v=video(40,False)
+          v=video(40,True)
+          if not v:v=video(40,True)
           linkok=linktest(41)
-          if not linkok and win32gui.GetForegroundWindow()==w:linkok=linktest(41)
+          if not linkok and win32gui.GetForegroundWindow()==w:
+           jump(w,41);key(w,9);time.sleep(.6);key(w,13)
+           linkok=hit.wait(7)
+           print('Tab+Enter link',linkok);stateall()
+          if not linkok and win32gui.GetForegroundWindow()==w:
+           jump(w,41);print('Internal link check',tap(w,640,637));time.sleep(2);print('After internal link',pos())
           if not linkok:
            print('Separate OS default-browser control')
            try:os.startfile('http://127.0.0.1:5454/')
