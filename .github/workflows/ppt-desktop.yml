@@ -242,6 +242,7 @@ jobs:
            px,py=int(x+u*f),int(y+v*f)
            if focus(w) and win32gui.WindowFromPoint((px,py))==w:
             try:
+             win32api.keybd_event(17,0,0,0);key(w,65);win32api.keybd_event(17,0,2,0);time.sleep(.45)
              for d in range(-32,1,2):
               win32api.SetCursorPos((px+d,py));win32api.mouse_event(1,1,0);time.sleep(.05)
              win32api.SetCursorPos((px,py));time.sleep(.3)
@@ -355,10 +356,10 @@ jobs:
            if not auto:print('Video click',tap(w,456,415))
            try:win32api.SetCursorPos((5,5))
            except:pass
-           samples=[]
+           samples=[];times=[];start=time.monotonic()-1.5
            for j in range(44):
             time.sleep(.47);cur=snapshot(w,(85,212,830,608))
-            samples.append(diff(last,cur));last=cur
+            samples.append(diff(last,cur));last=cur;times.append(round(time.monotonic()-start,2))
             if j in [1,10,35]:print('Video statistics',i,j,ImageStat.Stat(cur).mean,pos())
             if not auto and j==10 and sum(d>.03 for d in samples)<=1:
              print('Checking Alt+P')
@@ -366,7 +367,9 @@ jobs:
               win32api.keybd_event(18,0,0,0);key(w,80);win32api.keybd_event(18,0,2,0)
            print('Frame differences',i,samples)
            stateall()
-           return sum(d>.03 for d in samples)>=5
+           events=[(t,d) for t,d in zip(times,samples) if d>.15]
+           print('Scene events',events,pos())
+           return all(any(abs(t-s)<1.5 and d>m for t,d in events) for s,m in [(4,1),(8,1),(10.5,.15),(12,1)])
           def linktest(i):
            jump(w,i)
            print('Trying link',i,pos())
@@ -381,7 +384,6 @@ jobs:
            print('Link requested',i,hit.is_set())
            return hit.is_set()
           v=video(40,True)
-          if not v:v=video(40,True)
           linkok=linktest(41)
           if not linkok and win32gui.GetForegroundWindow()==w:
            jump(w,41);key(w,9);time.sleep(.6);key(w,13)
