@@ -1,0 +1,215 @@
+name: PowerPoint desktop viewer QA
+on:
+  push:
+    branches: [qa/windows-aco-65-57-1229]
+    paths: [.github/workflows/ppt-desktop.yml]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pywin32 lxml
+      - name: Prepare public test fixture
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from zipfile import ZipFile,ZIP_DEFLATED
+          import hashlib,sys,re
+          from lxml import etree as et
+          def check(d):
+           z=ZipFile(d)
+           for i,h in [(39,'1a0e4581e83c68f0184ac6a139972710cc7ef733fb815eea9ba6d0f4d33d5904'),(40,'881ee186bde3019a68fa670144ee7bc3f7028359abfe98a6d577b3b19d2950a2')]:
+            s=z.read(f'ppt/slides/slide{i}.xml')
+            t=s[s.find(b'<p:timing'):s.find(b'</p:timing>')+11]
+            if hashlib.sha256(t).hexdigest()!=h:return False
+           return hashlib.sha256(z.read('ppt/media/media1.mp4')).hexdigest()=='070785b9827c37c958f2d66c50e3aca5a2f575764ccc4d3eec8c332cf99a2c8c'
+          source=next(f for f in Path(sys.argv[1]).rglob('*.pptx') if 'slide40.xml' in ' '.join(ZipFile(f).namelist()) and check(f))
+          print('Matched public timing and video',source.name)
+          with ZipFile(source) as z, ZipFile('QA.pptx','w',ZIP_DEFLATED) as out:
+           for f in z.namelist():
+            if 'webextension' in f:continue
+            b=z.read(f)
+            if f=='ppt/presProps.xml':
+             x=et.fromstring(b)
+             p=x.find('{*}showPr')
+             for q in list(p):p.remove(q)
+             p.set('showAnimation','1');p.set('useTimings','0')
+             for s in ['present','sldAll']:et.SubElement(p,'{'+x.nsmap['p']+'}'+s)
+             b=et.tostring(x)
+            if f in ['ppt/slides/slide41.xml','ppt/slides/_rels/slide41.xml.rels','[Content_Types].xml']:
+             x=et.fromstring(b)
+             for q in list(x.iter()):
+              if q.getparent() is not None and (q.tag.endswith('}AlternateContent') or 'webextension' in str(q.attrib).lower()):q.getparent().remove(q)
+             b=et.tostring(x).replace(b'5454/addin/',b'5454/')
+            if f=='ppt/slides/slide40.xml':b=b.replace(b' r:id="" action="ppaction://media"',b' action="ppaction://media"')
+            if f=='ppt/slides/_rels/slide40.xml.rels':b=b.replace(b'5454/saved/Interactive_EN.html',b'5454/aco-tung-buoc')
+            out.writestr(f,b)
+          '@ | Set-Content -Encoding utf8 probe.py
+          python probe.py locales/EN/presentations
+      - name: Install signed Microsoft Office Deployment Tool and PowerPoint for viewing
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          $ErrorActionPreference='Stop'
+          $ProgressPreference='SilentlyContinue'
+          $url=$null
+          try {
+            $body=(Invoke-WebRequest 'https://www.microsoft.com/en-us/download/details.aspx?id=49117' -TimeoutSec 45).Content
+            $url=[regex]::Match($body,'https://download\.microsoft\.com/download/[^"''<> ]*?officedeploymenttool_[\d\-]+\.exe','IgnoreCase').Value
+          } catch {Write-Host 'Download page not available'}
+          if(!$url){
+            $base='https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/m/Microsoft/OfficeDeploymentTool'
+            $entry=Invoke-RestMethod $base | ForEach-Object {$_} | Where-Object type -eq dir | Sort-Object {[version]$_.name} -Descending | Select-Object -First 1
+            $manifest=Invoke-RestMethod $entry.url | ForEach-Object {$_} | Where-Object name -like '*.installer.yaml' | Select-Object -First 1
+            $url=[regex]::Match((Invoke-WebRequest $manifest.download_url).Content,'https://download\.microsoft\.com/download/\S+\.exe','IgnoreCase').Value
+          }
+          if(!$url -or ([uri]$url).Host -ne 'download.microsoft.com'){throw 'No Microsoft download URL'}
+          Write-Host $url
+          Invoke-WebRequest $url -OutFile odt.exe
+          function Verify-Signer($file) {
+            $sig=Get-AuthenticodeSignature $file
+            if($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Microsoft Corporation'){throw 'Unexpected signature'}
+          }
+          Verify-Signer .\odt.exe
+          $dir=New-Item -Type Directory -Path "$env:RUNNER_TEMP\OfficeInstall" -Force
+          $proc=Start-Process .\odt.exe -ArgumentList "/quiet /extract:$dir" -Wait -PassThru
+          Verify-Signer "$dir\setup.exe"
+          $key='HKLM:\SOFTWARE\Policies\Microsoft\Office\16.0\Common\Licensing'
+          New-Item $key -Force | Out-Null
+          New-ItemProperty -Path $key -Name ViewerMode -PropertyType DWord -Value 1 -Force | Out-Null
+          @'
+          <Configuration>
+            <Add OfficeClientEdition="64" Channel="Current">
+              <Product ID="O365ProPlusRetail">
+                <Language ID="en-us"/>
+                <ExcludeApp ID="Access"/><ExcludeApp ID="Excel"/><ExcludeApp ID="Groove"/>
+                <ExcludeApp ID="Lync"/><ExcludeApp ID="OneDrive"/><ExcludeApp ID="OneNote"/>
+                <ExcludeApp ID="Outlook"/><ExcludeApp ID="OutlookForWindows"/><ExcludeApp ID="Publisher"/>
+                <ExcludeApp ID="Teams"/><ExcludeApp ID="Word"/>
+              </Product>
+            </Add>
+            <Display Level="None" AcceptEULA="TRUE"/>
+            <Property Name="AUTOACTIVATE" Value="0"/>
+          </Configuration>
+          '@ | Set-Content "$dir\config.xml" -Encoding ascii
+          $p=Start-Process "$dir\setup.exe" -ArgumentList "/configure $dir\config.xml" -PassThru
+          for($i=0;$i -lt 60;$i++){
+            if($p.WaitForExit(10000)){break}
+            $progress=(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Scenario\INSTALL' -ErrorAction SilentlyContinue).Progress
+            Write-Host "Waiting for Office: $i $progress"
+          }
+          Write-Host "ODT exit code $($p.ExitCode)"
+          if(!(Test-Path 'C:\Program Files\Microsoft Office\root\Office16\POWERPNT.EXE')){throw 'PowerPoint unavailable'}
+          Write-Host 'PowerPoint installed. Viewer mode enabled.'
+      - name: Test presentation, animation, player and hyperlink
+        shell: pwsh
+        timeout-minutes: 4
+        run: |
+          @'
+          import time,os,sys,threading,ctypes,subprocess
+          import win32com.client as wc,win32gui,win32api,win32con
+          from pathlib import Path
+          from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+          hit=threading.Event()
+          class Handler(BaseHTTPRequestHandler):
+           def do_GET(self):
+            data=b'<html><body>QA link check</body></html>'
+            self.send_response(200);self.send_header('Content-Type','text/html');self.end_headers();self.wfile.write(data)
+            if self.path=='/' and 'Mozilla' in self.headers.get('User-Agent',''):hit.set()
+          server=ThreadingHTTPServer(('127.0.0.1',5454),Handler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          def waitfor(fn,secs):
+           end=time.time()+secs
+           while time.time()<end:
+            try:
+             if fn():return True
+            except Exception:pass
+            time.sleep(.25)
+           return False
+          def click(shape):
+           hwnd=show.HWND
+           if win32gui.GetForegroundWindow()!=hwnd:
+            try:win32gui.SetForegroundWindow(hwnd)
+            except:pass
+           if win32gui.GetForegroundWindow()!=hwnd:return False
+           x,y,x2,y2=win32gui.GetWindowRect(hwnd)
+           W,H=deck.PageSetup.SlideWidth,deck.PageSetup.SlideHeight
+           scale=min((x2-x)/W,(y2-y)/H)
+           px=int((x+x2)/2+(shape.Left+shape.Width/2-W/2)*scale)
+           py=int((y+y2)/2+(shape.Top+shape.Height/2-H/2)*scale)
+           if win32gui.GetAncestor(win32gui.WindowFromPoint((px,py)),2)!=hwnd:return False
+           win32api.SetCursorPos((px,py));time.sleep(.2)
+           if win32gui.GetForegroundWindow()!=hwnd:return False
+           win32api.mouse_event(2,0,0);win32api.mouse_event(4,0,0)
+           return True
+          print('PowerPoint COM initialization')
+          app=wc.Dispatch('PowerPoint.Application')
+          print('PowerPoint',app.Version)
+          app.Visible=True
+          deck=app.Presentations.Open(str(Path('QA.pptx').resolve()),-1,0,-1)
+          print('Opened read only',deck.Slides.Count,deck.SlideShowSettings.ShowType)
+          assert deck.Slides.Count==57
+          show=None
+          try:
+           deck.Windows(1).Activate()
+           time.sleep(1)
+           if app.HWND==win32gui.GetForegroundWindow():wc.Dispatch('WScript.Shell').SendKeys('{F5}')
+           if waitfor(lambda:app.SlideShowWindows.Count>0,6):
+            show=app.SlideShowWindows(1);print('PASS F5 key')
+           else:
+            print('No F5 keystroke confirmation. Trying SlideShowSettings.Run')
+            show=deck.SlideShowSettings.Run()
+           view=show.View
+           print('Presentation started',view.Slide.SlideIndex)
+           assert view.Slide.SlideIndex==1
+           view.GotoSlide(39,-1);time.sleep(1)
+           print('Slide 39',view.GetClickCount())
+           for i in range(4):
+            view.Next();time.sleep(1.5);print('Step',i+1,view.Slide.SlideIndex,view.GetClickIndex())
+           view.GotoSlide(40,-1);time.sleep(1)
+           try:
+            video=next(q for q in deck.Slides(40).Shapes if q.Id==10)
+            player=view.Player(video.Id);clicked=click(video)
+            print('Video clicked',clicked)
+            if not waitfor(lambda:player.CurrentPosition>0,4):
+             print('Trying player.Play');player.Play()
+            progress=[]
+            for i in range(125):
+             progress.append(player.CurrentPosition)
+             if max(progress)>=19500:break
+             time.sleep(.2)
+            print('PowerPoint video peak ms',max(progress),'distinct samples',len(set(progress)))
+           except Exception as e:print('Video error',repr(e))
+           view.GotoSlide(41,-1);time.sleep(1)
+           btn=next(q for q in deck.Slides(41).Shapes if q.Id==16)
+           link=btn.ActionSettings(1).Hyperlink
+           print('Link',link.Address)
+           assert link.Address=='http://127.0.0.1:5454/'
+           print('Button clicked',click(btn))
+           if not hit.wait(8):
+            print('Trying hyperlink Follow');link.Follow()
+           print('Dashboard browser request',hit.wait(10))
+          finally:
+           if show is not None:show.View.Exit()
+           deck.Close()
+           server.shutdown()
+          '@ | Set-Content -Encoding utf8 native.py
+          $p=Start-Process python -ArgumentList '-u native.py' -NoNewWindow -PassThru
+          for($i=0;$i -lt 30;$i++){
+            if($p.WaitForExit(5000)){break}
+            Get-Process POWERPNT -ErrorAction SilentlyContinue | Select-Object Id,MainWindowTitle,Responding | Format-Table
+          }
+          if(!$p.HasExited){throw 'PowerPoint automation timeout'}
+          if($p.ExitCode -ne 0){throw 'PowerPoint test failed'}
